@@ -1,8 +1,0 @@
-# Sanitized checklist (no secrets)
-BLOCKCHAIN_DEPLOY_STAGE=ready
-BLOCKCHAIN_PRIVATE_KEY=<must be unset in prod>
-BLOCKCHAIN_DIAMOND_SIGNER_CMD=<must be unset in prod>
-BLOCKCHAIN_TX_FROM=<publisher-address>
-DIAMOND_SIGNER_URL=<https endpoint>
-DIAMOND_SIGNER_TOKEN=<secret present in secret manager>
-BLOCKCHAIN_ALLOW_INSECURE_SIGNING=false

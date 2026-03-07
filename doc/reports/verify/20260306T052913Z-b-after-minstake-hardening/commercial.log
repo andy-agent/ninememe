@@ -1,6 +1,0 @@
-Error: 213c02cc-28ec-426c-9430-d9328f5f1fbd: anchor failed: BLOCKCHAIN_TX_SIGNER_URL http 500: {"error":"execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x2fa1f437000000000000000000000000fa35743a97d60352a8d52db8e142fc5ed1e8c73e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002b5e3af16b1880000\", reason=null, transaction={ \"data\": \"0x197d71e600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000180000000000000000000000000000000000
-    at waitForAnchorConfirmed (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:232:13)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async runPersona (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:369:19)
-    at async runRoleWorkflow (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:607:20)
-    at async main (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:824:22)

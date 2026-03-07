@@ -1,4 +1,0 @@
-p1_1_economic_hardening	FAIL	1	2	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/logs/p1_1_economic_hardening.log
-p1_2_observability_alerting	PASS	0	1	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/logs/p1_2_observability_alerting.log
-p1_3_dr_rollback_drill	PASS	0	4	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/logs/p1_3_dr_rollback_drill.log
-p1_4_compliance_controls	FAIL	1	0	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/logs/p1_4_compliance_controls.log

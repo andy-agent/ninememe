@@ -1,5 +1,0 @@
-error: unexpected argument 'test/defenses/Pause.t.sol' found
-
-Usage: forge test [OPTIONS] [PATH]
-
-For more information, try '--help'.

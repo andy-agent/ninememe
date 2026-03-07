@@ -1,5 +1,0 @@
-error: unexpected argument 'test/attacks/DiamondUpgradeAttack.t.sol' found
-
-Usage: forge test [OPTIONS] [PATH]
-
-For more information, try '--help'.

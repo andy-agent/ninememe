@@ -1,7 +1,0 @@
-Commands:
-1) forge test --match-path 'test/attacks/Governance*Timelock.t.sol' -vv
-2) forge test --match-path 'test/attacks/GovernanceRoleTimelock.t.sol' -vv
-
-Control-plane enforcement focus:
-- setPeerChain / setVerifiers / setVaults / setParams / setRelayers -> OnlyUpgradeController
-- grantRole / revokeRole for DEFAULT_ADMIN_ROLE/ADMIN_ROLE/GUARDIAN_ROLE/RELAYER_ROLE -> OnlyUpgradeController

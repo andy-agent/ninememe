@@ -1,7 +1,0 @@
-[round 1] free-user-baseline: FAIL
-[round 2] residential-user: FAIL
-[round 3] sha-user-fallback-region: PASS
-[round 4] compat-alias-user: PASS
-Report JSON: /Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260306T053922-verify-20260306T053913Z.json
-Report MD:   /Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260306T053922-verify-20260306T053913Z.md
-Summary: 2/4 rounds passed
