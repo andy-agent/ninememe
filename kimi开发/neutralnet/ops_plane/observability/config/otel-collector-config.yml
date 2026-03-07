@@ -1,0 +1,205 @@
+# OpenTelemetry Collector Configuration
+# Full documentation: https://opentelemetry.io/docs/collector/configuration/
+
+receivers:
+  # ==========================================================================
+  # OTLP Receiver - Standard OpenTelemetry protocol
+  # ==========================================================================
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+        max_recv_msg_size_mib: 64
+      http:
+        endpoint: 0.0.0.0:4318
+        cors:
+          allowed_origins: ["*"]
+          allowed_headers: ["*"]
+
+  # ==========================================================================
+  # Prometheus Receiver - Scrape Prometheus metrics
+  # ==========================================================================
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: 'otel-collector'
+          scrape_interval: 10s
+          static_configs:
+            - targets: ['0.0.0.0:8888']
+
+processors:
+  # ==========================================================================
+  # Batch Processor - Batch spans/metrics/logs for efficiency
+  # ==========================================================================
+  batch:
+    timeout: 1s
+    send_batch_size: 1024
+    send_batch_max_size: 2048
+
+  # ==========================================================================
+  # Resource Processor - Add resource attributes
+  # ==========================================================================
+  resource:
+    attributes:
+      - key: service.namespace
+        value: neutralnet
+        action: upsert
+      - key: deployment.environment
+        from_attribute: env
+        action: upsert
+      - key: host.name
+        from_attribute: host.name
+        action: upsert
+
+  # ==========================================================================
+  # Attributes Processor - Process span attributes
+  # ==========================================================================
+  attributes:
+    actions:
+      - key: http.method
+        from_attribute: http.request.method
+        action: upsert
+      - key: http.status_code
+        from_attribute: http.response.status_code
+        action: upsert
+
+  # ==========================================================================
+  # Span Processor - Process spans
+  # ==========================================================================
+  span:
+    name:
+      from_attributes: [http.method, http.route]
+      separator: " "
+
+  # ==========================================================================
+  # Memory Limiter - Prevent OOM
+  # ==========================================================================
+  memory_limiter:
+    limit_mib: 512
+    spike_limit_mib: 128
+    check_interval: 5s
+
+exporters:
+  # ==========================================================================
+  # OTLP Exporter - Export to Tempo
+  # ==========================================================================
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 30s
+      max_elapsed_time: 300s
+
+  # ==========================================================================
+  # Prometheus Remote Write Exporter
+  # ==========================================================================
+  prometheusremotewrite:
+    endpoint: http://prometheus:9090/api/v1/write
+    tls:
+      insecure: true
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 30s
+      max_elapsed_time: 300s
+
+  # ==========================================================================
+  # Loki Exporter - Export logs to Loki
+  # ==========================================================================
+  loki:
+    endpoint: http://loki:3100/loki/api/v1/push
+    tls:
+      insecure: true
+    labels:
+      attributes:
+        service.name: "service_name"
+        service.namespace: "service_namespace"
+        deployment.environment: "deployment_environment"
+        host.name: "host_name"
+        level: "level"
+        trace_id: "trace_id"
+        span_id: "span_id"
+
+  # ==========================================================================
+  # Logging Exporter - Debug output
+  # ==========================================================================
+  logging:
+    verbosity: detailed
+    sampling_initial: 2
+    sampling_thereafter: 500
+
+  # ==========================================================================
+  # Prometheus Exporter - Expose metrics for scraping
+  # ==========================================================================
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    namespace: otelcol
+    const_labels:
+      source: otel-collector
+
+extensions:
+  # ==========================================================================
+  # Health Check Extension
+  # ==========================================================================
+  health_check:
+    endpoint: 0.0.0.0:13133
+    path: "/health"
+
+  # ==========================================================================
+  # pprof Extension - Profiling
+  # ==========================================================================
+  pprof:
+    endpoint: 0.0.0.0:1777
+
+  # ==========================================================================
+  # zpages Extension - Debug pages
+  # ==========================================================================
+  zpages:
+    endpoint: 0.0.0.0:55679
+
+  # ==========================================================================
+  # Memory Ballast Extension - Prevent GC thrashing
+  # ==========================================================================
+  memory_ballast:
+    size_mib: 64
+
+service:
+  extensions: [health_check, pprof, zpages, memory_ballast]
+  pipelines:
+    # ========================================================================
+    # Traces Pipeline
+    # ========================================================================
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/tempo, logging]
+
+    # ========================================================================
+    # Metrics Pipeline
+    # ========================================================================
+    metrics:
+      receivers: [otlp, prometheus]
+      processors: [memory_limiter, resource, batch]
+      exporters: [prometheus, prometheusremotewrite, logging]
+
+    # ========================================================================
+    # Logs Pipeline
+    # ========================================================================
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [loki, logging]
+
+  telemetry:
+    logs:
+      level: info
+      development: false
+      sampling:
+        initial: 2
+        thereafter: 500
+    metrics:
+      level: detailed
+      address: 0.0.0.0:8888

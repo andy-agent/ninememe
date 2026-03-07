@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-03-03T14:48:00.357Z",
+  "preflight": {
+    "destructiveAllowed": true,
+    "stopReason": null
+  },
+  "dod": [
+    {
+      "id": "DoD1",
+      "name": "deploy/connect success and init state",
+      "passed": true
+    },
+    {
+      "id": "DoD2",
+      "name": ">=5 real-chain e2e flows passed",
+      "passed": true
+    },
+    {
+      "id": "DoD3",
+      "name": "per-case on-chain evidence complete",
+      "passed": true
+    },
+    {
+      "id": "DoD4",
+      "name": "failure loop validated (diagnose/fix/retest)",
+      "passed": true
+    },
+    {
+      "id": "DoD5",
+      "name": "one-click verify entry exists",
+      "passed": true
+    },
+    {
+      "id": "DoD6",
+      "name": "checkpoint + progress audit complete",
+      "passed": true
+    }
+  ],
+  "repairs": [
+    {
+      "at": "2026-03-03T14:47:07.370Z",
+      "category": "e2e",
+      "action": "4round",
+      "result": "passed",
+      "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260303T144617-verify-20260303T144607Z.json"
+    },
+    {
+      "at": "2026-03-03T14:47:58.781Z",
+      "category": "e2e",
+      "action": "commercial",
+      "result": "passed",
+      "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260303T144707-verify-20260303T144607Z.json"
+    },
+    {
+      "at": "2026-03-03T14:48:00.074Z",
+      "category": "e2e",
+      "action": "failure-injection",
+      "result": "passed",
+      "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/verify/20260303T144607Z/t7-failure-injection.json"
+    },
+    {
+      "at": "2026-03-03T14:48:00.211Z",
+      "category": "e2e",
+      "action": "run",
+      "result": "passed",
+      "detail": "attempt=0"
+    }
+  ],
+  "allPassed": true
+}

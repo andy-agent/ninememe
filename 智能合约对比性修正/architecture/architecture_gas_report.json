@@ -1,0 +1,176 @@
+{
+  "contract_a_metrics": {
+    "loc": 807,
+    "function_count": 52,
+    "state_vars": 14,
+    "external_call_sites": 2,
+    "custom_errors": 25,
+    "avg_estimated_gas": 32788,
+    "top_expensive_functions": [
+      {
+        "function": "GovernanceFacet.initializeGovernance",
+        "estimated_gas": 86000,
+        "state_writes": 13,
+        "external_calls": 0
+      },
+      {
+        "function": "BridgeCoreFacet.processMessage",
+        "estimated_gas": 79000,
+        "state_writes": 10,
+        "external_calls": 1
+      },
+      {
+        "function": "LibDiamond._removeFunctions",
+        "estimated_gas": 78000,
+        "state_writes": 9,
+        "external_calls": 0
+      },
+      {
+        "function": "LibBridgeMessage.decode",
+        "estimated_gas": 71000,
+        "state_writes": 10,
+        "external_calls": 0
+      },
+      {
+        "function": "LibDiamond._replaceFunctions",
+        "estimated_gas": 58000,
+        "state_writes": 5,
+        "external_calls": 0
+      },
+      {
+        "function": "LibDiamond._addFunctions",
+        "estimated_gas": 53000,
+        "state_writes": 4,
+        "external_calls": 0
+      },
+      {
+        "function": "GovernanceFacet.setChallengeParams",
+        "estimated_gas": 51000,
+        "state_writes": 6,
+        "external_calls": 0
+      },
+      {
+        "function": "LibBridgeMessage.bitCount",
+        "estimated_gas": 43000,
+        "state_writes": 2,
+        "external_calls": 0
+      },
+      {
+        "function": "LibDiamond.diamondCut",
+        "estimated_gas": 43000,
+        "state_writes": 2,
+        "external_calls": 0
+      },
+      {
+        "function": "GasGriefingReceiver.fallback",
+        "estimated_gas": 43000,
+        "state_writes": 2,
+        "external_calls": 0
+      }
+    ]
+  },
+  "contract_b_metrics": {
+    "loc": 3032,
+    "function_count": 142,
+    "state_vars": 60,
+    "external_call_sites": 12,
+    "custom_errors": 44,
+    "avg_estimated_gas": 38647,
+    "top_expensive_functions": [
+      {
+        "function": "HappyPathTest.test_happy_propose_finalize_claim",
+        "estimated_gas": 121000,
+        "state_writes": 20,
+        "external_calls": 0
+      },
+      {
+        "function": "HappyPathTest.test_happy_propose_finalize_claim",
+        "estimated_gas": 121000,
+        "state_writes": 20,
+        "external_calls": 0
+      },
+      {
+        "function": "BridgeCoreFacet.proposeSolanaRoot",
+        "estimated_gas": 96000,
+        "state_writes": 15,
+        "external_calls": 0
+      },
+      {
+        "function": "BridgeCoreFacet.proposeSolanaRoot",
+        "estimated_gas": 96000,
+        "state_writes": 15,
+        "external_calls": 0
+      },
+      {
+        "function": "HappyPathTest.setUp",
+        "estimated_gas": 91000,
+        "state_writes": 14,
+        "external_calls": 0
+      },
+      {
+        "function": "HappyPathTest.setUp",
+        "estimated_gas": 91000,
+        "state_writes": 14,
+        "external_calls": 0
+      },
+      {
+        "function": "GovernanceFacet.init",
+        "estimated_gas": 81000,
+        "state_writes": 12,
+        "external_calls": 0
+      },
+      {
+        "function": "GovernanceFacet.init",
+        "estimated_gas": 81000,
+        "state_writes": 12,
+        "external_calls": 0
+      },
+      {
+        "function": "LibDiamond._removeSelector",
+        "estimated_gas": 78000,
+        "state_writes": 9,
+        "external_calls": 0
+      },
+      {
+        "function": "LibDiamond._removeSelector",
+        "estimated_gas": 78000,
+        "state_writes": 9,
+        "external_calls": 0
+      }
+    ]
+  },
+  "delta": {
+    "loc": 2225,
+    "avg_gas": 5859,
+    "external_call_sites": 10
+  },
+  "high_risk_context": {
+    "beta_high_risk_functions": 2,
+    "alpha_high_risk_functions": 1
+  },
+  "optimization_recommendations": [
+    "Prefer RBAC + delayed admin handover over single-owner writes for governance-critical paths.",
+    "Use custom errors instead of long revert strings for recurring failure paths.",
+    "Keep CEI ordering and retain explicit nonReentrant in payout/withdraw/claim flows.",
+    "Pack small-width config fields (uint8/uint32/uint64/bool) to reduce SSTORE footprint.",
+    "Normalize external payout with fixed gas cap and pull-based protocol withdrawals."
+  ],
+  "conflict_resolution": [
+    {
+      "rule": "Security > Functionality",
+      "decision": "Keep stricter validation and nonce uniqueness, even if it reduces flexibility."
+    },
+    {
+      "rule": "Decentralization > Efficiency",
+      "decision": "Adopt role-based admin + guardian separation with delayed admin transfer."
+    },
+    {
+      "rule": "Standards > Novelty",
+      "decision": "Use OpenZeppelin AccessControl/ReentrancyGuard/Pausable primitives."
+    },
+    {
+      "rule": "Simplicity > Complexity",
+      "decision": "Flatten cross-facet behavior into auditable single core contract for delivery artifact."
+    }
+  ]
+}

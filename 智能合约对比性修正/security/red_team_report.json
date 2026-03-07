@@ -1,0 +1,5366 @@
+{
+  "team_alpha_attacks_beta": [
+    {
+      "target": "Contract_B",
+      "function": "ReentrantReceiver.arm",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrantReceiver.receive",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableClaimMock.claim",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableClaimMock.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrancyAttackTest.test_reentrancy_succeeds_on_vulnerable",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_reentrancy_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrancyAttackTest.test_reentrancy_fails_on_real_system",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_reentrancy_fails_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableReplayMock.claim",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableReplayMock.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReplayAttackTest.test_replay_succeeds_on_vulnerable",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_replay_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReplayAttackTest.test_replay_blocked_on_real_system",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_replay_blocked_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "UpgradeHijackAttackTest.test_upgrade_hijack_should_be_impossible",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_upgrade_hijack_should_be_impossible with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BitmapBypassTest.test_bitmap_zero_must_revert",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_bitmap_zero_must_revert with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GarbageInputDoSTest.test_invalid_signature_length_reverts",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_invalid_signature_length_reverts with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAppStorage.s",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz s with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.hasRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.enforceRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl._grantRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl._revokeRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.getRoleAdmin",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz getRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.setRoleAdmin",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.init",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.enter",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enter with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.exit",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz exit with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap._toU40",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _toU40 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap.countSetBits",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz countSetBits with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap.isSet",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz isSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMerkleProof.leafHash",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz leafHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMerkleProof.verifyHeight10",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz verifyHeight10 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMessageHash.proposalHash",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz proposalHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMessageHash.nonceKey",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz nonceKey with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "MockBLSVerifier.verify",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "MockGroth16Verifier.verify",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeVault.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeVault.payout",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz payout with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.bondRequired",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz bondRequired with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.proposeSolanaRoot",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz proposeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.challengeProposal",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz challengeProposal with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.proveSolanaRootWithGroth16",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz proveSolanaRootWithGroth16 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.finalizeSolanaRoot",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz finalizeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.resolveChallenge",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz resolveChallenge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.claim",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.withdrawProtocolBalance",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz withdrawProtocolBalance with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.init",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet._setRelayers",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setRelayers",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setVerifiers",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setVerifiers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setVault",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setVault with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setParams",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.depositStake",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz depositStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.requestUnstake",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz requestUnstake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.withdrawStake",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz withdrawStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "EmergencyFacet.pause",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz pause with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "EmergencyFacet.unpause",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz unpause with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.diamondStorage",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.setContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.contractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.enforceIsContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.diamondCut",
+      "attack_feasibility_0_10": 9,
+      "vectors": [
+        "delegatecall",
+        "dos"
+      ],
+      "attack_script_pseudocode": "deploy malicious logic; route target.diamondCut(userControlledImpl) to overwrite admin slot",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.addFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to addFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.replaceFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to replaceFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.removeFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to removeFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond._removeSelector",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to _removeSelector to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "DiamondCutFacet.diamondCut",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "Diamond.fallback",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "Diamond.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest.setUp",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setUp with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsBridge",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsGov",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsGov with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsEmergency",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsEmergency with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest.test_happy_propose_finalize_claim",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_happy_propose_finalize_claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeInvariants.invariant_placeholder",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz invariant_placeholder with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrantReceiver.arm",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrantReceiver.receive",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableClaimMock.claim",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableClaimMock.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrancyAttackTest.test_reentrancy_succeeds_on_vulnerable",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_reentrancy_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReentrancyAttackTest.test_reentrancy_fails_on_real_system",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_reentrancy_fails_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableReplayMock.claim",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "VulnerableReplayMock.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReplayAttackTest.test_replay_succeeds_on_vulnerable",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_replay_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "ReplayAttackTest.test_replay_blocked_on_real_system",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_replay_blocked_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "UpgradeHijackAttackTest.test_upgrade_hijack_should_be_impossible",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz test_upgrade_hijack_should_be_impossible with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BitmapBypassTest.test_bitmap_zero_must_revert",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_bitmap_zero_must_revert with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GarbageInputDoSTest.test_invalid_signature_length_reverts",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_invalid_signature_length_reverts with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAppStorage.s",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz s with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.hasRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.enforceRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl._grantRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl._revokeRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.getRoleAdmin",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz getRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibAccessControl.setRoleAdmin",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.init",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.enter",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enter with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibReentrancy.exit",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz exit with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap._toU40",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _toU40 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap.countSetBits",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz countSetBits with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibBitmap.isSet",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz isSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMerkleProof.leafHash",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz leafHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMerkleProof.verifyHeight10",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz verifyHeight10 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMessageHash.proposalHash",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz proposalHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibMessageHash.nonceKey",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz nonceKey with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "MockBLSVerifier.verify",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "MockGroth16Verifier.verify",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeVault.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeVault.payout",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz payout with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.bondRequired",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz bondRequired with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.proposeSolanaRoot",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz proposeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.challengeProposal",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz challengeProposal with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.proveSolanaRootWithGroth16",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz proveSolanaRootWithGroth16 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.finalizeSolanaRoot",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz finalizeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.resolveChallenge",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz resolveChallenge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.claim",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeCoreFacet.withdrawProtocolBalance",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz withdrawProtocolBalance with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.init",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet._setRelayers",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setRelayers",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setVerifiers",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setVerifiers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setVault",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setVault with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.setParams",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.depositStake",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz depositStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.requestUnstake",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz requestUnstake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "GovernanceFacet.withdrawStake",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz withdrawStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "EmergencyFacet.pause",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz pause with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "EmergencyFacet.unpause",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz unpause with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.diamondStorage",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.setContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.contractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.enforceIsContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.diamondCut",
+      "attack_feasibility_0_10": 9,
+      "vectors": [
+        "delegatecall",
+        "dos"
+      ],
+      "attack_script_pseudocode": "deploy malicious logic; route target.diamondCut(userControlledImpl) to overwrite admin slot",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.addFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to addFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.replaceFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to replaceFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond.removeFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to removeFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "LibDiamond._removeSelector",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to _removeSelector to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "DiamondCutFacet.diamondCut",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "Diamond.fallback",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "Diamond.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest.setUp",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz setUp with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsBridge",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsGov",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsGov with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest._selectorsEmergency",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _selectorsEmergency with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "HappyPathTest.test_happy_propose_finalize_claim",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz test_happy_propose_finalize_claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_B",
+      "function": "BridgeInvariants.invariant_placeholder",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz invariant_placeholder with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    }
+  ],
+  "team_beta_attacks_alpha": [
+    {
+      "target": "Contract_A",
+      "function": "Diamond.fallback",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "Diamond.receive",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "BridgeCoreFacet.processMessage",
+      "attack_feasibility_0_10": 3,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz processMessage with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "up to full contract ETH balance",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": true,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "BridgeCoreFacet.isNonceProcessed",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz isNonceProcessed with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "BridgeCoreFacet.messageLength",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz messageLength with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "DiamondCutFacet.diamondCut",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "EmergencyFacet.pauseBridge",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz pauseBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "EmergencyFacet.resumeBridge",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz resumeBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "EmergencyFacet.setSafeMode",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setSafeMode with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "EmergencyFacet.isPaused",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz isPaused with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "EmergencyFacet.isSafeMode",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz isSafeMode with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.initializeGovernance",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz initializeGovernance with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.grantGuardian",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz grantGuardian with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.revokeGuardian",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz revokeGuardian with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setThreshold",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setThreshold with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setLocalChainId",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setLocalChainId with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setPeerChain",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setPeerChain with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setChallengeParams",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setChallengeParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setClockSkew",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setClockSkew with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.setMaxExecutionGasPrice",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setMaxExecutionGasPrice with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.quoteChallengeBond",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz quoteChallengeBond with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.hasRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.getRelayers",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz getRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet.getConfig",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz getConfig with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GovernanceFacet._computeDomainSeparator",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _computeDomainSeparator with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibAppStorage.appStorage",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz appStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibAppStorage.hasRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibAppStorage.enforceRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibAppStorage._grantRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibAppStorage._revokeRole",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage.decode",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz decode with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage.toEvmAddress",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz toEvmAddress with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage.bitCount",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to bitCount to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage.bitSet",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz bitSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage._readUint64",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _readUint64 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage._readUint32",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _readUint32 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibBridgeMessage._readBytes32",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz _readBytes32 with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.diamondStorage",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.setContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.contractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.enforceIsContractOwner",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.diamondCut",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to diamondCut to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond.facetAddress",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz facetAddress with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond._addFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to _addFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond._replaceFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to _replaceFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond._removeFunctions",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "dos"
+      ],
+      "attack_script_pseudocode": "supply max-length input to _removeFunctions to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "LibDiamond._initializeDiamondCut",
+      "attack_feasibility_0_10": 7,
+      "vectors": [
+        "delegatecall"
+      ],
+      "attack_script_pseudocode": "deploy malicious logic; route target._initializeDiamondCut(userControlledImpl) to overwrite admin slot",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 1,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "BridgeCoreFacetV2.bridgeVersion",
+      "attack_feasibility_0_10": 1,
+      "vectors": [],
+      "attack_script_pseudocode": "fuzz bridgeVersion with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "GasGriefingReceiver.fallback",
+      "attack_feasibility_0_10": 5,
+      "vectors": [
+        "dos",
+        "privilege"
+      ],
+      "attack_script_pseudocode": "supply max-length input to fallback to force O(n) loop until block gas exhausted",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "PayloadReceiver.fallback",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "ReentrancyAttacker.arm",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    },
+    {
+      "target": "Contract_A",
+      "function": "ReentrancyAttacker.fallback",
+      "attack_feasibility_0_10": 3,
+      "vectors": [
+        "privilege"
+      ],
+      "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+      "max_theoretical_theft_eth": "0",
+      "notes": {
+        "external_calls": 0,
+        "reentrancy_guard": false,
+        "checks_effects": true
+      }
+    }
+  ],
+  "self_audit": {
+    "contract_a": [
+      {
+        "target": "Contract_A",
+        "function": "Diamond.fallback",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "Diamond.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "BridgeCoreFacet.processMessage",
+        "attack_feasibility_0_10": 3,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz processMessage with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "BridgeCoreFacet.isNonceProcessed",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz isNonceProcessed with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "BridgeCoreFacet.messageLength",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz messageLength with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "DiamondCutFacet.diamondCut",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "EmergencyFacet.pauseBridge",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz pauseBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "EmergencyFacet.resumeBridge",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz resumeBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "EmergencyFacet.setSafeMode",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setSafeMode with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "EmergencyFacet.isPaused",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz isPaused with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "EmergencyFacet.isSafeMode",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz isSafeMode with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.initializeGovernance",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz initializeGovernance with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.grantGuardian",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz grantGuardian with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.revokeGuardian",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz revokeGuardian with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setThreshold",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setThreshold with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setLocalChainId",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setLocalChainId with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setPeerChain",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setPeerChain with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setChallengeParams",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setChallengeParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setClockSkew",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setClockSkew with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.setMaxExecutionGasPrice",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setMaxExecutionGasPrice with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.quoteChallengeBond",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz quoteChallengeBond with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.hasRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.getRelayers",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz getRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet.getConfig",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz getConfig with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GovernanceFacet._computeDomainSeparator",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _computeDomainSeparator with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibAppStorage.appStorage",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz appStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibAppStorage.hasRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibAppStorage.enforceRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibAppStorage._grantRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibAppStorage._revokeRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage.decode",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz decode with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage.toEvmAddress",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz toEvmAddress with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage.bitCount",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to bitCount to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage.bitSet",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz bitSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage._readUint64",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _readUint64 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage._readUint32",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _readUint32 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibBridgeMessage._readBytes32",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _readBytes32 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.diamondStorage",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.setContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.contractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.enforceIsContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.diamondCut",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to diamondCut to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond.facetAddress",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz facetAddress with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond._addFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to _addFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond._replaceFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to _replaceFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond._removeFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to _removeFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "LibDiamond._initializeDiamondCut",
+        "attack_feasibility_0_10": 7,
+        "vectors": [
+          "delegatecall"
+        ],
+        "attack_script_pseudocode": "deploy malicious logic; route target._initializeDiamondCut(userControlledImpl) to overwrite admin slot",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "BridgeCoreFacetV2.bridgeVersion",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz bridgeVersion with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "GasGriefingReceiver.fallback",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "dos",
+          "privilege"
+        ],
+        "attack_script_pseudocode": "supply max-length input to fallback to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "PayloadReceiver.fallback",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "ReentrancyAttacker.arm",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_A",
+        "function": "ReentrancyAttacker.fallback",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      }
+    ],
+    "contract_b": [
+      {
+        "target": "Contract_B",
+        "function": "ReentrantReceiver.arm",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrantReceiver.receive",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableClaimMock.claim",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableClaimMock.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrancyAttackTest.test_reentrancy_succeeds_on_vulnerable",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_reentrancy_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrancyAttackTest.test_reentrancy_fails_on_real_system",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_reentrancy_fails_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableReplayMock.claim",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableReplayMock.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReplayAttackTest.test_replay_succeeds_on_vulnerable",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_replay_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReplayAttackTest.test_replay_blocked_on_real_system",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_replay_blocked_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "UpgradeHijackAttackTest.test_upgrade_hijack_should_be_impossible",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_upgrade_hijack_should_be_impossible with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BitmapBypassTest.test_bitmap_zero_must_revert",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_bitmap_zero_must_revert with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GarbageInputDoSTest.test_invalid_signature_length_reverts",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_invalid_signature_length_reverts with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAppStorage.s",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz s with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.hasRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.enforceRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl._grantRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl._revokeRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.getRoleAdmin",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz getRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.setRoleAdmin",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.init",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.enter",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enter with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.exit",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz exit with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap._toU40",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _toU40 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap.countSetBits",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz countSetBits with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap.isSet",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz isSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMerkleProof.leafHash",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz leafHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMerkleProof.verifyHeight10",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz verifyHeight10 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMessageHash.proposalHash",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz proposalHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMessageHash.nonceKey",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz nonceKey with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "MockBLSVerifier.verify",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "MockGroth16Verifier.verify",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeVault.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeVault.payout",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz payout with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.bondRequired",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz bondRequired with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.proposeSolanaRoot",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz proposeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.challengeProposal",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz challengeProposal with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.proveSolanaRootWithGroth16",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz proveSolanaRootWithGroth16 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.finalizeSolanaRoot",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz finalizeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.resolveChallenge",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz resolveChallenge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.claim",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.withdrawProtocolBalance",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz withdrawProtocolBalance with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.init",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet._setRelayers",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setRelayers",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setVerifiers",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setVerifiers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setVault",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setVault with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setParams",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.depositStake",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz depositStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.requestUnstake",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz requestUnstake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.withdrawStake",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz withdrawStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "EmergencyFacet.pause",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz pause with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "EmergencyFacet.unpause",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz unpause with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.diamondStorage",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.setContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.contractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.enforceIsContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.diamondCut",
+        "attack_feasibility_0_10": 9,
+        "vectors": [
+          "delegatecall",
+          "dos"
+        ],
+        "attack_script_pseudocode": "deploy malicious logic; route target.diamondCut(userControlledImpl) to overwrite admin slot",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.addFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to addFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.replaceFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to replaceFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.removeFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to removeFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond._removeSelector",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to _removeSelector to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "DiamondCutFacet.diamondCut",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "Diamond.fallback",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "Diamond.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest.setUp",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setUp with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsBridge",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsGov",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsGov with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsEmergency",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsEmergency with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest.test_happy_propose_finalize_claim",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_happy_propose_finalize_claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeInvariants.invariant_placeholder",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz invariant_placeholder with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrantReceiver.arm",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz arm with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrantReceiver.receive",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableClaimMock.claim",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableClaimMock.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrancyAttackTest.test_reentrancy_succeeds_on_vulnerable",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_reentrancy_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReentrancyAttackTest.test_reentrancy_fails_on_real_system",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_reentrancy_fails_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableReplayMock.claim",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "VulnerableReplayMock.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReplayAttackTest.test_replay_succeeds_on_vulnerable",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_replay_succeeds_on_vulnerable with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "ReplayAttackTest.test_replay_blocked_on_real_system",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_replay_blocked_on_real_system with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "UpgradeHijackAttackTest.test_upgrade_hijack_should_be_impossible",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz test_upgrade_hijack_should_be_impossible with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BitmapBypassTest.test_bitmap_zero_must_revert",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_bitmap_zero_must_revert with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GarbageInputDoSTest.test_invalid_signature_length_reverts",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_invalid_signature_length_reverts with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAppStorage.s",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz s with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.hasRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz hasRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.enforceRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl._grantRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _grantRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl._revokeRole",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _revokeRole with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.getRoleAdmin",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz getRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibAccessControl.setRoleAdmin",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setRoleAdmin with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.init",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.enter",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enter with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibReentrancy.exit",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz exit with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap._toU40",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _toU40 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap.countSetBits",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz countSetBits with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibBitmap.isSet",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz isSet with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMerkleProof.leafHash",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz leafHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMerkleProof.verifyHeight10",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz verifyHeight10 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMessageHash.proposalHash",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz proposalHash with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibMessageHash.nonceKey",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz nonceKey with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "MockBLSVerifier.verify",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "MockGroth16Verifier.verify",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz verify with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeVault.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeVault.payout",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz payout with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.bondRequired",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz bondRequired with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.proposeSolanaRoot",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz proposeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.challengeProposal",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz challengeProposal with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.proveSolanaRootWithGroth16",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz proveSolanaRootWithGroth16 with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.finalizeSolanaRoot",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz finalizeSolanaRoot with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.resolveChallenge",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz resolveChallenge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.claim",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeCoreFacet.withdrawProtocolBalance",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz withdrawProtocolBalance with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.init",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz init with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet._setRelayers",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setRelayers",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setRelayers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setVerifiers",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setVerifiers with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setVault",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setVault with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.setParams",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setParams with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.depositStake",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz depositStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.requestUnstake",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz requestUnstake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "GovernanceFacet.withdrawStake",
+        "attack_feasibility_0_10": 5,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz withdrawStake with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "up to full contract ETH balance",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": true,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "EmergencyFacet.pause",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz pause with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "EmergencyFacet.unpause",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz unpause with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.diamondStorage",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondStorage with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.setContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz setContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.contractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz contractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.enforceIsContractOwner",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz enforceIsContractOwner with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.diamondCut",
+        "attack_feasibility_0_10": 9,
+        "vectors": [
+          "delegatecall",
+          "dos"
+        ],
+        "attack_script_pseudocode": "deploy malicious logic; route target.diamondCut(userControlledImpl) to overwrite admin slot",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 1,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.addFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to addFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.replaceFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to replaceFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond.removeFunctions",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to removeFunctions to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "LibDiamond._removeSelector",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "dos"
+        ],
+        "attack_script_pseudocode": "supply max-length input to _removeSelector to force O(n) loop until block gas exhausted",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "DiamondCutFacet.diamondCut",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz diamondCut with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "Diamond.fallback",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz fallback with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "Diamond.receive",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz receive with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest.setUp",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz setUp with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsBridge",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsBridge with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsGov",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsGov with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest._selectorsEmergency",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz _selectorsEmergency with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "HappyPathTest.test_happy_propose_finalize_claim",
+        "attack_feasibility_0_10": 3,
+        "vectors": [
+          "privilege"
+        ],
+        "attack_script_pseudocode": "fuzz test_happy_propose_finalize_claim with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "potentially protocol/vault balance (context dependent)",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      },
+      {
+        "target": "Contract_B",
+        "function": "BridgeInvariants.invariant_placeholder",
+        "attack_feasibility_0_10": 1,
+        "vectors": [],
+        "attack_script_pseudocode": "fuzz invariant_placeholder with malformed calldata, boundary values, and revert-on-receiver conditions",
+        "max_theoretical_theft_eth": "0",
+        "notes": {
+          "external_calls": 0,
+          "reentrancy_guard": false,
+          "checks_effects": true
+        }
+      }
+    ]
+  },
+  "summary": {
+    "beta_high_risk_functions": 2,
+    "alpha_high_risk_functions": 1
+  }
+}

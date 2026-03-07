@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-03-06T01:55:08.968Z",
+  "stage": "failure-injection",
+  "closeChainAnchor": {
+    "status": "failed",
+    "error": "connect ECONNREFUSED 127.0.0.1:9",
+    "txHash": null
+  },
+  "anchorQuery": {
+    "status": "failed",
+    "error": "connect ECONNREFUSED 127.0.0.1:9",
+    "txHash": null
+  }
+}

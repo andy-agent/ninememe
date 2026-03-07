@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-03-06T05:29:19.047Z",
+  "stage": "preflight",
+  "checks": {
+    "rpcReachable": true,
+    "chainIdExpected": 11155111,
+    "chainIdActual": 11155111,
+    "chainIdMatched": true,
+    "latestBlock": 10394307,
+    "fee": {
+      "maxFeePerGasWei": "1000050",
+      "maxPriorityFeePerGasWei": "1000000"
+    },
+    "confirmationsPolicy": 2,
+    "publisherAddress": "0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F",
+    "nonce": 250,
+    "balanceEth": "0.036433691420014899",
+    "expectedContract": "0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7",
+    "contractOnStatus": "0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7",
+    "expectedMode": "diamond_submitBatchWithZK",
+    "txPublisherMode": "configured",
+    "serviceStatusHttpOk": true,
+    "estimatedTxCount": 12,
+    "estimatedGasPerTx": 350000,
+    "estimatedCostEth": "0.00000420021",
+    "budgetCapEth": "0.03",
+    "budgetCapHit": false,
+    "balanceInsufficient": false,
+    "chainEnabled": true,
+    "rpcReachableFromService": true
+  },
+  "destructiveAllowed": true,
+  "stopReason": null
+}

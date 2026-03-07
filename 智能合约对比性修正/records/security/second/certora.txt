@@ -1,0 +1,7 @@
+ERROR: Failed to run Certora Prover typechecker locally.
+Please check the errors below for problems in the specifications (.spec files) or the prover_args defined in the .conf file.
+CRITICAL: [main] ERROR ALWAYS - Found errors in spec/BondRules.spec:
+CRITICAL: [main] ERROR ALWAYS - Error in spec file (BondRules.spec:7:20): Syntax error: unexpected token near `ether`
+
+CVL syntax or type check failed, please fix the issue.
+

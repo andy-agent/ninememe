@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>登录 · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/tokenomics/">经济模型</a>
+          <a href="/security/">安全与合规</a>
+          <a href="/dashboard/">控制台</a>
+          <a href="components.html">组件库</a>
+        </div>
+        <div class="nav-cta">
+          <a class="btn ghost hamburger" id="menuBtn" href="javascript:void(0)">菜单</a>
+          <a class="btn ghost" href="/docs/">文档</a>
+          <a class="btn primary" href="/login.html">登录</a>
+        </div>
+      </div>
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="index.html">首页</a>
+        <a href="/architecture/">架构</a>
+        <a href="/tokenomics/">经济模型</a>
+        <a href="/security/">安全与合规</a>
+        <a href="/dashboard/">控制台</a>
+        <a href="components.html">组件库</a>
+        <div class="hr"></div>
+        <a href="/docs/">文档</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> Sign in</div>
+        <h3 style="margin-top:10px">登录到 NeutralNet 控制台</h3>
+        <p>这是静态 Demo：提交后会在本地保存登录状态（localStorage），用于展示“登录后控制台体验”。</p>
+        <div class="hr"></div>
+        <form id="loginForm">
+          <label for="email">邮箱</label>
+          <input class="input" id="email" type="email" placeholder="user@company.com" required/>
+          <label for="pwd" style="margin-top:12px">密码</label>
+          <input class="input" id="pwd" type="password" placeholder="••••••••" required/>
+          <div style="display:flex; gap:12px; margin-top:14px; flex-wrap:wrap">
+            <button class="btn primary" type="submit">登录</button>
+            <a class="btn ghost" href="index.html">返回首页</a>
+          </div>
+          <div style="margin-top:10px"><small>提示：生产环境需对接 OAuth/SSO、2FA、设备风控与审计日志。</small></div>
+        </form>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge"><i></i> What you get</div>
+        <h3 style="margin-top:10px">登录后：生产级控制台 UI 结构</h3>
+        <div class="hr"></div>
+        <div class="grid two" style="gap:10px">
+          <div class="pill ok"><span class="s"></span> 端点管理与发现</div>
+          <div class="pill ok"><span class="s"></span> Handshake 与预算策略</div>
+          <div class="pill ok"><span class="s"></span> 调用日志与追踪</div>
+          <div class="pill ok"><span class="s"></span> 结算/发票/对账</div>
+          <div class="pill warn"><span class="s"></span> 告警与事件中心</div>
+          <div class="pill warn"><span class="s"></span> 合规/KYC 状态</div>
+        </div>
+        <div class="hr"></div>
+        <p><small>目标：</small>像 Stripe/Cloudflare 一样，把“复杂系统”变成可运营的控制台体验。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite">
+    <div class="title">—</div>
+    <div class="msg">—</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+path	size_bytes	mtime	first_heading
+NeutralNet_V9_三套对外资料体系.md	46434	2026-03-01 12:24:42	NeutralNet V9 三套对外资料体系
+codex开发/NeutralNet_开发说明书_实现对齐_V25.md	3501	2026-02-18 10:29:51	NeutralNet 开发说明书（实现对齐版 V25）
+codex开发/neutralnet-core/README.md	443	2026-02-18 10:27:08	neutralnet-core
+codex开发/neutralnet-core/artifacts/load-test/2026-02-18T02-26-26-055Z/summary.md	251	2026-02-18 10:26:46	Load Test Report
+codex开发/neutralnet-core/artifacts/load-test/2026-02-18T02-27-48-615Z/summary.md	251	2026-02-18 10:28:08	Load Test Report
+codex开发/neutralnet-core/artifacts/load-test/2026-02-18T02-28-36-061Z/summary.md	241	2026-02-18 10:28:56	Load Test Report
+codex开发/neutralnet-core/artifacts/load-test/2026-02-28T04-34-19-940Z/summary.md	238	2026-02-28 12:34:21	Load Test Report
+codex开发/neutralnet-core/docs/oncall-runbook.md	1354	2026-02-28 12:35:17	NeutralNet Core On-call Runbook (Dev)
+codex开发/neutralnet-core/node_modules/@assemblyscript/loader/README.md	318	2026-02-18 10:19:32	AssemblyScript Loader
+codex开发/neutralnet-core/node_modules/@colors/colors/README.md	4484	2026-02-18 10:19:32	@colors/colors ("colors.js")
+codex开发/neutralnet-core/node_modules/@esbuild/darwin-arm64/README.md	145	2026-02-18 00:12:19	esbuild
+codex开发/neutralnet-core/node_modules/@eslint-community/eslint-utils/README.md	1684	2026-02-18 00:12:16	@eslint-community/eslint-utils
+codex开发/neutralnet-core/node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys/README.md	2729	2026-02-18 00:12:16	eslint-visitor-keys
+codex开发/neutralnet-core/node_modules/@eslint-community/regexpp/README.md	5663	2026-02-18 00:12:16	@eslint-community/regexpp
+codex开发/neutralnet-core/node_modules/@eslint/config-array/README.md	17332	2026-02-18 00:12:16	Config Array
+codex开发/neutralnet-core/node_modules/@eslint/config-helpers/README.md	5056	2026-02-18 00:12:16	@eslint/config-helpers
+codex开发/neutralnet-core/node_modules/@eslint/core/README.md	3719	2026-02-18 00:12:16	ESLint Core
+codex开发/neutralnet-core/node_modules/@eslint/js/README.md	2577	2026-02-18 00:12:16	ESLint JavaScript Plugin
+codex开发/neutralnet-core/node_modules/@eslint/object-schema/README.md	8336	2026-02-18 00:12:16	ObjectSchema Package
+codex开发/neutralnet-core/node_modules/@eslint/plugin-kit/README.md	12217	2026-02-18 00:12:16	ESLint Plugin Kit
+codex开发/neutralnet-core/node_modules/@humanfs/core/README.md	3336	2026-02-18 00:12:15	`@humanfs/core`
+codex开发/neutralnet-core/node_modules/@humanfs/node/README.md	3148	2026-02-18 00:12:16	`@humanfs/node`
+codex开发/neutralnet-core/node_modules/@humanwhocodes/module-importer/CHANGELOG.md	530	2026-02-18 00:12:16	Changelog
+codex开发/neutralnet-core/node_modules/@humanwhocodes/module-importer/README.md	2092	2026-02-18 00:12:16	ModuleImporter
+codex开发/neutralnet-core/node_modules/@humanwhocodes/retry/README.md	4267	2026-02-18 00:12:16	Retry utility
+codex开发/neutralnet-core/node_modules/@isaacs/cliui/LICENSE.md	1779	2026-02-18 00:12:15	Blue Oak Model License
+codex开发/neutralnet-core/node_modules/@isaacs/cliui/README.md	3218	2026-02-18 00:12:15	@isaacs/cliui
+codex开发/neutralnet-core/node_modules/@jridgewell/sourcemap-codec/README.md	10051	2026-02-18 00:12:13	@jridgewell/sourcemap-codec
+codex开发/neutralnet-core/node_modules/@noble/hashes/README.md	21606	2026-02-18 00:12:15	noble-hashes
+codex开发/neutralnet-core/node_modules/@paralleldrive/cuid2/README.md	28312	2026-02-18 00:12:15	Cuid2
+codex开发/neutralnet-core/node_modules/@rollup/rollup-darwin-arm64/README.md	90	2026-02-18 00:12:13	`@rollup/rollup-darwin-arm64`
+codex开发/neutralnet-core/node_modules/@standard-schema/spec/README.md	7551	2026-02-18 00:12:15	The specifications
+codex开发/neutralnet-core/node_modules/@types/body-parser/README.md	937	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/chai/README.md	1009	2026-02-18 00:12:14	Installation 
+codex开发/neutralnet-core/node_modules/@types/connect/README.md	562	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/cookiejar/README.md	532	2026-02-18 00:12:16	Installation 
+codex开发/neutralnet-core/node_modules/@types/deep-eql/README.md	1712	2026-02-18 00:12:14	Installation 
+codex开发/neutralnet-core/node_modules/@types/esrecurse/README.md	1990	2026-02-18 00:12:15	Installation 
+codex开发/neutralnet-core/node_modules/@types/estree/README.md	458	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/express-serve-static-core/README.md	928	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/express/README.md	834	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/http-errors/README.md	590	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/json-schema/README.md	622	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/methods/README.md	1729	2026-02-18 00:12:16	Installation 
+codex开发/neutralnet-core/node_modules/@types/node/README.md	1582	2026-02-18 00:12:16	Installation 
+codex开发/neutralnet-core/node_modules/@types/pg/README.md	604	2026-02-18 10:19:32	Installation 
+codex开发/neutralnet-core/node_modules/@types/qs/README.md	803	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/range-parser/README.md	1640	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/send/README.md	620	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/serve-static/README.md	760	2026-02-18 00:12:13	Installation 
+codex开发/neutralnet-core/node_modules/@types/superagent/README.md	1165	2026-02-18 00:12:16	Installation 
+codex开发/neutralnet-core/node_modules/@types/supertest/README.md	690	2026-02-18 00:12:16	Installation 
+codex开发/neutralnet-core/node_modules/@typescript-eslint/eslint-plugin/README.md	754	2026-02-18 00:12:15	`@typescript-eslint/eslint-plugin`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore/README.md	13108	2026-02-18 00:12:13	ignore
+codex开发/neutralnet-core/node_modules/@typescript-eslint/parser/README.md	859	2026-02-18 00:12:15	`@typescript-eslint/parser`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/project-service/README.md	764	2026-02-18 00:12:14	`@typescript-eslint/project-service`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/scope-manager/README.md	696	2026-02-18 00:12:15	`@typescript-eslint/scope-manager`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/tsconfig-utils/README.md	832	2026-02-18 00:12:14	`@typescript-eslint/tsconfig-utils`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/type-utils/README.md	769	2026-02-18 00:12:15	`@typescript-eslint/type-utils`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/types/README.md	432	2026-02-18 00:12:14	`@typescript-eslint/types`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/typescript-estree/README.md	789	2026-02-18 00:12:15	`@typescript-eslint/typescript-estree`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match/LICENSE.md	1096	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match/README.md	3502	2026-02-18 00:12:13	balanced-match
+codex开发/neutralnet-core/node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion/README.md	4252	2026-02-18 00:12:13	brace-expansion
+codex开发/neutralnet-core/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/README.md	16942	2026-02-18 00:12:13	minimatch
+codex开发/neutralnet-core/node_modules/@typescript-eslint/utils/README.md	700	2026-02-18 00:12:14	`@typescript-eslint/utils`
+codex开发/neutralnet-core/node_modules/@typescript-eslint/visitor-keys/README.md	366	2026-02-18 00:12:14	`@typescript-eslint/visitor-keys`
+codex开发/neutralnet-core/node_modules/@vitest/expect/README.md	452	2026-02-18 00:12:14	@vitest/expect
+codex开发/neutralnet-core/node_modules/@vitest/mocker/README.md	225	2026-02-18 00:12:14	@vitest/mocker
+codex开发/neutralnet-core/node_modules/@vitest/runner/README.md	163	2026-02-18 00:12:14	@vitest/runner
+codex开发/neutralnet-core/node_modules/@vitest/snapshot/README.md	2570	2026-02-18 00:12:14	@vitest/snapshot
+codex开发/neutralnet-core/node_modules/@vitest/spy/README.md	63	2026-02-18 00:12:14	@vitest/spy
+codex开发/neutralnet-core/node_modules/accepts/HISTORY.md	5218	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/accepts/README.md	4122	2026-02-18 00:11:09	accepts
+codex开发/neutralnet-core/node_modules/acorn-jsx/README.md	1929	2026-02-18 00:12:13	Acorn-JSX
+codex开发/neutralnet-core/node_modules/acorn/CHANGELOG.md	23249	2026-02-18 00:12:13	8.15.0 (2025-06-08)
+codex开发/neutralnet-core/node_modules/acorn/README.md	10799	2026-02-18 00:12:13	Acorn
+codex开发/neutralnet-core/node_modules/ajv/README.md	85598	2026-02-18 00:12:13	Ajv: Another JSON Schema Validator
+codex开发/neutralnet-core/node_modules/ajv/lib/dotjs/README.md	149	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/ansi-regex/readme.md	2565	2026-02-18 10:19:32	ansi-regex
+codex开发/neutralnet-core/node_modules/ansi-styles/readme.md	4327	2026-02-18 10:19:32	ansi-styles [![Build Status](https://travis-ci.org/chalk/ansi-styles.svg?branch=master)](https://travis-ci.org/chalk/ansi-styles)
+codex开发/neutralnet-core/node_modules/asap/CHANGES.md	2906	2026-02-18 00:12:13	2.0.6
+codex开发/neutralnet-core/node_modules/asap/LICENSE.md	1083	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/asap/README.md	10089	2026-02-18 00:12:13	ASAP
+codex开发/neutralnet-core/node_modules/assertion-error/README.md	1721	2026-02-18 00:12:14	What is AssertionError?
+codex开发/neutralnet-core/node_modules/asynckit/README.md	7640	2026-02-18 00:12:13	asynckit [![NPM Module](https://img.shields.io/npm/v/asynckit.svg?style=flat)](https://www.npmjs.com/package/asynckit)
+codex开发/neutralnet-core/node_modules/autocannon/README.md	36738	2026-02-18 10:19:33	autocannon
+codex开发/neutralnet-core/node_modules/balanced-match/LICENSE.md	1155	2026-02-18 00:12:15	(no heading)
+codex开发/neutralnet-core/node_modules/balanced-match/README.md	1740	2026-02-18 00:12:15	balanced-match
+codex开发/neutralnet-core/node_modules/base64-js/README.md	1143	2026-02-18 10:19:32	install
+codex开发/neutralnet-core/node_modules/body-parser/README.md	19560	2026-02-18 00:11:09	body-parser
+codex开发/neutralnet-core/node_modules/brace-expansion/README.md	2422	2026-02-18 00:12:15	brace-expansion
+codex开发/neutralnet-core/node_modules/buffer/AUTHORS.md	2672	2026-02-18 10:19:32	Authors
+codex开发/neutralnet-core/node_modules/buffer/README.md	17300	2026-02-18 10:19:32	buffer [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+codex开发/neutralnet-core/node_modules/bytes/History.md	1775	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/bytes/Readme.md	4770	2026-02-18 00:11:09	Bytes utility
+codex开发/neutralnet-core/node_modules/call-bind-apply-helpers/CHANGELOG.md	1938	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/call-bind-apply-helpers/README.md	2330	2026-02-18 00:11:09	call-bind-apply-helpers <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/call-bound/CHANGELOG.md	2880	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/call-bound/README.md	1897	2026-02-18 00:11:09	call-bound <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/chai/README.md	6222	2026-02-18 00:12:14	What is Chai?
+codex开发/neutralnet-core/node_modules/chalk/readme.md	13365	2026-02-18 10:19:32	Highlights
+codex开发/neutralnet-core/node_modules/char-spinner/README.md	1002	2026-02-18 10:19:32	char-spinner
+codex开发/neutralnet-core/node_modules/cli-table3/README.md	8129	2026-02-18 10:19:32	Features not in the original cli-table
+codex开发/neutralnet-core/node_modules/color-convert/CHANGELOG.md	1417	2026-02-18 10:19:32	1.0.0 - 2016-01-07
+codex开发/neutralnet-core/node_modules/color-convert/README.md	2853	2026-02-18 10:19:32	color-convert
+codex开发/neutralnet-core/node_modules/color-name/README.md	384	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/color-support/README.md	4582	2026-02-18 10:19:32	color-support
+codex开发/neutralnet-core/node_modules/combined-stream/Readme.md	4551	2026-02-18 00:12:13	combined-stream
+codex开发/neutralnet-core/node_modules/component-emitter/Readme.md	1372	2026-02-18 00:12:13	Emitter [![Build Status](https://travis-ci.org/component/emitter.png)](https://travis-ci.org/component/emitter)
+codex开发/neutralnet-core/node_modules/content-disposition/HISTORY.md	1265	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/content-disposition/README.md	5223	2026-02-18 00:11:09	content-disposition
+codex开发/neutralnet-core/node_modules/content-type/HISTORY.md	523	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/content-type/README.md	2782	2026-02-18 00:11:09	content-type
+codex开发/neutralnet-core/node_modules/cookie-signature/History.md	1481	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/cookie-signature/Readme.md	427	2026-02-18 00:11:09	cookie-signature
+codex开发/neutralnet-core/node_modules/cookie/README.md	11769	2026-02-18 00:11:09	cookie
+codex开发/neutralnet-core/node_modules/cookie/SECURITY.md	1180	2026-02-18 00:11:09	Security Policies and Procedures
+codex开发/neutralnet-core/node_modules/cookiejar/readme.md	2767	2026-02-18 00:12:15	CookieJar
+codex开发/neutralnet-core/node_modules/cross-argv/README.md	574	2026-02-18 10:19:32	cross-argv
+codex开发/neutralnet-core/node_modules/cross-spawn/README.md	4117	2026-02-18 00:12:13	cross-spawn
+codex开发/neutralnet-core/node_modules/debug/README.md	22115	2026-02-18 00:11:09	debug
+codex开发/neutralnet-core/node_modules/delayed-stream/Readme.md	3871	2026-02-18 00:12:13	delayed-stream
+codex开发/neutralnet-core/node_modules/depd/History.md	2256	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/depd/Readme.md	9988	2026-02-18 00:11:09	depd
+codex开发/neutralnet-core/node_modules/dezalgo/README.md	651	2026-02-18 00:12:15	dezalgo
+codex开发/neutralnet-core/node_modules/dotenv/CHANGELOG.md	22083	2026-02-18 10:19:12	Changelog
+codex开发/neutralnet-core/node_modules/dotenv/README-es.md	24508	2026-02-18 10:19:12	dotenv [![NPM version](https://img.shields.io/npm/v/dotenv.svg?style=flat-square)](https://www.npmjs.com/package/dotenv) [![downloads](https://img.shields.io/npm/dw/dotenv)](https://www.npmjs.com/package/dotenv)
+codex开发/neutralnet-core/node_modules/dotenv/README.md	24361	2026-02-18 10:19:12	dotenv [![NPM version](https://img.shields.io/npm/v/dotenv.svg?style=flat-square)](https://www.npmjs.com/package/dotenv) [![downloads](https://img.shields.io/npm/dw/dotenv)](https://www.npmjs.com/package/dotenv)
+codex开发/neutralnet-core/node_modules/dotenv/SECURITY.md	69	2026-02-18 10:19:12	(no heading)
+codex开发/neutralnet-core/node_modules/dunder-proto/CHANGELOG.md	1547	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/dunder-proto/README.md	1907	2026-02-18 00:11:09	dunder-proto <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/ee-first/README.md	2617	2026-02-18 00:11:09	EE First
+codex开发/neutralnet-core/node_modules/emoji-regex/README.md	2691	2026-02-18 10:19:32	emoji-regex [![Build status](https://travis-ci.org/mathiasbynens/emoji-regex.svg?branch=master)](https://travis-ci.org/mathiasbynens/emoji-regex)
+codex开发/neutralnet-core/node_modules/encodeurl/README.md	3221	2026-02-18 00:11:09	Encode URL
+codex开发/neutralnet-core/node_modules/es-define-property/CHANGELOG.md	2296	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/es-define-property/README.md	2056	2026-02-18 00:11:09	es-define-property <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/es-errors/CHANGELOG.md	1833	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/es-errors/README.md	2114	2026-02-18 00:11:09	es-errors <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/es-module-lexer/README.md	10042	2026-02-18 00:12:14	ES Module Lexer 
+codex开发/neutralnet-core/node_modules/es-object-atoms/CHANGELOG.md	2136	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/es-object-atoms/README.md	2603	2026-02-18 00:11:09	es-object-atoms <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/es-set-tostringtag/CHANGELOG.md	4968	2026-02-18 00:12:13	Changelog
+codex开发/neutralnet-core/node_modules/es-set-tostringtag/README.md	2233	2026-02-18 00:12:13	es-set-tostringtag <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/esbuild/LICENSE.md	1069	2026-02-18 00:12:15	(no heading)
+codex开发/neutralnet-core/node_modules/esbuild/README.md	175	2026-02-18 00:12:15	esbuild
+codex开发/neutralnet-core/node_modules/escape-html/Readme.md	707	2026-02-18 00:11:09	escape-html
+codex开发/neutralnet-core/node_modules/escape-string-regexp/readme.md	1059	2026-02-18 00:12:16	escape-string-regexp [![Build Status](https://travis-ci.org/sindresorhus/escape-string-regexp.svg?branch=master)](https://travis-ci.org/sindresorhus/escape-string-regexp)
+codex开发/neutralnet-core/node_modules/eslint-scope/README.md	11411	2026-02-18 00:12:16	ESLint Scope
+codex开发/neutralnet-core/node_modules/eslint-visitor-keys/README.md	5957	2026-02-18 00:12:16	eslint-visitor-keys
+codex开发/neutralnet-core/node_modules/eslint/README.md	20894	2026-02-18 00:12:17	ESLint
+codex开发/neutralnet-core/node_modules/espree/README.md	13556	2026-02-18 00:12:16	Espree
+codex开发/neutralnet-core/node_modules/esquery/README.md	2182	2026-02-18 00:12:16	(no heading)
+codex开发/neutralnet-core/node_modules/esrecurse/README.md	5102	2026-02-18 00:12:13	Esrecurse [![Build Status](https://travis-ci.org/estools/esrecurse.svg?branch=master)](https://travis-ci.org/estools/esrecurse)
+codex开发/neutralnet-core/node_modules/estraverse/README.md	4865	2026-02-18 00:12:13	Estraverse [![Build Status](https://secure.travis-ci.org/estools/estraverse.svg)](http://travis-ci.org/estools/estraverse)
+codex开发/neutralnet-core/node_modules/estree-walker/README.md	1591	2026-02-18 00:12:14	estree-walker
+codex开发/neutralnet-core/node_modules/esutils/README.md	6828	2026-02-18 00:12:13	esutils [![Build Status](https://secure.travis-ci.org/estools/esutils.svg)](http://travis-ci.org/estools/esutils)
+codex开发/neutralnet-core/node_modules/etag/HISTORY.md	1732	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/etag/README.md	4198	2026-02-18 00:11:09	etag
+codex开发/neutralnet-core/node_modules/expect-type/README.md	35321	2026-02-18 00:12:14	expect-type
+codex开发/neutralnet-core/node_modules/expect-type/SECURITY.md	421	2026-02-18 00:12:14	Security Policy
+codex开发/neutralnet-core/node_modules/express/Readme.md	9952	2026-02-18 00:11:09	Table of contents
+codex开发/neutralnet-core/node_modules/fast-deep-equal/README.md	3323	2026-02-18 00:12:13	fast-deep-equal
+codex开发/neutralnet-core/node_modules/fast-json-stable-stringify/README.md	3517	2026-02-18 00:12:13	fast-json-stable-stringify
+codex开发/neutralnet-core/node_modules/fast-levenshtein/LICENSE.md	1100	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/fast-levenshtein/README.md	3414	2026-02-18 00:12:13	fast-levenshtein - Levenshtein algorithm in Javascript
+codex开发/neutralnet-core/node_modules/fast-safe-stringify/CHANGELOG.md	364	2026-02-18 00:12:15	Changelog
+codex开发/neutralnet-core/node_modules/fast-safe-stringify/readme.md	6102	2026-02-18 00:12:15	fast-safe-stringify
+codex开发/neutralnet-core/node_modules/fdir/README.md	3851	2026-02-18 00:12:13	🚄 Quickstart
+codex开发/neutralnet-core/node_modules/file-entry-cache/README.md	5495	2026-02-18 00:12:16	file-entry-cache
+codex开发/neutralnet-core/node_modules/finalhandler/HISTORY.md	5469	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/finalhandler/README.md	4418	2026-02-18 00:11:09	finalhandler
+codex开发/neutralnet-core/node_modules/find-up/readme.md	4025	2026-02-18 00:12:16	find-up [![Build Status](https://travis-ci.com/sindresorhus/find-up.svg?branch=master)](https://travis-ci.com/github/sindresorhus/find-up)
+codex开发/neutralnet-core/node_modules/flat-cache/README.md	3066	2026-02-18 00:12:15	flat-cache
+codex开发/neutralnet-core/node_modules/flat-cache/changelog.md	16026	2026-02-18 00:12:15	flat-cache - Changelog
+codex开发/neutralnet-core/node_modules/flatted/README.md	4608	2026-02-18 00:12:13	flatted
+codex开发/neutralnet-core/node_modules/form-data/CHANGELOG.md	48300	2026-02-18 00:12:13	Changelog
+codex开发/neutralnet-core/node_modules/form-data/README.md	12034	2026-02-18 00:12:13	Form-Data [![NPM Module](https://img.shields.io/npm/v/form-data.svg)](https://www.npmjs.com/package/form-data) [![Join the chat at https://gitter.im/form-data/form-data](http://form-data.github.io/images/gitterbadge.svg)](https://gitter.im/form-data/form-data)
+codex开发/neutralnet-core/node_modules/form-data/node_modules/mime-db/HISTORY.md	12581	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/form-data/node_modules/mime-db/README.md	4091	2026-02-18 00:12:13	mime-db
+codex开发/neutralnet-core/node_modules/form-data/node_modules/mime-types/HISTORY.md	8812	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/form-data/node_modules/mime-types/README.md	3481	2026-02-18 00:12:13	mime-types
+codex开发/neutralnet-core/node_modules/formidable/README.md	38565	2026-02-18 00:12:15	formidable [![npm version][npmv-img]][npmv-url] [![MIT license][license-img]][license-url] [![Libera Manifesto][libera-manifesto-img]][libera-manifesto-url] [![Twitter][twitter-img]][twitter-url]
+codex开发/neutralnet-core/node_modules/formidable/README_pt_BR.md	37760	2026-02-18 00:12:15	formidable [![npm version][npmv-img]][npmv-url] [![MIT license][license-img]][license-url] [![Libera Manifesto][libera-manifesto-img]][libera-manifesto-url] [![Twitter][twitter-img]][twitter-url]
+codex开发/neutralnet-core/node_modules/forwarded/HISTORY.md	400	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/forwarded/README.md	1654	2026-02-18 00:11:09	forwarded
+codex开发/neutralnet-core/node_modules/fresh/HISTORY.md	1844	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/fresh/README.md	3348	2026-02-18 00:11:09	fresh
+codex开发/neutralnet-core/node_modules/fsevents/README.md	3203	2026-02-18 00:19:21	fsevents
+codex开发/neutralnet-core/node_modules/function-bind/.github/SECURITY.md	157	2026-02-18 00:11:09	Security
+codex开发/neutralnet-core/node_modules/function-bind/CHANGELOG.md	13812	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/function-bind/README.md	1755	2026-02-18 00:11:09	function-bind <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/get-intrinsic/CHANGELOG.md	15537	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/get-intrinsic/README.md	2791	2026-02-18 00:11:09	get-intrinsic <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/get-proto/CHANGELOG.md	1054	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/get-proto/README.md	1794	2026-02-18 00:11:09	get-proto <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/get-tsconfig/README.md	6582	2026-02-18 00:12:15	Features
+codex开发/neutralnet-core/node_modules/glob-parent/README.md	4198	2026-02-18 00:12:13	glob-parent
+codex开发/neutralnet-core/node_modules/gopd/CHANGELOG.md	3077	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/gopd/README.md	1562	2026-02-18 00:11:09	gopd <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/has-async-hooks/CHANGELOG.md	196	2026-02-18 10:19:33	has-async-hooks change log
+codex开发/neutralnet-core/node_modules/has-async-hooks/LICENSE.md	628	2026-02-18 10:19:33	[Apache License 2.0](https://spdx.org/licenses/Apache-2.0)
+codex开发/neutralnet-core/node_modules/has-async-hooks/README.md	656	2026-02-18 10:19:33	has-async-hooks
+codex开发/neutralnet-core/node_modules/has-flag/readme.md	1600	2026-02-18 10:19:32	has-flag [![Build Status](https://travis-ci.org/sindresorhus/has-flag.svg?branch=master)](https://travis-ci.org/sindresorhus/has-flag)
+codex开发/neutralnet-core/node_modules/has-symbols/CHANGELOG.md	9431	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/has-symbols/README.md	2044	2026-02-18 00:11:09	has-symbols <sup>[![Version Badge][2]][1]</sup>
+codex开发/neutralnet-core/node_modules/has-tostringtag/CHANGELOG.md	3543	2026-02-18 00:12:13	Changelog
+codex开发/neutralnet-core/node_modules/has-tostringtag/README.md	2190	2026-02-18 00:12:13	has-tostringtag <sup>[![Version Badge][2]][1]</sup>
+codex开发/neutralnet-core/node_modules/hasown/CHANGELOG.md	2579	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/hasown/README.md	1613	2026-02-18 00:11:09	hasown <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/hdr-histogram-js/README.md	16264	2026-02-18 10:19:33	HdrHistogramJS
+codex开发/neutralnet-core/node_modules/hdr-histogram-percentiles-obj/readme.md	1694	2026-02-18 10:19:32	hdr-histogram-percentiles-obj
+codex开发/neutralnet-core/node_modules/http-errors/HISTORY.md	4094	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/http-errors/README.md	5962	2026-02-18 00:11:09	http-errors
+codex开发/neutralnet-core/node_modules/http-parser-js/LICENSE.md	5180	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/http-parser-js/README.md	1848	2026-02-18 10:19:32	HTTP Parser
+codex开发/neutralnet-core/node_modules/hyperid/README.md	3171	2026-02-18 10:19:33	hyperid
+codex开发/neutralnet-core/node_modules/hyperid/node_modules/uuid/CHANGELOG.md	12680	2026-02-18 10:19:32	Changelog
+codex开发/neutralnet-core/node_modules/hyperid/node_modules/uuid/CONTRIBUTING.md	513	2026-02-18 10:19:32	Contributing
+codex开发/neutralnet-core/node_modules/hyperid/node_modules/uuid/LICENSE.md	1109	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/hyperid/node_modules/uuid/README.md	16564	2026-02-18 10:19:32	uuid [![CI](https://github.com/uuidjs/uuid/workflows/CI/badge.svg)](https://github.com/uuidjs/uuid/actions?query=workflow%3ACI) [![Browser](https://github.com/uuidjs/uuid/workflows/Browser/badge.svg)](https://github.com/uuidjs/uuid/actions?query=workflow%3ABrowser)
+codex开发/neutralnet-core/node_modules/iconv-lite/README.md	6587	2026-02-18 00:11:09	iconv-lite: Pure JS character encoding conversion
+codex开发/neutralnet-core/node_modules/ieee754/README.md	1651	2026-02-18 10:19:32	ieee754 [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+codex开发/neutralnet-core/node_modules/ignore/README.md	11798	2026-02-18 00:12:16	ignore
+codex开发/neutralnet-core/node_modules/imurmurhash/README.md	4763	2026-02-18 00:12:13	MurmurHash3 ([string], [seed])
+codex开发/neutralnet-core/node_modules/inherits/README.md	1625	2026-02-18 00:11:09	usage
+codex开发/neutralnet-core/node_modules/ipaddr.js/README.md	8309	2026-02-18 00:11:09	ipaddr.js — an IPv6 and IPv4 address manipulation library [![Build Status](https://travis-ci.org/whitequark/ipaddr.js.svg)](https://travis-ci.org/whitequark/ipaddr.js)
+codex开发/neutralnet-core/node_modules/is-extglob/README.md	3469	2026-02-18 00:12:13	is-extglob [![NPM version](https://img.shields.io/npm/v/is-extglob.svg?style=flat)](https://www.npmjs.com/package/is-extglob) [![NPM downloads](https://img.shields.io/npm/dm/is-extglob.svg?style=flat)](https://npmjs.org/package/is-extglob) [![Build Status](https://img.shields.io/travis/jonschlinkert/is-extglob.svg?style=flat)](https://travis-ci.org/jonschlinkert/is-extglob)
+codex开发/neutralnet-core/node_modules/is-fullwidth-code-point/readme.md	843	2026-02-18 10:19:32	is-fullwidth-code-point [![Build Status](https://travis-ci.org/sindresorhus/is-fullwidth-code-point.svg?branch=master)](https://travis-ci.org/sindresorhus/is-fullwidth-code-point)
+codex开发/neutralnet-core/node_modules/is-glob/README.md	7145	2026-02-18 00:12:13	is-glob [![NPM version](https://img.shields.io/npm/v/is-glob.svg?style=flat)](https://www.npmjs.com/package/is-glob) [![NPM monthly downloads](https://img.shields.io/npm/dm/is-glob.svg?style=flat)](https://npmjs.org/package/is-glob) [![NPM total downloads](https://img.shields.io/npm/dt/is-glob.svg?style=flat)](https://npmjs.org/package/is-glob) [![Build Status](https://img.shields.io/github/workflow/status/micromatch/is-glob/dev)](https://github.com/micromatch/is-glob/actions)
+codex开发/neutralnet-core/node_modules/is-promise/readme.md	864	2026-02-18 00:11:09	is-promise
+codex开发/neutralnet-core/node_modules/isexe/README.md	1395	2026-02-18 00:12:13	isexe
+codex开发/neutralnet-core/node_modules/jackspeak/LICENSE.md	1550	2026-02-18 00:12:16	Blue Oak Model License
+codex开发/neutralnet-core/node_modules/jackspeak/README.md	12594	2026-02-18 00:12:16	jackspeak
+codex开发/neutralnet-core/node_modules/json-buffer/README.md	659	2026-02-18 00:12:13	json-buffer
+codex开发/neutralnet-core/node_modules/json-schema-traverse/README.md	2694	2026-02-18 00:12:13	json-schema-traverse
+codex开发/neutralnet-core/node_modules/keyv/README.md	15631	2026-02-18 00:12:13	Features
+codex开发/neutralnet-core/node_modules/levn/README.md	10468	2026-02-18 00:12:13	levn [![Build Status](https://travis-ci.org/gkz/levn.png)](https://travis-ci.org/gkz/levn) <a name="levn" />
+codex开发/neutralnet-core/node_modules/locate-path/readme.md	2205	2026-02-18 00:12:15	locate-path [![Build Status](https://travis-ci.com/sindresorhus/locate-path.svg?branch=master)](https://travis-ci.com/github/sindresorhus/locate-path)
+codex开发/neutralnet-core/node_modules/lodash.chunk/README.md	446	2026-02-18 10:19:33	lodash.chunk v4.2.0
+codex开发/neutralnet-core/node_modules/lodash.clonedeep/README.md	474	2026-02-18 10:19:32	lodash.clonedeep v4.5.0
+codex开发/neutralnet-core/node_modules/lodash.flatten/README.md	460	2026-02-18 10:19:33	lodash.flatten v4.4.0
+codex开发/neutralnet-core/node_modules/magic-string/README.md	12608	2026-02-18 00:12:13	magic-string
+codex开发/neutralnet-core/node_modules/manage-path/CODE_OF_CONDUCT.md	1577	2026-02-18 10:19:33	Contributor Code of Conduct
+codex开发/neutralnet-core/node_modules/manage-path/README.md	1963	2026-02-18 10:19:33	manage-path
+codex开发/neutralnet-core/node_modules/math-intrinsics/CHANGELOG.md	1466	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/math-intrinsics/README.md	1884	2026-02-18 00:11:09	math-intrinsics <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/media-typer/HISTORY.md	1155	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/media-typer/README.md	2992	2026-02-18 00:11:09	media-typer
+codex开发/neutralnet-core/node_modules/merge-descriptors/readme.md	930	2026-02-18 00:11:09	merge-descriptors
+codex开发/neutralnet-core/node_modules/methods/HISTORY.md	427	2026-02-18 00:12:13	(no heading)
+codex开发/neutralnet-core/node_modules/methods/README.md	1694	2026-02-18 00:12:13	Methods
+codex开发/neutralnet-core/node_modules/mime-db/HISTORY.md	13886	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/mime-db/README.md	4949	2026-02-18 00:11:09	mime-db
+codex开发/neutralnet-core/node_modules/mime-types/HISTORY.md	9923	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/mime-types/README.md	4472	2026-02-18 00:11:09	mime-types
+codex开发/neutralnet-core/node_modules/mime/CHANGELOG.md	12521	2026-02-18 00:12:13	Changelog
+codex开发/neutralnet-core/node_modules/mime/README.md	5641	2026-02-18 00:12:13	Mime
+codex开发/neutralnet-core/node_modules/minimatch/LICENSE.md	1550	2026-02-18 00:12:16	Blue Oak Model License
+codex开发/neutralnet-core/node_modules/minimatch/README.md	16948	2026-02-18 00:12:16	minimatch
+codex开发/neutralnet-core/node_modules/minimist/CHANGELOG.md	21542	2026-02-18 10:19:32	Changelog
+codex开发/neutralnet-core/node_modules/minimist/README.md	3609	2026-02-18 10:19:32	minimist <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/ms/license.md	1079	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/ms/readme.md	1886	2026-02-18 00:11:09	ms
+codex开发/neutralnet-core/node_modules/nanoid/README.md	1552	2026-02-18 00:12:13	Nano ID
+codex开发/neutralnet-core/node_modules/natural-compare/README.md	3352	2026-02-18 00:12:13	Installation
+codex开发/neutralnet-core/node_modules/negotiator/HISTORY.md	2619	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/negotiator/README.md	5330	2026-02-18 00:11:09	negotiator
+codex开发/neutralnet-core/node_modules/object-inspect/CHANGELOG.md	36562	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/obug/README.md	3070	2026-02-18 00:12:14	obug
+codex开发/neutralnet-core/node_modules/on-finished/HISTORY.md	1865	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/on-finished/README.md	5160	2026-02-18 00:11:09	on-finished
+codex开发/neutralnet-core/node_modules/on-net-listen/README.md	1181	2026-02-18 10:19:33	on-net-listen
+codex开发/neutralnet-core/node_modules/once/README.md	1772	2026-02-18 00:11:09	once
+codex开发/neutralnet-core/node_modules/optionator/CHANGELOG.md	1995	2026-02-18 00:12:13	0.9.0
+codex开发/neutralnet-core/node_modules/optionator/README.md	15047	2026-02-18 00:12:13	Optionator
+codex开发/neutralnet-core/node_modules/p-limit/readme.md	2770	2026-02-18 00:12:15	p-limit
+codex开发/neutralnet-core/node_modules/p-locate/readme.md	2557	2026-02-18 00:12:15	p-locate [![Build Status](https://travis-ci.com/sindresorhus/p-locate.svg?branch=master)](https://travis-ci.com/github/sindresorhus/p-locate)
+codex开发/neutralnet-core/node_modules/pako/CHANGELOG.md	4138	2026-02-18 10:19:32	Changelog
+codex开发/neutralnet-core/node_modules/pako/README.md	6066	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/parseurl/HISTORY.md	1043	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/parseurl/README.md	4094	2026-02-18 00:11:09	parseurl
+codex开发/neutralnet-core/node_modules/path-exists/readme.md	1427	2026-02-18 00:12:13	path-exists [![Build Status](https://travis-ci.org/sindresorhus/path-exists.svg?branch=master)](https://travis-ci.org/sindresorhus/path-exists)
+codex开发/neutralnet-core/node_modules/path-key/readme.md	1347	2026-02-18 00:12:13	path-key [![Build Status](https://travis-ci.org/sindresorhus/path-key.svg?branch=master)](https://travis-ci.org/sindresorhus/path-key)
+codex开发/neutralnet-core/node_modules/path-to-regexp/Readme.md	7850	2026-02-18 00:11:09	Path-to-RegExp
+codex开发/neutralnet-core/node_modules/pathe/README.md	3048	2026-02-18 00:12:15	🛣️ pathe
+codex开发/neutralnet-core/node_modules/pg-cloudflare/README.md	4383	2026-02-18 10:19:12	pg-cloudflare
+codex开发/neutralnet-core/node_modules/pg-connection-string/README.md	4933	2026-02-18 10:19:12	Usage
+codex开发/neutralnet-core/node_modules/pg-int8/README.md	389	2026-02-18 10:19:12	(no heading)
+codex开发/neutralnet-core/node_modules/pg-pool/README.md	13144	2026-02-18 10:19:12	pg-pool
+codex开发/neutralnet-core/node_modules/pg-protocol/README.md	150	2026-02-18 10:19:11	pg-protocol
+codex开发/neutralnet-core/node_modules/pg-types/README.md	3831	2026-02-18 10:19:11	pg-types
+codex开发/neutralnet-core/node_modules/pg/README.md	4316	2026-02-18 10:19:12	node-postgres
+codex开发/neutralnet-core/node_modules/pgpass/README.md	3294	2026-02-18 10:19:12	pgpass
+codex开发/neutralnet-core/node_modules/picocolors/README.md	622	2026-02-18 00:12:13	picocolors
+codex开发/neutralnet-core/node_modules/picomatch/README.md	28608	2026-02-18 00:12:13	Why picomatch?
+codex开发/neutralnet-core/node_modules/postcss/README.md	1200	2026-02-18 00:12:13	PostCSS
+codex开发/neutralnet-core/node_modules/postgres-array/readme.md	692	2026-02-18 10:19:12	postgres-array [![Build Status](https://travis-ci.org/bendrucker/postgres-array.svg?branch=master)](https://travis-ci.org/bendrucker/postgres-array)
+codex开发/neutralnet-core/node_modules/postgres-bytea/readme.md	504	2026-02-18 10:19:11	postgres-bytea [![Build Status](https://travis-ci.org/bendrucker/postgres-bytea.svg?branch=master)](https://travis-ci.org/bendrucker/postgres-bytea)
+codex开发/neutralnet-core/node_modules/postgres-date/readme.md	1521	2026-02-18 10:19:11	postgres-date [![Build Status](https://travis-ci.org/bendrucker/postgres-date.svg?branch=master)](https://travis-ci.org/bendrucker/postgres-date) [![Greenkeeper badge](https://badges.greenkeeper.io/bendrucker/postgres-date.svg)](https://greenkeeper.io/)
+codex开发/neutralnet-core/node_modules/postgres-interval/readme.md	1115	2026-02-18 10:19:11	postgres-interval [![Build Status](https://travis-ci.org/bendrucker/postgres-interval.svg?branch=master)](https://travis-ci.org/bendrucker/postgres-interval) [![Greenkeeper badge](https://badges.greenkeeper.io/bendrucker/postgres-interval.svg)](https://greenkeeper.io/)
+codex开发/neutralnet-core/node_modules/prelude-ls/CHANGELOG.md	4123	2026-02-18 00:12:13	1.2.1
+codex开发/neutralnet-core/node_modules/prelude-ls/README.md	613	2026-02-18 00:12:13	prelude.ls [![Build Status](https://travis-ci.org/gkz/prelude-ls.png?branch=master)](https://travis-ci.org/gkz/prelude-ls)
+codex开发/neutralnet-core/node_modules/pretty-bytes/readme.md	3704	2026-02-18 10:19:33	pretty-bytes
+codex开发/neutralnet-core/node_modules/progress/CHANGELOG.md	3388	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/progress/Readme.md	3516	2026-02-18 10:19:32	Installation
+codex开发/neutralnet-core/node_modules/proxy-addr/HISTORY.md	2991	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/proxy-addr/README.md	4131	2026-02-18 00:11:09	proxy-addr
+codex开发/neutralnet-core/node_modules/punycode/README.md	5719	2026-02-18 00:12:13	Punycode.js [![punycode on npm](https://img.shields.io/npm/v/punycode)](https://www.npmjs.com/package/punycode) [![](https://data.jsdelivr.com/v1/package/npm/punycode/badge)](https://www.jsdelivr.com/package/npm/punycode)
+codex开发/neutralnet-core/node_modules/qs/.github/SECURITY.md	413	2026-02-18 00:11:09	Security
+codex开发/neutralnet-core/node_modules/qs/.github/THREAT_MODEL.md	4665	2026-02-18 00:11:09	Threat Model for qs (querystring parsing library)
+codex开发/neutralnet-core/node_modules/qs/CHANGELOG.md	40649	2026-02-18 00:11:09	**6.15.0**
+codex开发/neutralnet-core/node_modules/qs/LICENSE.md	1600	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/qs/README.md	26906	2026-02-18 00:11:09	qs <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/range-parser/HISTORY.md	917	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/range-parser/README.md	2278	2026-02-18 00:11:09	range-parser
+codex开发/neutralnet-core/node_modules/raw-body/README.md	6553	2026-02-18 00:11:09	raw-body
+codex开发/neutralnet-core/node_modules/reinterval/README.md	2123	2026-02-18 10:19:33	reInterval
+codex开发/neutralnet-core/node_modules/resolve-pkg-maps/README.md	7773	2026-02-18 00:12:15	resolve-pkg-maps
+codex开发/neutralnet-core/node_modules/retimer/README.md	1568	2026-02-18 10:19:32	retimer&nbsp;&nbsp;[![Build Status](https://travis-ci.org/mcollina/retimer.png)](https://travis-ci.org/mcollina/retimer)
+codex开发/neutralnet-core/node_modules/rollup/LICENSE.md	35231	2026-02-18 00:12:13	Rollup core license
+codex开发/neutralnet-core/node_modules/rollup/README.md	10005	2026-02-18 00:12:13	Overview
+codex开发/neutralnet-core/node_modules/router/HISTORY.md	6571	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/router/README.md	12656	2026-02-18 00:11:09	router
+codex开发/neutralnet-core/node_modules/safer-buffer/Porting-Buffer.md	12794	2026-02-18 00:11:09	Porting to the Buffer.from/Buffer.alloc API
+codex开发/neutralnet-core/node_modules/safer-buffer/Readme.md	8261	2026-02-18 00:11:09	safer-buffer [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![javascript style guide][standard-image]][standard-url] [![Security Responsible Disclosure][secuirty-image]][secuirty-url]
+codex开发/neutralnet-core/node_modules/semver/README.md	24811	2026-02-18 00:12:14	Install
+codex开发/neutralnet-core/node_modules/send/README.md	9062	2026-02-18 00:11:09	send
+codex开发/neutralnet-core/node_modules/serve-static/README.md	7464	2026-02-18 00:11:09	serve-static
+codex开发/neutralnet-core/node_modules/setprototypeof/README.md	844	2026-02-18 00:11:09	Polyfill for `Object.setPrototypeOf`
+codex开发/neutralnet-core/node_modules/shebang-command/readme.md	495	2026-02-18 00:12:13	shebang-command [![Build Status](https://travis-ci.org/kevva/shebang-command.svg?branch=master)](https://travis-ci.org/kevva/shebang-command)
+codex开发/neutralnet-core/node_modules/shebang-regex/readme.md	649	2026-02-18 00:12:13	shebang-regex [![Build Status](https://travis-ci.org/sindresorhus/shebang-regex.svg?branch=master)](https://travis-ci.org/sindresorhus/shebang-regex)
+codex开发/neutralnet-core/node_modules/side-channel-list/CHANGELOG.md	818	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/side-channel-list/README.md	2285	2026-02-18 00:11:09	side-channel-list <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/side-channel-map/CHANGELOG.md	1191	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/side-channel-map/README.md	2278	2026-02-18 00:11:09	side-channel-map <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/side-channel-weakmap/CHANGELOG.md	1477	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/side-channel-weakmap/README.md	2342	2026-02-18 00:11:09	side-channel-weakmap <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/side-channel/CHANGELOG.md	10450	2026-02-18 00:11:09	Changelog
+codex开发/neutralnet-core/node_modules/side-channel/README.md	2152	2026-02-18 00:11:09	side-channel <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+codex开发/neutralnet-core/node_modules/siginfo/README.md	1130	2026-02-18 00:12:14	`siginfo`
+codex开发/neutralnet-core/node_modules/source-map-js/README.md	26040	2026-02-18 00:12:13	Source Map JS
+codex开发/neutralnet-core/node_modules/split2/README.md	3381	2026-02-18 10:19:11	Split2(matcher, mapper, options)
+codex开发/neutralnet-core/node_modules/stackback/README.md	1900	2026-02-18 00:12:14	stackback
+codex开发/neutralnet-core/node_modules/statuses/HISTORY.md	1628	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/statuses/README.md	3866	2026-02-18 00:11:09	statuses
+codex开发/neutralnet-core/node_modules/std-env/README.md	2702	2026-02-18 00:12:13	std-env
+codex开发/neutralnet-core/node_modules/string-width/readme.md	1396	2026-02-18 10:19:32	string-width
+codex开发/neutralnet-core/node_modules/strip-ansi/readme.md	1599	2026-02-18 10:19:32	strip-ansi [![Build Status](https://travis-ci.org/chalk/strip-ansi.svg?branch=master)](https://travis-ci.org/chalk/strip-ansi)
+codex开发/neutralnet-core/node_modules/superagent/README.md	10609	2026-02-18 00:12:15	superagent
+codex开发/neutralnet-core/node_modules/supertest/README.md	13499	2026-02-18 00:12:16	[supertest](https://forwardemail.github.io/superagent/)
+codex开发/neutralnet-core/node_modules/supports-color/readme.md	2294	2026-02-18 10:19:32	supports-color [![Build Status](https://travis-ci.org/chalk/supports-color.svg?branch=master)](https://travis-ci.org/chalk/supports-color)
+codex开发/neutralnet-core/node_modules/timestring/CHANGELOG.md	1685	2026-02-18 10:19:32	Changelog
+codex开发/neutralnet-core/node_modules/timestring/README.md	4760	2026-02-18 10:19:32	timestring
+codex开发/neutralnet-core/node_modules/tinybench/README.md	13406	2026-02-18 00:12:15	Tinybench 🔎
+codex开发/neutralnet-core/node_modules/tinyexec/README.md	6140	2026-02-18 00:12:15	tinyexec 📟
+codex开发/neutralnet-core/node_modules/tinyglobby/README.md	932	2026-02-18 00:12:13	tinyglobby
+codex开发/neutralnet-core/node_modules/tinyrainbow/README.md	508	2026-02-18 00:12:14	tinyrainbow
+codex开发/neutralnet-core/node_modules/toidentifier/HISTORY.md	128	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/toidentifier/README.md	1803	2026-02-18 00:11:09	toidentifier
+codex开发/neutralnet-core/node_modules/ts-api-utils/LICENSE.md	1038	2026-02-18 00:12:15	MIT License
+codex开发/neutralnet-core/node_modules/ts-api-utils/README.md	1707	2026-02-18 00:12:15	Usage
+codex开发/neutralnet-core/node_modules/tsx/README.md	1375	2026-02-18 00:12:16	Sponsors
+codex开发/neutralnet-core/node_modules/type-check/README.md	10220	2026-02-18 00:12:13	type-check [![Build Status](https://travis-ci.org/gkz/type-check.png?branch=master)](https://travis-ci.org/gkz/type-check)
+codex开发/neutralnet-core/node_modules/type-is/HISTORY.md	6864	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/type-is/README.md	6504	2026-02-18 00:11:09	type-is
+codex开发/neutralnet-core/node_modules/typescript-eslint/README.md	688	2026-02-18 00:12:16	`typescript-eslint`
+codex开发/neutralnet-core/node_modules/typescript/README.md	2842	2026-02-18 00:12:13	TypeScript 
+codex开发/neutralnet-core/node_modules/typescript/SECURITY.md	2656	2026-02-18 00:12:13	Security
+codex开发/neutralnet-core/node_modules/undici-types/README.md	455	2026-02-18 00:12:13	undici-types
+codex开发/neutralnet-core/node_modules/unpipe/HISTORY.md	59	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/unpipe/README.md	1250	2026-02-18 00:11:09	unpipe
+codex开发/neutralnet-core/node_modules/uri-js/README.md	6416	2026-02-18 00:12:13	URI.js
+codex开发/neutralnet-core/node_modules/uuid-parse/HISTORY.md	172	2026-02-18 10:19:32	1.1.0
+codex开发/neutralnet-core/node_modules/uuid-parse/LICENSE.md	1087	2026-02-18 10:19:32	(no heading)
+codex开发/neutralnet-core/node_modules/uuid-parse/README.md	1450	2026-02-18 10:19:32	uuid-parse [![Build Status](https://secure.travis-ci.org/zefferus/uuid-parse.svg?branch=parse)](http://travis-ci.org/zefferus/uuid-parse) #
+codex开发/neutralnet-core/node_modules/uuid/LICENSE.md	1109	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/uuid/README.md	17309	2026-02-18 00:11:09	uuid [![CI](https://github.com/uuidjs/uuid/workflows/CI/badge.svg)](https://github.com/uuidjs/uuid/actions?query=workflow%3ACI) [![Browser](https://github.com/uuidjs/uuid/workflows/Browser/badge.svg)](https://github.com/uuidjs/uuid/actions/workflows/browser.yml)
+codex开发/neutralnet-core/node_modules/vary/HISTORY.md	792	2026-02-18 00:11:09	(no heading)
+codex开发/neutralnet-core/node_modules/vary/README.md	2716	2026-02-18 00:11:09	vary
+codex开发/neutralnet-core/node_modules/vite/LICENSE.md	101182	2026-02-18 00:12:15	Vite core license
+codex开发/neutralnet-core/node_modules/vite/README.md	1152	2026-02-18 00:12:15	Vite ⚡
+codex开发/neutralnet-core/node_modules/vitest/LICENSE.md	32562	2026-02-18 00:12:17	Vitest core license
+codex开发/neutralnet-core/node_modules/vitest/README.md	261	2026-02-18 00:12:17	vitest
+codex开发/neutralnet-core/node_modules/which/CHANGELOG.md	2667	2026-02-18 00:12:13	Changes
+codex开发/neutralnet-core/node_modules/which/README.md	1352	2026-02-18 00:12:13	which
+codex开发/neutralnet-core/node_modules/why-is-node-running/README.md	2534	2026-02-18 00:12:14	why-is-node-running
+codex开发/neutralnet-core/node_modules/word-wrap/README.md	6336	2026-02-18 00:12:13	word-wrap [![NPM version](https://img.shields.io/npm/v/word-wrap.svg?style=flat)](https://www.npmjs.com/package/word-wrap) [![NPM monthly downloads](https://img.shields.io/npm/dm/word-wrap.svg?style=flat)](https://npmjs.org/package/word-wrap) [![NPM total downloads](https://img.shields.io/npm/dt/word-wrap.svg?style=flat)](https://npmjs.org/package/word-wrap) [![Linux Build Status](https://img.shields.io/travis/jonschlinkert/word-wrap.svg?style=flat&label=Travis)](https://travis-ci.org/jonschlinkert/word-wrap)
+codex开发/neutralnet-core/node_modules/wrappy/README.md	685	2026-02-18 00:11:09	wrappy
+codex开发/neutralnet-core/node_modules/xtend/README.md	726	2026-02-18 10:19:11	xtend
+codex开发/neutralnet-core/node_modules/yocto-queue/readme.md	2096	2026-02-18 00:12:15	yocto-queue [![](https://badgen.net/bundlephobia/minzip/yocto-queue)](https://bundlephobia.com/result?p=yocto-queue)
+codex开发/neutralnet-core/node_modules/zod/README.md	6281	2026-02-18 00:11:09	[Read the docs →](https://zod.dev/api)
+codex开发/开发过程回溯_V25.md	1983	2026-02-18 10:29:51	NeutralNet 开发过程回溯（V25）
+codex开发/开发过程回溯_V26.md	2270	2026-02-18 12:20:33	NeutralNet 开发过程回溯（V26 修复补丁）
+codex开发/自动开发任务节点_V25.md	3376	2026-02-18 10:29:51	NeutralNet 自动开发任务节点（V25）
+codex开发/自动开发任务节点_V26.md	1413	2026-02-18 12:20:44	NeutralNet 自动开发任务节点（V26 修复版）
+doc/PROJECT_SUMMARY.md	10281	2026-03-01 22:41:21	coin-vpn (NeutralNet) 项目总结文档
+doc/README.md	765	2026-03-01 22:27:32	coin-vpn Documentation Index
+doc/change-record.md	22653	2026-03-01 13:39:23	Change Record - coin-vpn
+doc/design-first-gap-analysis-v6.md	2416	2026-02-28 22:04:08	Design-First Gap Analysis (v6 Baseline)
+doc/long-cycle-alignment-report.md	1959	2026-02-28 12:35:30	Long-cycle Alignment Report (Q03)
+doc/project-record.md	1036	2026-02-27 23:04:35	Project Record - coin-vpn
+doc/regression-record.md	24620	2026-03-01 13:39:23	Regression Record - coin-vpn
+doc/reports/v6-4round-regression-20260228T142503.md	876	2026-02-28 22:25:11	v6 四轮回归报告
+doc/reports/v6-4round-regression-20260301T042355-local.md	941	2026-03-01 12:24:03	v6 四轮回归报告
+doc/reports/v6-4round-regression-20260301T042413-server.md	951	2026-03-01 12:24:22	v6 四轮回归报告
+doc/reports/v6-4round-regression-20260301T042510-server-postdeploy.md	951	2026-03-01 12:25:18	v6 四轮回归报告
+doc/reports/v6-4round-regression-20260301T042608-server-postdeploy.md	951	2026-03-01 12:26:17	v6 四轮回归报告
+doc/reports/v6-4round-regression-20260301T053828-server-v3update.md	951	2026-03-01 13:38:37	v6 四轮回归报告
+doc/run-record.md	35059	2026-03-01 13:39:23	Run Record - coin-vpn
+doc/task-record.md	908	2026-03-01 22:30:58	coin-vpn Task Record
+doc/task-review.md	945	2026-03-01 22:30:58	coin-vpn Task Review
+doc/开发记录.md	21705	2026-02-28 22:58:06	开发记录（自动整理）- coin-vpn
+doc/文档整理清单.md	4694	2026-02-27 22:35:05	文档整理清单（自动）- coin-vpn
+doc/需求文档/README.md	1730	2026-02-28 12:13:49	需求文档索引 - coin-vpn
+doc/项目说明.md	2587	2026-02-27 22:36:09	项目说明（自动整理）- coin-vpn
+docs/development-log.md	1163	2026-03-01 13:39:23	Development Log (Canonical)
+docs/implementation-plan.md	623	2026-03-01 12:26:41	Implementation Plan (Canonical)
+docs/regression-report.md	1868	2026-03-01 13:39:23	Regression Report (Canonical)
+docs/requirements.md	826	2026-03-01 12:26:41	Requirements (Canonical)
+gpt-3d/DELIVERY_NOTES.md	5639	2026-02-28 12:25:14	NeutralNet V9 静态交付包说明（基于你提供的 kimi-web-3d 版本重构）
+gpt-3d/README.md	2527	2026-02-28 12:07:38	NeutralNet Visual Demo (Static)
+gpt-3d/neutralnet_v9_static_delivery/DELIVERY_NOTES.md	5639	2026-02-28 12:25:14	NeutralNet V9 静态交付包说明（基于你提供的 kimi-web-3d 版本重构）
+gpt-3d/neutralnet_v9_static_delivery/README.md	2527	2026-02-28 12:07:38	NeutralNet Visual Demo (Static)
+gpt-3d/neutralnet_v9_static_delivery/source_app/README.md	2555	2026-02-28 12:04:56	React + TypeScript + Vite
+gpt-3d/neutralnet_v9_static_delivery/source_app/info.md	1389	2026-02-28 12:04:56	(no heading)
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/01_visual_strategy.md	5494	2026-02-28 12:04:56	NeutralNet V9 视觉战略文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 12:04:56	NeutralNet V9 叙事章节文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/03_site_structure.md	8269	2026-02-28 12:04:56	NeutralNet V9 网站结构文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/04_design_system.md	9695	2026-02-28 12:04:56	NeutralNet V9 设计系统文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 12:04:56	NeutralNet V9 Wireframe Blueprint
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 12:04:56	NeutralNet V9 电影级3D叙事需求文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 12:04:56	NeutralNet V9 可交互参数系统文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 12:04:56	NeutralNet V9 System Console IA文档
+gpt-3d/neutralnet_v9_static_delivery/strategy_docs/09_i18n.md	9341	2026-02-28 12:04:56	NeutralNet V9 多语言文档
+gpt-3d/source_app/README.md	2555	2026-02-28 12:04:56	React + TypeScript + Vite
+gpt-3d/source_app/info.md	1389	2026-02-28 12:04:56	(no heading)
+gpt-3d/strategy_docs/01_visual_strategy.md	5494	2026-02-28 12:04:56	NeutralNet V9 视觉战略文档
+gpt-3d/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 12:04:56	NeutralNet V9 叙事章节文档
+gpt-3d/strategy_docs/03_site_structure.md	8269	2026-02-28 12:04:56	NeutralNet V9 网站结构文档
+gpt-3d/strategy_docs/04_design_system.md	9695	2026-02-28 12:04:56	NeutralNet V9 设计系统文档
+gpt-3d/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 12:04:56	NeutralNet V9 Wireframe Blueprint
+gpt-3d/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 12:04:56	NeutralNet V9 电影级3D叙事需求文档
+gpt-3d/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 12:04:56	NeutralNet V9 可交互参数系统文档
+gpt-3d/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 12:04:56	NeutralNet V9 System Console IA文档
+gpt-3d/strategy_docs/09_i18n.md	9341	2026-02-28 12:04:56	NeutralNet V9 多语言文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/01_visual_strategy.md	5494	2026-02-28 18:15:16	NeutralNet V9 视觉战略文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 18:15:16	NeutralNet V9 叙事章节文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/03_site_structure.md	8269	2026-02-28 18:15:16	NeutralNet V9 网站结构文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/04_design_system.md	9695	2026-02-28 18:15:16	NeutralNet V9 设计系统文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 18:15:16	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v2/NeutralNet_V9/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 18:15:16	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 18:15:16	NeutralNet V9 可交互参数系统文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 18:15:17	NeutralNet V9 System Console IA文档
+kimi-3d-v2/NeutralNet_V9/strategy_docs/09_i18n.md	9341	2026-02-28 18:15:17	NeutralNet V9 多语言文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/01_visual_strategy.md	5494	2026-02-28 18:16:21	NeutralNet V9 视觉战略文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 18:16:21	NeutralNet V9 叙事章节文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/03_site_structure.md	8269	2026-02-28 18:16:21	NeutralNet V9 网站结构文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/04_design_system.md	9695	2026-02-28 18:16:21	NeutralNet V9 设计系统文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 18:16:21	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 18:16:21	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 18:16:21	NeutralNet V9 可交互参数系统文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 18:16:21	NeutralNet V9 System Console IA文档
+kimi-3d-v2/NeutralNet_V9_Final/strategy_docs/09_i18n.md	9341	2026-02-28 18:16:21	NeutralNet V9 多语言文档
+kimi-3d-v2/app/README.md	2555	2026-02-28 17:34:58	React + TypeScript + Vite
+kimi-3d-v2/app/info.md	1389	2026-02-28 17:34:58	(no heading)
+kimi-3d-v2/app/node_modules/@alloc/quick-lru/readme.md	3660	2026-02-28 21:03:16	quick-lru [![Build Status](https://travis-ci.org/sindresorhus/quick-lru.svg?branch=master)](https://travis-ci.org/sindresorhus/quick-lru) [![Coverage Status](https://coveralls.io/repos/github/sindresorhus/quick-lru/badge.svg?branch=master)](https://coveralls.io/github/sindresorhus/quick-lru?branch=master)
+kimi-3d-v2/app/node_modules/@babel/code-frame/README.md	334	2026-02-28 21:03:16	@babel/code-frame
+kimi-3d-v2/app/node_modules/@babel/compat-data/README.md	307	2026-02-28 21:03:16	@babel/compat-data
+kimi-3d-v2/app/node_modules/@babel/core/README.md	401	2026-02-28 21:03:16	@babel/core
+kimi-3d-v2/app/node_modules/@babel/generator/README.md	434	2026-02-28 21:03:16	@babel/generator
+kimi-3d-v2/app/node_modules/@babel/helper-annotate-as-pure/README.md	382	2026-02-28 21:03:16	@babel/helper-annotate-as-pure
+kimi-3d-v2/app/node_modules/@babel/helper-compilation-targets/README.md	376	2026-02-28 21:03:16	@babel/helper-compilation-targets
+kimi-3d-v2/app/node_modules/@babel/helper-create-class-features-plugin/README.md	454	2026-02-28 21:03:16	@babel/helper-create-class-features-plugin
+kimi-3d-v2/app/node_modules/@babel/helper-create-regexp-features-plugin/README.md	422	2026-02-28 21:03:16	@babel/helper-create-regexp-features-plugin
+kimi-3d-v2/app/node_modules/@babel/helper-define-polyfill-provider/README.md	219	2026-02-28 21:03:16	@babel/helper-define-polyfill-provider
+kimi-3d-v2/app/node_modules/@babel/helper-globals/README.md	330	2026-02-28 21:03:16	@babel/helper-globals
+kimi-3d-v2/app/node_modules/@babel/helper-member-expression-to-functions/README.md	459	2026-02-28 21:03:16	@babel/helper-member-expression-to-functions
+kimi-3d-v2/app/node_modules/@babel/helper-module-imports/README.md	355	2026-02-28 21:03:16	@babel/helper-module-imports
+kimi-3d-v2/app/node_modules/@babel/helper-module-transforms/README.md	387	2026-02-28 21:03:16	@babel/helper-module-transforms
+kimi-3d-v2/app/node_modules/@babel/helper-optimise-call-expression/README.md	399	2026-02-28 21:03:16	@babel/helper-optimise-call-expression
+kimi-3d-v2/app/node_modules/@babel/helper-plugin-utils/README.md	332	2026-02-28 21:03:16	@babel/helper-plugin-utils
+kimi-3d-v2/app/node_modules/@babel/helper-remap-async-to-generator/README.md	410	2026-02-28 21:03:16	@babel/helper-remap-async-to-generator
+kimi-3d-v2/app/node_modules/@babel/helper-replace-supers/README.md	339	2026-02-28 21:03:16	@babel/helper-replace-supers
+kimi-3d-v2/app/node_modules/@babel/helper-skip-transparent-expression-wrappers/README.md	456	2026-02-28 21:03:16	@babel/helper-skip-transparent-expression-wrappers
+kimi-3d-v2/app/node_modules/@babel/helper-string-parser/README.md	335	2026-02-28 21:03:16	@babel/helper-string-parser
+kimi-3d-v2/app/node_modules/@babel/helper-validator-identifier/README.md	369	2026-02-28 21:03:16	@babel/helper-validator-identifier
+kimi-3d-v2/app/node_modules/@babel/helper-validator-option/README.md	346	2026-02-28 21:03:16	@babel/helper-validator-option
+kimi-3d-v2/app/node_modules/@babel/helper-wrap-function/README.md	349	2026-02-28 21:03:16	@babel/helper-wrap-function
+kimi-3d-v2/app/node_modules/@babel/helpers/README.md	302	2026-02-28 21:03:16	@babel/helpers
+kimi-3d-v2/app/node_modules/@babel/parser/CHANGELOG.md	38238	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/@babel/parser/README.md	412	2026-02-28 21:03:16	@babel/parser
+kimi-3d-v2/app/node_modules/@babel/plugin-bugfix-firefox-class-in-computed-class-key/README.md	576	2026-02-28 21:03:16	@babel/plugin-bugfix-firefox-class-in-computed-class-key
+kimi-3d-v2/app/node_modules/@babel/plugin-bugfix-safari-class-field-initializer-scope/README.md	542	2026-02-28 21:03:16	@babel/plugin-bugfix-safari-class-field-initializer-scope
+kimi-3d-v2/app/node_modules/@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression/README.md	652	2026-02-28 21:03:16	@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression
+kimi-3d-v2/app/node_modules/@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining/README.md	564	2026-02-28 21:03:16	@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining
+kimi-3d-v2/app/node_modules/@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly/README.md	570	2026-02-28 21:03:16	@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly
+kimi-3d-v2/app/node_modules/@babel/plugin-proposal-decorators/README.md	383	2026-02-28 21:03:16	@babel/plugin-proposal-decorators
+kimi-3d-v2/app/node_modules/@babel/plugin-proposal-private-property-in-object/README.md	799	2026-02-28 21:03:16	@babel/plugin-proposal-private-property-in-object
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-decorators/README.md	358	2026-02-28 21:03:16	@babel/plugin-syntax-decorators
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-import-assertions/README.md	438	2026-02-28 21:03:16	@babel/plugin-syntax-import-assertions
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-import-attributes/README.md	428	2026-02-28 21:03:16	@babel/plugin-syntax-import-attributes
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-jsx/README.md	316	2026-02-28 21:03:16	@babel/plugin-syntax-jsx
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-typescript/README.md	365	2026-02-28 21:03:16	@babel/plugin-syntax-typescript
+kimi-3d-v2/app/node_modules/@babel/plugin-syntax-unicode-sets-regex/README.md	422	2026-02-28 21:03:16	@babel/plugin-syntax-unicode-sets-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-arrow-functions/README.md	408	2026-02-28 21:03:16	@babel/plugin-transform-arrow-functions
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-async-generator-functions/README.md	474	2026-02-28 21:03:16	@babel/plugin-transform-async-generator-functions
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-async-to-generator/README.md	429	2026-02-28 21:03:16	@babel/plugin-transform-async-to-generator
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-block-scoped-functions/README.md	486	2026-02-28 21:03:16	@babel/plugin-transform-block-scoped-functions
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-block-scoping/README.md	412	2026-02-28 21:03:16	@babel/plugin-transform-block-scoping
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-class-properties/README.md	490	2026-02-28 21:03:16	@babel/plugin-transform-class-properties
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-class-static-block/README.md	415	2026-02-28 21:03:16	@babel/plugin-transform-class-static-block
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-classes/README.md	360	2026-02-28 21:03:16	@babel/plugin-transform-classes
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-computed-properties/README.md	432	2026-02-28 21:03:16	@babel/plugin-transform-computed-properties
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-destructuring/README.md	396	2026-02-28 21:03:16	@babel/plugin-transform-destructuring
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-dotall-regex/README.md	421	2026-02-28 21:03:16	@babel/plugin-transform-dotall-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-duplicate-keys/README.md	421	2026-02-28 21:03:16	@babel/plugin-transform-duplicate-keys
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-duplicate-named-capturing-groups-regex/README.md	565	2026-02-28 21:03:16	@babel/plugin-transform-duplicate-named-capturing-groups-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-dynamic-import/README.md	396	2026-02-28 21:03:16	@babel/plugin-transform-dynamic-import
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-explicit-resource-management/README.md	492	2026-02-28 21:03:16	@babel/plugin-transform-explicit-resource-management
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-exponentiation-operator/README.md	449	2026-02-28 21:03:16	@babel/plugin-transform-exponentiation-operator
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-export-namespace-from/README.md	435	2026-02-28 21:03:16	@babel/plugin-transform-export-namespace-from
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-for-of/README.md	356	2026-02-28 21:03:16	@babel/plugin-transform-for-of
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-function-name/README.md	414	2026-02-28 21:03:16	@babel/plugin-transform-function-name
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-json-strings/README.md	429	2026-02-28 21:03:16	@babel/plugin-transform-json-strings
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-literals/README.md	392	2026-02-28 21:03:16	@babel/plugin-transform-literals
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-logical-assignment-operators/README.md	508	2026-02-28 21:03:16	@babel/plugin-transform-logical-assignment-operators
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-member-expression-literals/README.md	484	2026-02-28 21:03:16	@babel/plugin-transform-member-expression-literals
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-modules-amd/README.md	395	2026-02-28 21:03:16	@babel/plugin-transform-modules-amd
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-modules-commonjs/README.md	425	2026-02-28 21:03:16	@babel/plugin-transform-modules-commonjs
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-modules-systemjs/README.md	425	2026-02-28 21:03:16	@babel/plugin-transform-modules-systemjs
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-modules-umd/README.md	395	2026-02-28 21:03:16	@babel/plugin-transform-modules-umd
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-named-capturing-groups-regex/README.md	490	2026-02-28 21:03:16	@babel/plugin-transform-named-capturing-groups-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-new-target/README.md	381	2026-02-28 21:03:16	@babel/plugin-transform-new-target
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-nullish-coalescing-operator/README.md	465	2026-02-28 21:03:16	@babel/plugin-transform-nullish-coalescing-operator
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-numeric-separator/README.md	451	2026-02-28 21:03:16	@babel/plugin-transform-numeric-separator
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-object-rest-spread/README.md	423	2026-02-28 21:03:16	@babel/plugin-transform-object-rest-spread
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-object-super/README.md	390	2026-02-28 21:03:16	@babel/plugin-transform-object-super
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-optional-catch-binding/README.md	437	2026-02-28 21:03:16	@babel/plugin-transform-optional-catch-binding
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-optional-chaining/README.md	446	2026-02-28 21:03:16	@babel/plugin-transform-optional-chaining
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-parameters/README.md	395	2026-02-28 21:03:16	@babel/plugin-transform-parameters
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-private-methods/README.md	415	2026-02-28 21:03:16	@babel/plugin-transform-private-methods
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-private-property-in-object/README.md	491	2026-02-28 21:03:16	@babel/plugin-transform-private-property-in-object
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-property-literals/README.md	442	2026-02-28 21:03:16	@babel/plugin-transform-property-literals
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-display-name/README.md	428	2026-02-28 21:03:16	@babel/plugin-transform-react-display-name
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-jsx-development/README.md	450	2026-02-28 21:03:16	@babel/plugin-transform-react-jsx-development
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-jsx-self/README.md	403	2026-02-28 21:03:16	@babel/plugin-transform-react-jsx-self
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-jsx-source/README.md	415	2026-02-28 21:03:16	@babel/plugin-transform-react-jsx-source
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-jsx/README.md	375	2026-02-28 21:03:16	@babel/plugin-transform-react-jsx
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-react-pure-annotations/README.md	464	2026-02-28 21:03:16	@babel/plugin-transform-react-pure-annotations
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-regenerator/README.md	410	2026-02-28 21:03:16	@babel/plugin-transform-regenerator
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-regexp-modifiers/README.md	419	2026-02-28 21:03:16	@babel/plugin-transform-regexp-modifiers
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-reserved-words/README.md	405	2026-02-28 21:03:16	@babel/plugin-transform-reserved-words
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-shorthand-properties/README.md	438	2026-02-28 21:03:16	@babel/plugin-transform-shorthand-properties
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-spread/README.md	354	2026-02-28 21:03:16	@babel/plugin-transform-spread
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-sticky-regex/README.md	412	2026-02-28 21:03:16	@babel/plugin-transform-sticky-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-template-literals/README.md	420	2026-02-28 21:03:16	@babel/plugin-transform-template-literals
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-typeof-symbol/README.md	495	2026-02-28 21:03:16	@babel/plugin-transform-typeof-symbol
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-typescript/README.md	379	2026-02-28 21:03:16	@babel/plugin-transform-typescript
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-unicode-escapes/README.md	408	2026-02-28 21:03:16	@babel/plugin-transform-unicode-escapes
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-unicode-property-regex/README.md	477	2026-02-28 21:03:16	@babel/plugin-transform-unicode-property-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-unicode-regex/README.md	396	2026-02-28 21:03:16	@babel/plugin-transform-unicode-regex
+kimi-3d-v2/app/node_modules/@babel/plugin-transform-unicode-sets-regex/README.md	436	2026-02-28 21:03:16	@babel/plugin-transform-unicode-sets-regex
+kimi-3d-v2/app/node_modules/@babel/preset-env/CONTRIBUTING.md	3735	2026-02-28 21:03:16	Contributing
+kimi-3d-v2/app/node_modules/@babel/preset-env/README.md	453	2026-02-28 21:03:16	@babel/preset-env
+kimi-3d-v2/app/node_modules/@babel/preset-modules/README.md	7155	2026-02-28 21:03:16	`@babel/preset-modules`
+kimi-3d-v2/app/node_modules/@babel/preset-react/README.md	458	2026-02-28 21:03:16	@babel/preset-react
+kimi-3d-v2/app/node_modules/@babel/preset-typescript/README.md	481	2026-02-28 21:03:16	@babel/preset-typescript
+kimi-3d-v2/app/node_modules/@babel/runtime/README.md	267	2026-02-28 21:03:16	@babel/runtime
+kimi-3d-v2/app/node_modules/@babel/template/README.md	444	2026-02-28 21:03:16	@babel/template
+kimi-3d-v2/app/node_modules/@babel/traverse/README.md	525	2026-02-28 21:03:16	@babel/traverse
+kimi-3d-v2/app/node_modules/@babel/types/README.md	446	2026-02-28 21:03:16	@babel/types
+kimi-3d-v2/app/node_modules/@date-fns/tz/CHANGELOG.md	3153	2026-02-28 21:03:16	Change Log
+kimi-3d-v2/app/node_modules/@date-fns/tz/LICENSE.md	1074	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/@date-fns/tz/README.md	9303	2026-02-28 21:03:16	@date-fns/tz
+kimi-3d-v2/app/node_modules/@dimforge/rapier3d-compat/README.md	1200	2026-02-28 21:03:17	(no heading)
+kimi-3d-v2/app/node_modules/@esbuild/darwin-arm64/README.md	145	2026-02-28 21:03:17	esbuild
+kimi-3d-v2/app/node_modules/@eslint-community/eslint-utils/README.md	1684	2026-02-28 21:03:16	@eslint-community/eslint-utils
+kimi-3d-v2/app/node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys/README.md	2729	2026-02-28 21:03:16	eslint-visitor-keys
+kimi-3d-v2/app/node_modules/@eslint-community/regexpp/README.md	5663	2026-02-28 21:03:16	@eslint-community/regexpp
+kimi-3d-v2/app/node_modules/@eslint/config-array/README.md	17362	2026-02-28 21:03:16	Config Array
+kimi-3d-v2/app/node_modules/@eslint/config-helpers/README.md	5160	2026-02-28 21:03:16	@eslint/config-helpers
+kimi-3d-v2/app/node_modules/@eslint/core/README.md	3831	2026-02-28 21:03:16	ESLint Core
+kimi-3d-v2/app/node_modules/@eslint/eslintrc/README.md	7395	2026-02-28 21:03:16	ESLintRC Library
+kimi-3d-v2/app/node_modules/@eslint/eslintrc/node_modules/globals/readme.md	1662	2026-02-28 21:03:16	globals
+kimi-3d-v2/app/node_modules/@eslint/js/README.md	2577	2026-02-28 21:03:16	ESLint JavaScript Plugin
+kimi-3d-v2/app/node_modules/@eslint/object-schema/README.md	8345	2026-02-28 21:03:16	ObjectSchema Package
+kimi-3d-v2/app/node_modules/@eslint/plugin-kit/README.md	12317	2026-02-28 21:03:16	ESLint Plugin Kit
+kimi-3d-v2/app/node_modules/@floating-ui/core/README.md	150	2026-02-28 21:03:16	@floating-ui/core
+kimi-3d-v2/app/node_modules/@floating-ui/dom/README.md	126	2026-02-28 21:03:16	@floating-ui/dom
+kimi-3d-v2/app/node_modules/@floating-ui/react-dom/README.md	81	2026-02-28 21:03:16	@floating-ui/react-dom
+kimi-3d-v2/app/node_modules/@floating-ui/utils/README.md	163	2026-02-28 21:03:16	@floating-ui/utils
+kimi-3d-v2/app/node_modules/@hookform/resolvers/README.md	26154	2026-02-28 21:03:17	React Hook Form Resolvers
+kimi-3d-v2/app/node_modules/@humanfs/core/README.md	3336	2026-02-28 21:03:16	`@humanfs/core`
+kimi-3d-v2/app/node_modules/@humanfs/node/README.md	3148	2026-02-28 21:03:16	`@humanfs/node`
+kimi-3d-v2/app/node_modules/@humanwhocodes/module-importer/CHANGELOG.md	530	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/@humanwhocodes/module-importer/README.md	2092	2026-02-28 21:03:16	ModuleImporter
+kimi-3d-v2/app/node_modules/@humanwhocodes/retry/README.md	4267	2026-02-28 21:03:16	Retry utility
+kimi-3d-v2/app/node_modules/@jridgewell/gen-mapping/README.md	7506	2026-02-28 21:03:16	@jridgewell/gen-mapping
+kimi-3d-v2/app/node_modules/@jridgewell/remapping/README.md	7304	2026-02-28 21:03:16	@jridgewell/remapping
+kimi-3d-v2/app/node_modules/@jridgewell/resolve-uri/README.md	2826	2026-02-28 21:03:16	@jridgewell/resolve-uri
+kimi-3d-v2/app/node_modules/@jridgewell/sourcemap-codec/README.md	10051	2026-02-28 21:03:16	@jridgewell/sourcemap-codec
+kimi-3d-v2/app/node_modules/@jridgewell/trace-mapping/README.md	14417	2026-02-28 21:03:16	@jridgewell/trace-mapping
+kimi-3d-v2/app/node_modules/@mediapipe/tasks-vision/README.md	8937	2026-02-28 21:03:16	MediaPipe Tasks Vision Package
+kimi-3d-v2/app/node_modules/@monogrid/gainmap-js/CHANGELOG.md	8754	2026-02-28 21:03:16	[3.4.0](https://github.com/MONOGRID/gainmap-js/compare/v3.3.0...v3.4.0) (2025-11-24)
+kimi-3d-v2/app/node_modules/@monogrid/gainmap-js/CODE_OF_CONDUCT.md	5222	2026-02-28 21:03:16	Contributor Covenant Code of Conduct
+kimi-3d-v2/app/node_modules/@monogrid/gainmap-js/CONTRIBUTING.md	8862	2026-02-28 21:03:16	Contributing to gainmap-js
+kimi-3d-v2/app/node_modules/@monogrid/gainmap-js/README.md	13066	2026-02-28 21:03:16	gainmap-js
+kimi-3d-v2/app/node_modules/@nodelib/fs.scandir/README.md	4959	2026-02-28 21:03:16	@nodelib/fs.scandir
+kimi-3d-v2/app/node_modules/@nodelib/fs.stat/README.md	3075	2026-02-28 21:03:16	@nodelib/fs.stat
+kimi-3d-v2/app/node_modules/@nodelib/fs.walk/README.md	6139	2026-02-28 21:03:16	@nodelib/fs.walk
+kimi-3d-v2/app/node_modules/@radix-ui/number/README.md	174	2026-02-28 21:03:16	`number`
+kimi-3d-v2/app/node_modules/@radix-ui/primitive/README.md	75	2026-02-28 21:03:16	`primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-accordion/README.md	98	2026-02-28 21:03:16	`react-accordion`
+kimi-3d-v2/app/node_modules/@radix-ui/react-alert-dialog/README.md	104	2026-02-28 21:03:16	`react-alert-dialog`
+kimi-3d-v2/app/node_modules/@radix-ui/react-alert-dialog/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-arrow/README.md	77	2026-02-28 21:03:16	`react-arrow`
+kimi-3d-v2/app/node_modules/@radix-ui/react-aspect-ratio/README.md	103	2026-02-28 21:03:16	`react-aspect-ratio`
+kimi-3d-v2/app/node_modules/@radix-ui/react-aspect-ratio/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-avatar/README.md	92	2026-02-28 21:03:16	`react-avatar`
+kimi-3d-v2/app/node_modules/@radix-ui/react-avatar/node_modules/@radix-ui/react-context/README.md	79	2026-02-28 21:03:16	`react-context`
+kimi-3d-v2/app/node_modules/@radix-ui/react-avatar/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-checkbox/README.md	96	2026-02-28 21:03:16	`react-checkbox`
+kimi-3d-v2/app/node_modules/@radix-ui/react-collapsible/README.md	102	2026-02-28 21:03:16	`react-collapsible`
+kimi-3d-v2/app/node_modules/@radix-ui/react-collection/README.md	82	2026-02-28 21:03:16	`react-collection`
+kimi-3d-v2/app/node_modules/@radix-ui/react-collection/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-compose-refs/README.md	210	2026-02-28 21:03:16	`react-compose-refs`
+kimi-3d-v2/app/node_modules/@radix-ui/react-context-menu/README.md	104	2026-02-28 21:03:16	`react-context-menu`
+kimi-3d-v2/app/node_modules/@radix-ui/react-context/README.md	195	2026-02-28 21:03:16	`react-context`
+kimi-3d-v2/app/node_modules/@radix-ui/react-dialog/README.md	92	2026-02-28 21:03:16	`react-dialog`
+kimi-3d-v2/app/node_modules/@radix-ui/react-dialog/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-direction/README.md	217	2026-02-28 21:03:16	`react-direction`
+kimi-3d-v2/app/node_modules/@radix-ui/react-dismissable-layer/README.md	89	2026-02-28 21:03:16	`react-dismissable-layer`
+kimi-3d-v2/app/node_modules/@radix-ui/react-dropdown-menu/README.md	106	2026-02-28 21:03:16	`react-dropdown-menu`
+kimi-3d-v2/app/node_modules/@radix-ui/react-focus-guards/README.md	84	2026-02-28 21:03:16	`react-focus-guards`
+kimi-3d-v2/app/node_modules/@radix-ui/react-focus-scope/README.md	83	2026-02-28 21:03:16	`react-focus-scope`
+kimi-3d-v2/app/node_modules/@radix-ui/react-hover-card/README.md	100	2026-02-28 21:03:16	`react-hover-card`
+kimi-3d-v2/app/node_modules/@radix-ui/react-id/README.md	198	2026-02-28 21:03:16	`react-id`
+kimi-3d-v2/app/node_modules/@radix-ui/react-label/README.md	89	2026-02-28 21:03:16	`react-label`
+kimi-3d-v2/app/node_modules/@radix-ui/react-label/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-menu/README.md	76	2026-02-28 21:03:16	`react-menu`
+kimi-3d-v2/app/node_modules/@radix-ui/react-menu/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-menubar/README.md	94	2026-02-28 21:03:16	`react-menubar`
+kimi-3d-v2/app/node_modules/@radix-ui/react-navigation-menu/README.md	110	2026-02-28 21:03:16	`react-navigation-menu`
+kimi-3d-v2/app/node_modules/@radix-ui/react-popover/README.md	94	2026-02-28 21:03:16	`react-popover`
+kimi-3d-v2/app/node_modules/@radix-ui/react-popover/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-popper/README.md	78	2026-02-28 21:03:16	`react-popper`
+kimi-3d-v2/app/node_modules/@radix-ui/react-portal/README.md	91	2026-02-28 21:03:16	`react-portal`
+kimi-3d-v2/app/node_modules/@radix-ui/react-presence/README.md	80	2026-02-28 21:03:16	`react-presence`
+kimi-3d-v2/app/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-primitive/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-progress/README.md	96	2026-02-28 21:03:16	`react-progress`
+kimi-3d-v2/app/node_modules/@radix-ui/react-progress/node_modules/@radix-ui/react-context/README.md	79	2026-02-28 21:03:16	`react-context`
+kimi-3d-v2/app/node_modules/@radix-ui/react-progress/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-radio-group/README.md	102	2026-02-28 21:03:16	`react-radio-group`
+kimi-3d-v2/app/node_modules/@radix-ui/react-roving-focus/README.md	84	2026-02-28 21:03:16	`react-roving-focus`
+kimi-3d-v2/app/node_modules/@radix-ui/react-scroll-area/README.md	102	2026-02-28 21:03:16	`react-scroll-area`
+kimi-3d-v2/app/node_modules/@radix-ui/react-select/README.md	92	2026-02-28 21:03:16	`react-select`
+kimi-3d-v2/app/node_modules/@radix-ui/react-select/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-separator/README.md	98	2026-02-28 21:03:16	`react-separator`
+kimi-3d-v2/app/node_modules/@radix-ui/react-separator/node_modules/@radix-ui/react-primitive/README.md	81	2026-02-28 21:03:16	`react-primitive`
+kimi-3d-v2/app/node_modules/@radix-ui/react-slider/README.md	92	2026-02-28 21:03:16	`react-slider`
+kimi-3d-v2/app/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-switch/README.md	92	2026-02-28 21:03:16	`react-switch`
+kimi-3d-v2/app/node_modules/@radix-ui/react-tabs/README.md	88	2026-02-28 21:03:16	`react-tabs`
+kimi-3d-v2/app/node_modules/@radix-ui/react-toggle-group/README.md	104	2026-02-28 21:03:16	`react-toggle-group`
+kimi-3d-v2/app/node_modules/@radix-ui/react-toggle/README.md	92	2026-02-28 21:03:16	`react-toggle`
+kimi-3d-v2/app/node_modules/@radix-ui/react-tooltip/README.md	94	2026-02-28 21:03:16	`react-tooltip`
+kimi-3d-v2/app/node_modules/@radix-ui/react-tooltip/node_modules/@radix-ui/react-slot/README.md	87	2026-02-28 21:03:16	`react-slot`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-callback-ref/README.md	222	2026-02-28 21:03:16	`react-use-callback-ref`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-controllable-state/README.md	94	2026-02-28 21:03:16	`react-use-controllable-state`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-effect-event/README.md	97	2026-02-28 21:03:16	`react-use-is-hydrated`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-escape-keydown/README.md	228	2026-02-28 21:03:16	`react-use-escape-keydown`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-is-hydrated/README.md	97	2026-02-28 21:03:16	`react-use-is-hydrated`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-layout-effect/README.md	225	2026-02-28 21:03:16	`react-use-layout-effect`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-previous/README.md	210	2026-02-28 21:03:16	`react-use-previous`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-rect/README.md	198	2026-02-28 21:03:16	`react-use-rect`
+kimi-3d-v2/app/node_modules/@radix-ui/react-use-size/README.md	198	2026-02-28 21:03:16	`react-use-size`
+kimi-3d-v2/app/node_modules/@radix-ui/react-visually-hidden/README.md	109	2026-02-28 21:03:16	`react-visually-hidden`
+kimi-3d-v2/app/node_modules/@radix-ui/rect/README.md	168	2026-02-28 21:03:16	`rect`
+kimi-3d-v2/app/node_modules/@react-three/drei/README.md	27176	2026-02-28 21:03:17	Basic usage
+kimi-3d-v2/app/node_modules/@react-three/fiber/CHANGELOG.md	19147	2026-02-28 21:03:16	@react-three/fiber 
+kimi-3d-v2/app/node_modules/@react-three/fiber/readme.md	10361	2026-02-28 21:03:16	Does it have limitations? 
+kimi-3d-v2/app/node_modules/@react-three/postprocessing/README.md	4040	2026-02-28 21:03:16	react-postprocessing 
+kimi-3d-v2/app/node_modules/@react-three/postprocessing/node_modules/maath/CHANGELOG.md	1037	2026-02-28 21:03:17	maath
+kimi-3d-v2/app/node_modules/@rolldown/pluginutils/README.md	2286	2026-02-28 21:03:16	@rolldown/pluginutils
+kimi-3d-v2/app/node_modules/@rollup/rollup-darwin-arm64/README.md	90	2026-02-28 21:03:16	`@rollup/rollup-darwin-arm64`
+kimi-3d-v2/app/node_modules/@standard-schema/utils/README.md	2374	2026-02-28 21:03:16	Standard Schema Utils
+kimi-3d-v2/app/node_modules/@tweenjs/tween.js/README.md	13591	2026-02-28 21:03:16	tween.js
+kimi-3d-v2/app/node_modules/@types/babel__core/README.md	1045	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/babel__generator/README.md	708	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/babel__template/README.md	783	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/babel__traverse/README.md	893	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-array/README.md	738	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-color/README.md	739	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-ease/README.md	612	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-interpolate/README.md	739	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-path/README.md	612	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-scale/README.md	754	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-shape/README.md	744	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-time/README.md	655	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/d3-timer/README.md	659	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/draco3d/README.md	521	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/estree/README.md	458	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/json-schema/README.md	622	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/node/README.md	1586	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/offscreencanvas/README.md	629	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/react-dom/README.md	807	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/react-reconciler/README.md	668	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/react/README.md	1750	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/stats.js/README.md	1480	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/three/README.md	921	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@types/webxr/README.md	593	2026-02-28 21:03:16	Installation 
+kimi-3d-v2/app/node_modules/@typescript-eslint/eslint-plugin/README.md	754	2026-02-28 21:03:17	`@typescript-eslint/eslint-plugin`
+kimi-3d-v2/app/node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore/README.md	13108	2026-02-28 21:03:16	ignore
+kimi-3d-v2/app/node_modules/@typescript-eslint/parser/README.md	859	2026-02-28 21:03:16	`@typescript-eslint/parser`
+kimi-3d-v2/app/node_modules/@typescript-eslint/project-service/README.md	764	2026-02-28 21:03:16	`@typescript-eslint/project-service`
+kimi-3d-v2/app/node_modules/@typescript-eslint/scope-manager/README.md	696	2026-02-28 21:03:17	`@typescript-eslint/scope-manager`
+kimi-3d-v2/app/node_modules/@typescript-eslint/tsconfig-utils/README.md	832	2026-02-28 21:03:16	`@typescript-eslint/tsconfig-utils`
+kimi-3d-v2/app/node_modules/@typescript-eslint/type-utils/README.md	769	2026-02-28 21:03:16	`@typescript-eslint/type-utils`
+kimi-3d-v2/app/node_modules/@typescript-eslint/types/README.md	432	2026-02-28 21:03:16	`@typescript-eslint/types`
+kimi-3d-v2/app/node_modules/@typescript-eslint/typescript-estree/README.md	789	2026-02-28 21:03:16	`@typescript-eslint/typescript-estree`
+kimi-3d-v2/app/node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion/README.md	4252	2026-02-28 21:03:16	brace-expansion
+kimi-3d-v2/app/node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch/README.md	16942	2026-02-28 21:03:16	minimatch
+kimi-3d-v2/app/node_modules/@typescript-eslint/typescript-estree/node_modules/semver/README.md	24763	2026-02-28 21:03:16	Install
+kimi-3d-v2/app/node_modules/@typescript-eslint/utils/README.md	700	2026-02-28 21:03:16	`@typescript-eslint/utils`
+kimi-3d-v2/app/node_modules/@typescript-eslint/visitor-keys/README.md	366	2026-02-28 21:03:16	`@typescript-eslint/visitor-keys`
+kimi-3d-v2/app/node_modules/@use-gesture/core/CHANGELOG.md	6436	2026-02-28 21:03:16	@use-gesture/core
+kimi-3d-v2/app/node_modules/@use-gesture/react/CHANGELOG.md	6404	2026-02-28 21:03:16	@use-gesture/core
+kimi-3d-v2/app/node_modules/@use-gesture/react/README.md	4927	2026-02-28 21:03:16	@use-gesture
+kimi-3d-v2/app/node_modules/@vitejs/plugin-react/README.md	4892	2026-02-28 21:03:16	@vitejs/plugin-react [![npm](https://img.shields.io/npm/v/@vitejs/plugin-react.svg)](https://npmjs.com/package/@vitejs/plugin-react)
+kimi-3d-v2/app/node_modules/@webgpu/types/README.md	4635	2026-02-28 21:03:16	Typescript Type Definitions for WebGPU
+kimi-3d-v2/app/node_modules/acorn-jsx/README.md	1929	2026-02-28 21:03:16	Acorn-JSX
+kimi-3d-v2/app/node_modules/acorn/CHANGELOG.md	23249	2026-02-28 21:03:16	8.15.0 (2025-06-08)
+kimi-3d-v2/app/node_modules/acorn/README.md	10799	2026-02-28 21:03:16	Acorn
+kimi-3d-v2/app/node_modules/ajv/README.md	85598	2026-02-28 21:03:17	Ajv: Another JSON Schema Validator
+kimi-3d-v2/app/node_modules/ajv/lib/dotjs/README.md	149	2026-02-28 21:03:17	(no heading)
+kimi-3d-v2/app/node_modules/ansi-styles/readme.md	4327	2026-02-28 21:03:16	ansi-styles [![Build Status](https://travis-ci.org/chalk/ansi-styles.svg?branch=master)](https://travis-ci.org/chalk/ansi-styles)
+kimi-3d-v2/app/node_modules/any-promise/README.md	7066	2026-02-28 21:03:16	Any Promise
+kimi-3d-v2/app/node_modules/anymatch/README.md	4023	2026-02-28 21:03:16	anymatch(matchers, testString, [returnIndex], [options])
+kimi-3d-v2/app/node_modules/anymatch/node_modules/picomatch/CHANGELOG.md	6203	2026-02-28 21:03:16	Release history
+kimi-3d-v2/app/node_modules/anymatch/node_modules/picomatch/README.md	27445	2026-02-28 21:03:16	Why picomatch?
+kimi-3d-v2/app/node_modules/arg/LICENSE.md	1079	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/arg/README.md	6642	2026-02-28 21:03:16	Arg
+kimi-3d-v2/app/node_modules/argparse/CHANGELOG.md	5966	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/argparse/README.md	2768	2026-02-28 21:03:16	!/usr/bin/env node
+kimi-3d-v2/app/node_modules/aria-hidden/README.md	2868	2026-02-28 21:03:16	aria-hidden
+kimi-3d-v2/app/node_modules/autoprefixer/README.md	1565	2026-02-28 21:03:17	Autoprefixer [![Cult Of Martians][cult-img]][cult]
+kimi-3d-v2/app/node_modules/babel-plugin-polyfill-corejs2/README.md	479	2026-02-28 21:03:16	babel-plugin-polyfill-corejs2
+kimi-3d-v2/app/node_modules/babel-plugin-polyfill-corejs3/README.md	1919	2026-02-28 21:03:16	babel-plugin-polyfill-corejs3
+kimi-3d-v2/app/node_modules/babel-plugin-polyfill-corejs3/core-js-compat/README.md	193	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/babel-plugin-polyfill-regenerator/README.md	507	2026-02-28 21:03:16	babel-plugin-polyfill-regenerator
+kimi-3d-v2/app/node_modules/balanced-match/LICENSE.md	1096	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/balanced-match/README.md	3502	2026-02-28 21:03:16	balanced-match
+kimi-3d-v2/app/node_modules/base64-js/README.md	1143	2026-02-28 21:03:16	install
+kimi-3d-v2/app/node_modules/baseline-browser-mapping/README.md	21428	2026-02-28 21:03:16	[`baseline-browser-mapping`](https://github.com/web-platform-dx/web-features/packages/baseline-browser-mapping)
+kimi-3d-v2/app/node_modules/bidi-js/README.md	4951	2026-02-28 21:03:16	bidi-js
+kimi-3d-v2/app/node_modules/binary-extensions/readme.md	541	2026-02-28 21:03:16	binary-extensions
+kimi-3d-v2/app/node_modules/brace-expansion/README.md	4058	2026-02-28 21:03:16	brace-expansion
+kimi-3d-v2/app/node_modules/braces/README.md	21505	2026-02-28 21:03:16	braces [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=W8YFZ425KND68) [![NPM version](https://img.shields.io/npm/v/braces.svg?style=flat)](https://www.npmjs.com/package/braces) [![NPM monthly downloads](https://img.shields.io/npm/dm/braces.svg?style=flat)](https://npmjs.org/package/braces) [![NPM total downloads](https://img.shields.io/npm/dt/braces.svg?style=flat)](https://npmjs.org/package/braces) [![Linux Build Status](https://img.shields.io/travis/micromatch/braces.svg?style=flat&label=Travis)](https://travis-ci.org/micromatch/braces)
+kimi-3d-v2/app/node_modules/browserslist/README.md	2761	2026-02-28 21:03:16	Browserslist
+kimi-3d-v2/app/node_modules/buffer/AUTHORS.md	2788	2026-02-28 21:03:16	Authors
+kimi-3d-v2/app/node_modules/buffer/README.md	17295	2026-02-28 21:03:16	buffer [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+kimi-3d-v2/app/node_modules/callsites/readme.md	1887	2026-02-28 21:03:16	callsites [![Build Status](https://travis-ci.org/sindresorhus/callsites.svg?branch=master)](https://travis-ci.org/sindresorhus/callsites)
+kimi-3d-v2/app/node_modules/camelcase-css/README.md	870	2026-02-28 21:03:16	camelcase-css [![NPM Version][npm-image]][npm-url] [![Build Status][travis-image]][travis-url]
+kimi-3d-v2/app/node_modules/camera-controls/readme.md	36691	2026-02-28 21:03:16	camera-controls
+kimi-3d-v2/app/node_modules/caniuse-lite/README.md	164	2026-02-28 21:03:17	caniuse-lite
+kimi-3d-v2/app/node_modules/chalk/readme.md	13365	2026-02-28 21:03:16	Highlights
+kimi-3d-v2/app/node_modules/chokidar/README.md	14392	2026-02-28 21:03:16	Chokidar [![Weekly downloads](https://img.shields.io/npm/dw/chokidar.svg)](https://github.com/paulmillr/chokidar) [![Yearly downloads](https://img.shields.io/npm/dy/chokidar.svg)](https://github.com/paulmillr/chokidar)
+kimi-3d-v2/app/node_modules/chokidar/node_modules/glob-parent/CHANGELOG.md	4510	2026-02-28 21:03:16	[5.1.2](https://github.com/gulpjs/glob-parent/compare/v5.1.1...v5.1.2) (2021-03-06)
+kimi-3d-v2/app/node_modules/chokidar/node_modules/glob-parent/README.md	4646	2026-02-28 21:03:16	glob-parent
+kimi-3d-v2/app/node_modules/class-variance-authority/README.md	85	2026-02-28 21:03:16	class-variance-authority
+kimi-3d-v2/app/node_modules/clsx/readme.md	4003	2026-02-28 21:03:16	clsx [![CI](https://github.com/lukeed/clsx/workflows/CI/badge.svg)](https://github.com/lukeed/clsx/actions?query=workflow%3ACI) [![codecov](https://badgen.net/codecov/c/github/lukeed/clsx)](https://codecov.io/gh/lukeed/clsx) [![licenses](https://licenses.dev/b/npm/clsx)](https://licenses.dev/npm/clsx)
+kimi-3d-v2/app/node_modules/cmdk/LICENSE.md	1069	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/cmdk/README.md	14036	2026-02-28 21:03:16	⌘K [![cmdk minzip package size](https://img.shields.io/bundlephobia/minzip/cmdk)](https://www.npmjs.com/package/cmdk?activeTab=code) [![cmdk package version](https://img.shields.io/npm/v/cmdk.svg?colorB=green)](https://www.npmjs.com/package/cmdk)
+kimi-3d-v2/app/node_modules/color-convert/CHANGELOG.md	1417	2026-02-28 21:03:16	1.0.0 - 2016-01-07
+kimi-3d-v2/app/node_modules/color-convert/README.md	2853	2026-02-28 21:03:16	color-convert
+kimi-3d-v2/app/node_modules/color-name/README.md	384	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/commander/CHANGELOG.md	15272	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/commander/Readme.md	23474	2026-02-28 21:03:16	Commander.js
+kimi-3d-v2/app/node_modules/convert-source-map/README.md	7421	2026-02-28 21:03:16	convert-source-map [![Build Status][ci-image]][ci-url]
+kimi-3d-v2/app/node_modules/cookie/README.md	12265	2026-02-28 21:03:16	cookie
+kimi-3d-v2/app/node_modules/core-js-compat/README.md	8222	2026-02-28 21:03:16	`targets` option
+kimi-3d-v2/app/node_modules/cross-env/CHANGELOG.md	187	2026-02-28 21:03:16	CHANGELOG
+kimi-3d-v2/app/node_modules/cross-env/README.md	19245	2026-02-28 21:03:16	The problem
+kimi-3d-v2/app/node_modules/cross-spawn/README.md	4117	2026-02-28 21:03:16	cross-spawn
+kimi-3d-v2/app/node_modules/cssesc/README.md	6585	2026-02-28 21:03:16	cssesc [![Build status](https://travis-ci.org/mathiasbynens/cssesc.svg?branch=master)](https://travis-ci.org/mathiasbynens/cssesc) [![Code coverage status](https://img.shields.io/codecov/c/github/mathiasbynens/cssesc.svg)](https://codecov.io/gh/mathiasbynens/cssesc)
+kimi-3d-v2/app/node_modules/csstype/README.md	10887	2026-02-28 21:03:16	CSSType
+kimi-3d-v2/app/node_modules/d3-array/README.md	62983	2026-02-28 21:03:16	d3-array
+kimi-3d-v2/app/node_modules/d3-color/README.md	14037	2026-02-28 21:03:16	d3-color
+kimi-3d-v2/app/node_modules/d3-ease/README.md	16809	2026-02-28 21:03:16	d3-ease
+kimi-3d-v2/app/node_modules/d3-format/README.md	16007	2026-02-28 21:03:16	d3-format
+kimi-3d-v2/app/node_modules/d3-interpolate/README.md	26853	2026-02-28 21:03:16	d3-interpolate
+kimi-3d-v2/app/node_modules/d3-path/README.md	6460	2026-02-28 21:03:16	d3-path
+kimi-3d-v2/app/node_modules/d3-scale/README.md	91532	2026-02-28 21:03:16	d3-scale
+kimi-3d-v2/app/node_modules/d3-shape/README.md	94916	2026-02-28 21:03:16	d3-shape
+kimi-3d-v2/app/node_modules/d3-time-format/README.md	13389	2026-02-28 21:03:16	d3-time-format
+kimi-3d-v2/app/node_modules/d3-time/README.md	27956	2026-02-28 21:03:16	d3-time
+kimi-3d-v2/app/node_modules/d3-timer/README.md	5987	2026-02-28 21:03:16	d3-timer
+kimi-3d-v2/app/node_modules/date-fns-jalali/CHANGELOG.md	120192	2026-02-28 21:03:18	Change Log
+kimi-3d-v2/app/node_modules/date-fns-jalali/LICENSE.md	1117	2026-02-28 21:03:18	(no heading)
+kimi-3d-v2/app/node_modules/date-fns-jalali/README.md	1970	2026-02-28 21:03:18	Docs
+kimi-3d-v2/app/node_modules/date-fns-jalali/SECURITY.md	642	2026-02-28 21:03:18	Security Policy
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/cdn.md	3770	2026-02-28 21:03:18	CDN
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/fp.md	2385	2026-02-28 21:03:18	FP Guide
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/gettingStarted.md	1766	2026-02-28 21:03:18	Getting Started
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/i18n.md	2870	2026-02-28 21:03:18	Internationalization
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/i18nContributionGuide.md	28727	2026-02-28 21:03:18	I18n Contribution Guide
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/release.md	1011	2026-02-28 21:03:18	Releasing date-fns
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/timeZones.md	4338	2026-02-28 21:03:18	Time zones
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/unicodeTokens.md	1661	2026-02-28 21:03:18	Unicode Tokens
+kimi-3d-v2/app/node_modules/date-fns-jalali/docs/webpack.md	1530	2026-02-28 21:03:18	webpack
+kimi-3d-v2/app/node_modules/date-fns/CHANGELOG.md	120192	2026-02-28 21:03:18	Change Log
+kimi-3d-v2/app/node_modules/date-fns/LICENSE.md	1117	2026-02-28 21:03:18	(no heading)
+kimi-3d-v2/app/node_modules/date-fns/README.md	1795	2026-02-28 21:03:18	Docs
+kimi-3d-v2/app/node_modules/date-fns/SECURITY.md	643	2026-02-28 21:03:18	Security Policy
+kimi-3d-v2/app/node_modules/date-fns/docs/cdn.md	3770	2026-02-28 21:03:18	CDN
+kimi-3d-v2/app/node_modules/date-fns/docs/fp.md	2385	2026-02-28 21:03:18	FP Guide
+kimi-3d-v2/app/node_modules/date-fns/docs/gettingStarted.md	1766	2026-02-28 21:03:18	Getting Started
+kimi-3d-v2/app/node_modules/date-fns/docs/i18n.md	2870	2026-02-28 21:03:18	Internationalization
+kimi-3d-v2/app/node_modules/date-fns/docs/i18nContributionGuide.md	28727	2026-02-28 21:03:18	I18n Contribution Guide
+kimi-3d-v2/app/node_modules/date-fns/docs/release.md	1011	2026-02-28 21:03:18	Releasing date-fns
+kimi-3d-v2/app/node_modules/date-fns/docs/timeZones.md	4338	2026-02-28 21:03:18	Time zones
+kimi-3d-v2/app/node_modules/date-fns/docs/unicodeTokens.md	1661	2026-02-28 21:03:18	Unicode Tokens
+kimi-3d-v2/app/node_modules/date-fns/docs/webpack.md	1530	2026-02-28 21:03:18	webpack
+kimi-3d-v2/app/node_modules/debug/README.md	22115	2026-02-28 21:03:16	debug
+kimi-3d-v2/app/node_modules/decimal.js-light/CHANGELOG.md	1744	2026-02-28 21:03:16	2.5.1 
+kimi-3d-v2/app/node_modules/decimal.js-light/LICENCE.md	1110	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/decimal.js-light/README.md	3584	2026-02-28 21:03:16	Quickstart 
+kimi-3d-v2/app/node_modules/detect-gpu/README.md	3678	2026-02-28 21:03:16	Detect GPU
+kimi-3d-v2/app/node_modules/detect-node-es/Readme.md	871	2026-02-28 21:03:16	detect-node
+kimi-3d-v2/app/node_modules/didyoumean/README.md	4511	2026-02-28 21:03:16	threshold
+kimi-3d-v2/app/node_modules/dlv/README.md	2020	2026-02-28 21:03:16	`dlv(obj, keypath)` [![NPM](https://img.shields.io/npm/v/dlv.svg)](https://npmjs.com/package/dlv) [![Build](https://travis-ci.org/developit/dlv.svg?branch=master)](https://travis-ci.org/developit/dlv)
+kimi-3d-v2/app/node_modules/dom-helpers/README.md	3844	2026-02-28 21:03:17	dom-helpers
+kimi-3d-v2/app/node_modules/draco3d/README.md	2579	2026-02-28 21:03:16	Working example
+kimi-3d-v2/app/node_modules/electron-to-chromium/README.md	6460	2026-02-28 21:03:16	Made by [@kilianvalkhof](https://twitter.com/kilianvalkhof)
+kimi-3d-v2/app/node_modules/embla-carousel-react/README.md	13872	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/embla-carousel-reactive-utils/README.md	13917	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/embla-carousel/README.md	13842	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/esbuild/LICENSE.md	1069	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/esbuild/README.md	175	2026-02-28 21:03:16	esbuild
+kimi-3d-v2/app/node_modules/escalade/readme.md	6993	2026-02-28 21:03:16	escalade [![CI](https://github.com/lukeed/escalade/workflows/CI/badge.svg)](https://github.com/lukeed/escalade/actions) [![licenses](https://licenses.dev/b/npm/escalade)](https://licenses.dev/npm/escalade) [![codecov](https://badgen.now.sh/codecov/c/github/lukeed/escalade)](https://codecov.io/gh/lukeed/escalade)
+kimi-3d-v2/app/node_modules/escape-string-regexp/readme.md	1059	2026-02-28 21:03:16	escape-string-regexp [![Build Status](https://travis-ci.org/sindresorhus/escape-string-regexp.svg?branch=master)](https://travis-ci.org/sindresorhus/escape-string-regexp)
+kimi-3d-v2/app/node_modules/eslint-plugin-react-hooks/README.md	4286	2026-02-28 21:03:16	`eslint-plugin-react-hooks`
+kimi-3d-v2/app/node_modules/eslint-plugin-react-refresh/README.md	5761	2026-02-28 21:03:16	eslint-plugin-react-refresh [![npm](https://img.shields.io/npm/v/eslint-plugin-react-refresh)](https://www.npmjs.com/package/eslint-plugin-react-refresh)
+kimi-3d-v2/app/node_modules/eslint-scope/README.md	11614	2026-02-28 21:03:16	ESLint Scope
+kimi-3d-v2/app/node_modules/eslint-visitor-keys/README.md	6760	2026-02-28 21:03:16	eslint-visitor-keys
+kimi-3d-v2/app/node_modules/eslint/README.md	20147	2026-02-28 21:03:17	ESLint
+kimi-3d-v2/app/node_modules/espree/README.md	14256	2026-02-28 21:03:16	Espree
+kimi-3d-v2/app/node_modules/esquery/README.md	2182	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/esrecurse/README.md	5102	2026-02-28 21:03:16	Esrecurse [![Build Status](https://travis-ci.org/estools/esrecurse.svg?branch=master)](https://travis-ci.org/estools/esrecurse)
+kimi-3d-v2/app/node_modules/estraverse/README.md	4865	2026-02-28 21:03:16	Estraverse [![Build Status](https://secure.travis-ci.org/estools/estraverse.svg)](http://travis-ci.org/estools/estraverse)
+kimi-3d-v2/app/node_modules/esutils/README.md	6828	2026-02-28 21:03:16	esutils [![Build Status](https://secure.travis-ci.org/estools/esutils.svg)](http://travis-ci.org/estools/esutils)
+kimi-3d-v2/app/node_modules/eventemitter3/README.md	3636	2026-02-28 21:03:16	EventEmitter3
+kimi-3d-v2/app/node_modules/fast-deep-equal/README.md	3323	2026-02-28 21:03:16	fast-deep-equal
+kimi-3d-v2/app/node_modules/fast-equals/README.md	23499	2026-02-28 21:03:16	fast-equals
+kimi-3d-v2/app/node_modules/fast-glob/README.md	26211	2026-02-28 21:03:16	fast-glob
+kimi-3d-v2/app/node_modules/fast-glob/node_modules/glob-parent/CHANGELOG.md	4510	2026-02-28 21:03:16	[5.1.2](https://github.com/gulpjs/glob-parent/compare/v5.1.1...v5.1.2) (2021-03-06)
+kimi-3d-v2/app/node_modules/fast-glob/node_modules/glob-parent/README.md	4646	2026-02-28 21:03:16	glob-parent
+kimi-3d-v2/app/node_modules/fast-json-stable-stringify/README.md	3517	2026-02-28 21:03:16	fast-json-stable-stringify
+kimi-3d-v2/app/node_modules/fast-levenshtein/LICENSE.md	1100	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/fast-levenshtein/README.md	3414	2026-02-28 21:03:16	fast-levenshtein - Levenshtein algorithm in Javascript
+kimi-3d-v2/app/node_modules/fastq/README.md	8215	2026-02-28 21:03:16	fastq
+kimi-3d-v2/app/node_modules/fastq/SECURITY.md	455	2026-02-28 21:03:16	Security Policy
+kimi-3d-v2/app/node_modules/fdir/README.md	3851	2026-02-28 21:03:16	🚄 Quickstart
+kimi-3d-v2/app/node_modules/fflate/CHANGELOG.md	4099	2026-02-28 21:03:16	0.8.2
+kimi-3d-v2/app/node_modules/fflate/README.md	27362	2026-02-28 21:03:16	fflate
+kimi-3d-v2/app/node_modules/file-entry-cache/README.md	5495	2026-02-28 21:03:16	file-entry-cache
+kimi-3d-v2/app/node_modules/fill-range/README.md	7486	2026-02-28 21:03:16	fill-range [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=W8YFZ425KND68) [![NPM version](https://img.shields.io/npm/v/fill-range.svg?style=flat)](https://www.npmjs.com/package/fill-range) [![NPM monthly downloads](https://img.shields.io/npm/dm/fill-range.svg?style=flat)](https://npmjs.org/package/fill-range) [![NPM total downloads](https://img.shields.io/npm/dt/fill-range.svg?style=flat)](https://npmjs.org/package/fill-range) [![Linux Build Status](https://img.shields.io/travis/jonschlinkert/fill-range.svg?style=flat&label=Travis)](https://travis-ci.org/jonschlinkert/fill-range)
+kimi-3d-v2/app/node_modules/find-up/readme.md	4025	2026-02-28 21:03:16	find-up [![Build Status](https://travis-ci.com/sindresorhus/find-up.svg?branch=master)](https://travis-ci.com/github/sindresorhus/find-up)
+kimi-3d-v2/app/node_modules/flat-cache/README.md	3066	2026-02-28 21:03:16	flat-cache
+kimi-3d-v2/app/node_modules/flat-cache/changelog.md	16026	2026-02-28 21:03:16	flat-cache - Changelog
+kimi-3d-v2/app/node_modules/flatted/README.md	4608	2026-02-28 21:03:16	flatted
+kimi-3d-v2/app/node_modules/fraction.js/CHANGELOG.md	1016	2026-02-28 21:03:16	CHANGELOG
+kimi-3d-v2/app/node_modules/fraction.js/README.md	16772	2026-02-28 21:03:16	Fraction.js - ℚ in JavaScript
+kimi-3d-v2/app/node_modules/fsevents/README.md	3203	2026-02-28 21:03:16	fsevents
+kimi-3d-v2/app/node_modules/function-bind/.github/SECURITY.md	157	2026-02-28 21:03:16	Security
+kimi-3d-v2/app/node_modules/function-bind/CHANGELOG.md	13812	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/function-bind/README.md	1755	2026-02-28 21:03:16	function-bind <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+kimi-3d-v2/app/node_modules/gensync/README.md	5350	2026-02-28 21:03:16	gensync
+kimi-3d-v2/app/node_modules/get-nonce/CHANGELOG.md	21	2026-02-28 21:03:16	1.0.0 (2020-04-16)
+kimi-3d-v2/app/node_modules/get-nonce/README.md	1554	2026-02-28 21:03:16	get-nonce
+kimi-3d-v2/app/node_modules/glob-parent/README.md	4198	2026-02-28 21:03:16	glob-parent
+kimi-3d-v2/app/node_modules/globals/readme.md	1623	2026-02-28 21:03:16	globals
+kimi-3d-v2/app/node_modules/glsl-noise/README.md	1186	2026-02-28 21:03:16	glsl-noise [![frozen](http://hughsk.github.io/stability-badges/dist/frozen.svg)](http://github.com/hughsk/stability-badges) #
+kimi-3d-v2/app/node_modules/gsap/README.md	6199	2026-02-28 21:03:17	GSAP (GreenSock Animation Platform)
+kimi-3d-v2/app/node_modules/gsap/SECURITY.md	274	2026-02-28 21:03:17	Security Policy
+kimi-3d-v2/app/node_modules/has-flag/readme.md	1600	2026-02-28 21:03:16	has-flag [![Build Status](https://travis-ci.org/sindresorhus/has-flag.svg?branch=master)](https://travis-ci.org/sindresorhus/has-flag)
+kimi-3d-v2/app/node_modules/hasown/CHANGELOG.md	2579	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/hasown/README.md	1613	2026-02-28 21:03:16	hasown <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+kimi-3d-v2/app/node_modules/hermes-estree/README.md	83	2026-02-28 21:03:16	hermes-estree
+kimi-3d-v2/app/node_modules/hermes-parser/README.md	1803	2026-02-28 21:03:16	hermes-parser
+kimi-3d-v2/app/node_modules/hls.js/README.md	27601	2026-02-28 21:03:17	![HLS.js](https://raw.githubusercontent.com/video-dev/hls.js/master/docs/logo.svg)
+kimi-3d-v2/app/node_modules/html-parse-stringify/README.md	7628	2026-02-28 21:03:16	html-parse-stringify
+kimi-3d-v2/app/node_modules/i18next-browser-languagedetector/CHANGELOG.md	6694	2026-02-28 21:03:16	8.2.1
+kimi-3d-v2/app/node_modules/i18next-browser-languagedetector/README.md	5524	2026-02-28 21:03:16	Introduction
+kimi-3d-v2/app/node_modules/i18next/README.md	3698	2026-02-28 21:03:16	i18next: learn once - translate everywhere [![Post](https://img.shields.io/twitter/url/http/shields.io.svg?style=social)](https://x.com/intent/tweet?text=Awesome%20i18next:%20learn%20once%20-%20translate%20everywhere%20-%20the%20internationalization%20ecosystem%20&url=https://github.com/i18next/i18next&via=jamuhl&hashtags=i18n,javascript,dev)
+kimi-3d-v2/app/node_modules/ieee754/README.md	1651	2026-02-28 21:03:16	ieee754 [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+kimi-3d-v2/app/node_modules/ignore/README.md	11798	2026-02-28 21:03:16	ignore
+kimi-3d-v2/app/node_modules/immediate/README.md	3697	2026-02-28 21:03:16	immediate [![Build Status](https://travis-ci.org/calvinmetcalf/immediate.svg?branch=master)](https://travis-ci.org/calvinmetcalf/immediate)
+kimi-3d-v2/app/node_modules/import-fresh/readme.md	1145	2026-02-28 21:03:16	import-fresh
+kimi-3d-v2/app/node_modules/imurmurhash/README.md	4763	2026-02-28 21:03:16	MurmurHash3 ([string], [seed])
+kimi-3d-v2/app/node_modules/input-otp/README.md	14252	2026-02-28 21:03:16	The only accessible & unstyled & full featured Input OTP component in the Web.
+kimi-3d-v2/app/node_modules/internmap/README.md	3672	2026-02-28 21:03:16	InternMap
+kimi-3d-v2/app/node_modules/is-binary-path/readme.md	733	2026-02-28 21:03:16	is-binary-path [![Build Status](https://travis-ci.org/sindresorhus/is-binary-path.svg?branch=master)](https://travis-ci.org/sindresorhus/is-binary-path)
+kimi-3d-v2/app/node_modules/is-core-module/CHANGELOG.md	16007	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/is-core-module/README.md	1659	2026-02-28 21:03:16	is-core-module <sup>[![Version Badge][2]][1]</sup>
+kimi-3d-v2/app/node_modules/is-extglob/README.md	3469	2026-02-28 21:03:16	is-extglob [![NPM version](https://img.shields.io/npm/v/is-extglob.svg?style=flat)](https://www.npmjs.com/package/is-extglob) [![NPM downloads](https://img.shields.io/npm/dm/is-extglob.svg?style=flat)](https://npmjs.org/package/is-extglob) [![Build Status](https://img.shields.io/travis/jonschlinkert/is-extglob.svg?style=flat)](https://travis-ci.org/jonschlinkert/is-extglob)
+kimi-3d-v2/app/node_modules/is-glob/README.md	7145	2026-02-28 21:03:16	is-glob [![NPM version](https://img.shields.io/npm/v/is-glob.svg?style=flat)](https://www.npmjs.com/package/is-glob) [![NPM monthly downloads](https://img.shields.io/npm/dm/is-glob.svg?style=flat)](https://npmjs.org/package/is-glob) [![NPM total downloads](https://img.shields.io/npm/dt/is-glob.svg?style=flat)](https://npmjs.org/package/is-glob) [![Build Status](https://img.shields.io/github/workflow/status/micromatch/is-glob/dev)](https://github.com/micromatch/is-glob/actions)
+kimi-3d-v2/app/node_modules/is-number/README.md	6514	2026-02-28 21:03:16	is-number [![NPM version](https://img.shields.io/npm/v/is-number.svg?style=flat)](https://www.npmjs.com/package/is-number) [![NPM monthly downloads](https://img.shields.io/npm/dm/is-number.svg?style=flat)](https://npmjs.org/package/is-number) [![NPM total downloads](https://img.shields.io/npm/dt/is-number.svg?style=flat)](https://npmjs.org/package/is-number) [![Linux Build Status](https://img.shields.io/travis/jonschlinkert/is-number.svg?style=flat&label=Travis)](https://travis-ci.org/jonschlinkert/is-number)
+kimi-3d-v2/app/node_modules/is-promise/readme.md	864	2026-02-28 21:03:16	is-promise
+kimi-3d-v2/app/node_modules/isexe/README.md	1395	2026-02-28 21:03:16	isexe
+kimi-3d-v2/app/node_modules/its-fine/README.md	8241	2026-02-28 21:03:16	its-fine 
+kimi-3d-v2/app/node_modules/jiti/README.md	3845	2026-02-28 21:03:16	jiti
+kimi-3d-v2/app/node_modules/js-tokens/CHANGELOG.md	4481	2026-02-28 21:03:16	Version 4.0.0 (2018-01-28) ###
+kimi-3d-v2/app/node_modules/js-tokens/README.md	7388	2026-02-28 21:03:16	`jsTokens` ###
+kimi-3d-v2/app/node_modules/js-yaml/README.md	8501	2026-02-28 21:03:16	YAML module for node.js
+kimi-3d-v2/app/node_modules/jsesc/README.md	14215	2026-02-28 21:03:16	jsesc
+kimi-3d-v2/app/node_modules/json-buffer/README.md	659	2026-02-28 21:03:16	json-buffer
+kimi-3d-v2/app/node_modules/json-schema-traverse/README.md	2694	2026-02-28 21:03:16	json-schema-traverse
+kimi-3d-v2/app/node_modules/json5/LICENSE.md	1145	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/json5/README.md	10419	2026-02-28 21:03:16	JSON5 – JSON for Humans
+kimi-3d-v2/app/node_modules/keyv/README.md	15631	2026-02-28 21:03:16	Features
+kimi-3d-v2/app/node_modules/kimi-plugin-inspect-react/README.md	1383	2026-02-28 21:03:16	kimi-plugin-inspect-react
+kimi-3d-v2/app/node_modules/levn/README.md	10468	2026-02-28 21:03:16	levn [![Build Status](https://travis-ci.org/gkz/levn.png)](https://travis-ci.org/gkz/levn) <a name="levn" />
+kimi-3d-v2/app/node_modules/lie/README.md	2165	2026-02-28 21:03:16	lie
+kimi-3d-v2/app/node_modules/lie/license.md	1084	2026-02-28 21:03:16	Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband
+kimi-3d-v2/app/node_modules/lilconfig/readme.md	2629	2026-02-28 21:03:16	Lilconfig ⚙️
+kimi-3d-v2/app/node_modules/lines-and-columns/README.md	533	2026-02-28 21:03:16	lines-and-columns
+kimi-3d-v2/app/node_modules/locate-path/readme.md	2205	2026-02-28 21:03:16	locate-path [![Build Status](https://travis-ci.com/sindresorhus/locate-path.svg?branch=master)](https://travis-ci.com/github/sindresorhus/locate-path)
+kimi-3d-v2/app/node_modules/lodash.debounce/README.md	467	2026-02-28 21:03:16	lodash.debounce v4.0.8
+kimi-3d-v2/app/node_modules/lodash.merge/README.md	446	2026-02-28 21:03:16	lodash.merge v4.6.2
+kimi-3d-v2/app/node_modules/lodash/README.md	1107	2026-02-28 21:03:17	lodash v4.17.21
+kimi-3d-v2/app/node_modules/lodash/release.md	2035	2026-02-28 21:03:17	(no heading)
+kimi-3d-v2/app/node_modules/loose-envify/README.md	1071	2026-02-28 21:03:16	loose-envify
+kimi-3d-v2/app/node_modules/lru-cache/README.md	5987	2026-02-28 21:03:16	lru cache
+kimi-3d-v2/app/node_modules/lucide-react/README.md	2120	2026-02-28 21:03:19	Lucide React
+kimi-3d-v2/app/node_modules/maath/CHANGELOG.md	1732	2026-02-28 21:03:17	maath
+kimi-3d-v2/app/node_modules/magic-string/README.md	12608	2026-02-28 21:03:16	magic-string
+kimi-3d-v2/app/node_modules/merge2/README.md	3744	2026-02-28 21:03:16	merge2
+kimi-3d-v2/app/node_modules/meshline/README.md	5486	2026-02-28 21:03:16	MeshLine 
+kimi-3d-v2/app/node_modules/meshoptimizer/LICENSE.md	1079	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/meshoptimizer/README.md	29145	2026-02-28 21:03:16	meshoptimizer.js
+kimi-3d-v2/app/node_modules/micromatch/README.md	38962	2026-02-28 21:03:16	micromatch [![NPM version](https://img.shields.io/npm/v/micromatch.svg?style=flat)](https://www.npmjs.com/package/micromatch) [![NPM monthly downloads](https://img.shields.io/npm/dm/micromatch.svg?style=flat)](https://npmjs.org/package/micromatch) [![NPM total downloads](https://img.shields.io/npm/dt/micromatch.svg?style=flat)](https://npmjs.org/package/micromatch)  [![Tests](https://github.com/micromatch/micromatch/actions/workflows/test.yml/badge.svg)](https://github.com/micromatch/micromatch/actions/workflows/test.yml)
+kimi-3d-v2/app/node_modules/micromatch/node_modules/picomatch/CHANGELOG.md	6203	2026-02-28 21:03:16	Release history
+kimi-3d-v2/app/node_modules/micromatch/node_modules/picomatch/README.md	27445	2026-02-28 21:03:16	Why picomatch?
+kimi-3d-v2/app/node_modules/minimatch/README.md	7171	2026-02-28 21:03:16	minimatch
+kimi-3d-v2/app/node_modules/ms/license.md	1079	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/ms/readme.md	1886	2026-02-28 21:03:16	ms
+kimi-3d-v2/app/node_modules/mz/HISTORY.md	1137	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/mz/README.md	2903	2026-02-28 21:03:16	MZ - Modernize node.js
+kimi-3d-v2/app/node_modules/n8ao/README.md	20212	2026-02-28 21:03:16	N8AO
+kimi-3d-v2/app/node_modules/nanoid/README.md	1552	2026-02-28 21:03:16	Nano ID
+kimi-3d-v2/app/node_modules/natural-compare/README.md	3352	2026-02-28 21:03:16	Installation
+kimi-3d-v2/app/node_modules/next-themes/README.md	18986	2026-02-28 21:03:16	next-themes ![next-themes minzip package size](https://img.shields.io/bundlephobia/minzip/next-themes) [![Version](https://img.shields.io/npm/v/next-themes.svg?colorB=green)](https://www.npmjs.com/package/next-themes)
+kimi-3d-v2/app/node_modules/next-themes/license.md	1069	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/node-releases/README.md	505	2026-02-28 21:03:16	Node.js releases data
+kimi-3d-v2/app/node_modules/normalize-path/README.md	5441	2026-02-28 21:03:16	normalize-path [![NPM version](https://img.shields.io/npm/v/normalize-path.svg?style=flat)](https://www.npmjs.com/package/normalize-path) [![NPM monthly downloads](https://img.shields.io/npm/dm/normalize-path.svg?style=flat)](https://npmjs.org/package/normalize-path) [![NPM total downloads](https://img.shields.io/npm/dt/normalize-path.svg?style=flat)](https://npmjs.org/package/normalize-path) [![Linux Build Status](https://img.shields.io/travis/jonschlinkert/normalize-path.svg?style=flat&label=Travis)](https://travis-ci.org/jonschlinkert/normalize-path)
+kimi-3d-v2/app/node_modules/object-assign/readme.md	1502	2026-02-28 21:03:16	object-assign [![Build Status](https://travis-ci.org/sindresorhus/object-assign.svg?branch=master)](https://travis-ci.org/sindresorhus/object-assign)
+kimi-3d-v2/app/node_modules/optionator/CHANGELOG.md	1995	2026-02-28 21:03:16	0.9.0
+kimi-3d-v2/app/node_modules/optionator/README.md	15047	2026-02-28 21:03:16	Optionator
+kimi-3d-v2/app/node_modules/p-limit/readme.md	2770	2026-02-28 21:03:16	p-limit
+kimi-3d-v2/app/node_modules/p-locate/readme.md	2557	2026-02-28 21:03:16	p-locate [![Build Status](https://travis-ci.com/sindresorhus/p-locate.svg?branch=master)](https://travis-ci.com/github/sindresorhus/p-locate)
+kimi-3d-v2/app/node_modules/parent-module/readme.md	1460	2026-02-28 21:03:16	parent-module [![Build Status](https://travis-ci.org/sindresorhus/parent-module.svg?branch=master)](https://travis-ci.org/sindresorhus/parent-module)
+kimi-3d-v2/app/node_modules/path-exists/readme.md	1427	2026-02-28 21:03:16	path-exists [![Build Status](https://travis-ci.org/sindresorhus/path-exists.svg?branch=master)](https://travis-ci.org/sindresorhus/path-exists)
+kimi-3d-v2/app/node_modules/path-key/readme.md	1347	2026-02-28 21:03:16	path-key [![Build Status](https://travis-ci.org/sindresorhus/path-key.svg?branch=master)](https://travis-ci.org/sindresorhus/path-key)
+kimi-3d-v2/app/node_modules/path-parse/README.md	871	2026-02-28 21:03:16	path-parse [![Build Status](https://travis-ci.org/jbgutierrez/path-parse.svg?branch=master)](https://travis-ci.org/jbgutierrez/path-parse)
+kimi-3d-v2/app/node_modules/picocolors/README.md	622	2026-02-28 21:03:16	picocolors
+kimi-3d-v2/app/node_modules/picomatch/README.md	28608	2026-02-28 21:03:16	Why picomatch?
+kimi-3d-v2/app/node_modules/pify/readme.md	2579	2026-02-28 21:03:16	pify [![Build Status](https://travis-ci.org/sindresorhus/pify.svg?branch=master)](https://travis-ci.org/sindresorhus/pify)
+kimi-3d-v2/app/node_modules/pirates/README.md	3006	2026-02-28 21:03:16	Pirates [![Coverage][codecov-badge]][codecov-link]
+kimi-3d-v2/app/node_modules/postcss-import/README.md	6954	2026-02-28 21:03:16	postcss-import
+kimi-3d-v2/app/node_modules/postcss-js/README.md	724	2026-02-28 21:03:16	PostCSS JS
+kimi-3d-v2/app/node_modules/postcss-load-config/README.md	10101	2026-02-28 21:03:16	`package.json`
+kimi-3d-v2/app/node_modules/postcss-nested/README.md	1953	2026-02-28 21:03:16	PostCSS Nested
+kimi-3d-v2/app/node_modules/postcss-selector-parser/API.md	20998	2026-02-28 21:03:16	API Documentation
+kimi-3d-v2/app/node_modules/postcss-selector-parser/CHANGELOG.md	19605	2026-02-28 21:03:16	6.1.2
+kimi-3d-v2/app/node_modules/postcss-selector-parser/README.md	1184	2026-02-28 21:03:16	postcss-selector-parser [![test](https://github.com/postcss/postcss-selector-parser/actions/workflows/test.yml/badge.svg)](https://github.com/postcss/postcss-selector-parser/actions/workflows/test.yml)
+kimi-3d-v2/app/node_modules/postcss-value-parser/README.md	7683	2026-02-28 21:03:16	postcss-value-parser
+kimi-3d-v2/app/node_modules/postcss/README.md	1200	2026-02-28 21:03:16	PostCSS
+kimi-3d-v2/app/node_modules/postprocessing/LICENSE.md	858	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/postprocessing/README.md	7526	2026-02-28 21:03:16	Post Processing
+kimi-3d-v2/app/node_modules/potpack/README.md	1462	2026-02-28 21:03:16	potpack
+kimi-3d-v2/app/node_modules/prelude-ls/CHANGELOG.md	4123	2026-02-28 21:03:16	1.2.1
+kimi-3d-v2/app/node_modules/prelude-ls/README.md	613	2026-02-28 21:03:16	prelude.ls [![Build Status](https://travis-ci.org/gkz/prelude-ls.png?branch=master)](https://travis-ci.org/gkz/prelude-ls)
+kimi-3d-v2/app/node_modules/promise-worker-transferable/README.md	7967	2026-02-28 21:03:16	Message format 
+kimi-3d-v2/app/node_modules/prop-types/README.md	11661	2026-02-28 21:03:16	prop-types [![Build Status](https://travis-ci.com/facebook/prop-types.svg?branch=main)](https://travis-ci.org/facebook/prop-types)
+kimi-3d-v2/app/node_modules/prop-types/node_modules/react-is/README.md	2378	2026-02-28 21:03:16	`react-is`
+kimi-3d-v2/app/node_modules/punycode/README.md	5719	2026-02-28 21:03:16	Punycode.js [![punycode on npm](https://img.shields.io/npm/v/punycode)](https://www.npmjs.com/package/punycode) [![](https://data.jsdelivr.com/v1/package/npm/punycode/badge)](https://www.jsdelivr.com/package/npm/punycode)
+kimi-3d-v2/app/node_modules/queue-microtask/README.md	5628	2026-02-28 21:03:16	queue-microtask [![ci][ci-image]][ci-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+kimi-3d-v2/app/node_modules/react-day-picker/README.md	6483	2026-02-28 21:03:17	React DayPicker
+kimi-3d-v2/app/node_modules/react-dom/README.md	1096	2026-02-28 21:03:17	`react-dom`
+kimi-3d-v2/app/node_modules/react-hook-form/README.md	7923	2026-02-28 21:03:17	Features
+kimi-3d-v2/app/node_modules/react-i18next/CHANGELOG.md	53076	2026-02-28 21:03:17	16.5.4
+kimi-3d-v2/app/node_modules/react-i18next/README.md	10504	2026-02-28 21:03:17	react-i18next [![Tweet](https://img.shields.io/twitter/url/http/shields.io.svg?style=social)](https://twitter.com/intent/tweet?text=Awesome%20react-i18next%20for%20react.js%20based%20on%20i18next%20internationalization%20ecosystem%20&url=https://github.com/i18next/react-i18next&via=jamuhl&hashtags=i18n,reactjs,js,dev)
+kimi-3d-v2/app/node_modules/react-is/README.md	2378	2026-02-28 21:03:16	`react-is`
+kimi-3d-v2/app/node_modules/react-refresh/README.md	584	2026-02-28 21:03:16	react-refresh
+kimi-3d-v2/app/node_modules/react-remove-scroll-bar/README.md	1716	2026-02-28 21:03:16	Usage
+kimi-3d-v2/app/node_modules/react-remove-scroll/README.md	5939	2026-02-28 21:03:16	Usage
+kimi-3d-v2/app/node_modules/react-resizable-panels/LICENSE.md	1079	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/react-resizable-panels/README.md	9541	2026-02-28 21:03:16	Support
+kimi-3d-v2/app/node_modules/react-router-dom/LICENSE.md	1161	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/react-router-dom/README.md	292	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/react-router/CHANGELOG.md	120203	2026-02-28 21:03:16	`react-router`
+kimi-3d-v2/app/node_modules/react-router/LICENSE.md	1161	2026-02-28 21:03:17	(no heading)
+kimi-3d-v2/app/node_modules/react-router/README.md	114	2026-02-28 21:03:16	Installation
+kimi-3d-v2/app/node_modules/react-smooth/CHANGELOG.md	3869	2026-02-28 21:03:16	3.0.0 / 2023-10-18
+kimi-3d-v2/app/node_modules/react-smooth/README.md	5088	2026-02-28 21:03:16	react-smooth
+kimi-3d-v2/app/node_modules/react-style-singleton/README.md	866	2026-02-28 21:03:16	API
+kimi-3d-v2/app/node_modules/react-transition-group/README.md	1568	2026-02-28 21:03:16	react-transition-group [![npm][npm-badge]][npm]
+kimi-3d-v2/app/node_modules/react-use-measure/README.md	2864	2026-02-28 21:03:16	Why do we need this hook? 
+kimi-3d-v2/app/node_modules/react/README.md	1158	2026-02-28 21:03:16	`react`
+kimi-3d-v2/app/node_modules/read-cache/README.md	817	2026-02-28 21:03:16	read-cache [![Build Status](https://travis-ci.org/TrySound/read-cache.svg?branch=master)](https://travis-ci.org/TrySound/read-cache) 
+kimi-3d-v2/app/node_modules/readdirp/README.md	6942	2026-02-28 21:03:16	readdirp [![Weekly downloads](https://img.shields.io/npm/dw/readdirp.svg)](https://github.com/paulmillr/readdirp)
+kimi-3d-v2/app/node_modules/readdirp/node_modules/picomatch/CHANGELOG.md	6203	2026-02-28 21:03:16	Release history
+kimi-3d-v2/app/node_modules/readdirp/node_modules/picomatch/README.md	27445	2026-02-28 21:03:16	Why picomatch?
+kimi-3d-v2/app/node_modules/recharts-scale/CHANGELOG.md	1347	2026-02-28 21:03:16	0.4.5 (Mar 25, 2021)
+kimi-3d-v2/app/node_modules/recharts-scale/README.md	187	2026-02-28 21:03:16	recharts-scale
+kimi-3d-v2/app/node_modules/recharts/CHANGELOG.md	45897	2026-02-28 21:03:17	⚠️ Next versions change notes are available only on the [GitHub Releases](https://github.com/recharts/recharts/releases) page ⚠️
+kimi-3d-v2/app/node_modules/recharts/CONTRIBUTING.md	4799	2026-02-28 21:03:17	Contributing to Recharts
+kimi-3d-v2/app/node_modules/recharts/README.md	4838	2026-02-28 21:03:17	Recharts
+kimi-3d-v2/app/node_modules/regenerate-unicode-properties/README.md	2120	2026-02-28 21:03:17	regenerate-unicode-properties [![regenerate-unicode-properties on npm](https://img.shields.io/npm/v/regenerate-unicode-properties)](https://www.npmjs.com/package/regenerate-unicode-properties)
+kimi-3d-v2/app/node_modules/regenerate/README.md	12490	2026-02-28 21:03:16	Regenerate [![Build status](https://travis-ci.org/mathiasbynens/regenerate.svg?branch=master)](https://travis-ci.org/mathiasbynens/regenerate) [![Code coverage status](https://img.shields.io/codecov/c/github/mathiasbynens/regenerate.svg)](https://codecov.io/gh/mathiasbynens/regenerate)
+kimi-3d-v2/app/node_modules/regexpu-core/README.md	8077	2026-02-28 21:03:16	regexpu-core [![Build status](https://github.com/mathiasbynens/regexpu-core/workflows/run-checks/badge.svg)](https://github.com/mathiasbynens/regexpu-core/actions?query=workflow%3Arun-checks) [![regexpu-core on npm](https://img.shields.io/npm/v/regexpu-core)](https://www.npmjs.com/package/regexpu-core)
+kimi-3d-v2/app/node_modules/regjsgen/README.md	1095	2026-02-28 21:03:16	regjsgen [![Build status][ci-img]][ci] [![Code coverage status][codecov-img]][codecov]
+kimi-3d-v2/app/node_modules/regjsparser/README.md	788	2026-02-28 21:03:16	RegJSParser
+kimi-3d-v2/app/node_modules/require-from-string/readme.md	917	2026-02-28 21:03:16	require-from-string [![Build Status](https://travis-ci.org/floatdrop/require-from-string.svg?branch=master)](https://travis-ci.org/floatdrop/require-from-string)
+kimi-3d-v2/app/node_modules/resolve-from/readme.md	1838	2026-02-28 21:03:16	resolve-from [![Build Status](https://travis-ci.org/sindresorhus/resolve-from.svg?branch=master)](https://travis-ci.org/sindresorhus/resolve-from)
+kimi-3d-v2/app/node_modules/resolve/.github/INCIDENT_RESPONSE_PROCESS.md	3768	2026-02-28 21:03:17	Incident Response Process for **resolve**
+kimi-3d-v2/app/node_modules/resolve/.github/THREAT_MODEL.md	4244	2026-02-28 21:03:17	Threat Model for resolve (module path resolution library)
+kimi-3d-v2/app/node_modules/resolve/SECURITY.md	357	2026-02-28 21:03:17	Security
+kimi-3d-v2/app/node_modules/reusify/README.md	3242	2026-02-28 21:03:16	reusify
+kimi-3d-v2/app/node_modules/reusify/SECURITY.md	455	2026-02-28 21:03:16	Security Policy
+kimi-3d-v2/app/node_modules/rollup/LICENSE.md	35231	2026-02-28 21:03:16	Rollup core license
+kimi-3d-v2/app/node_modules/rollup/README.md	10005	2026-02-28 21:03:16	Overview
+kimi-3d-v2/app/node_modules/run-parallel/README.md	3157	2026-02-28 21:03:16	run-parallel [![travis][travis-image]][travis-url] [![npm][npm-image]][npm-url] [![downloads][downloads-image]][downloads-url] [![javascript style guide][standard-image]][standard-url]
+kimi-3d-v2/app/node_modules/scheduler/README.md	346	2026-02-28 21:03:16	`scheduler`
+kimi-3d-v2/app/node_modules/semver/README.md	16974	2026-02-28 21:03:16	Install
+kimi-3d-v2/app/node_modules/set-cookie-parser/README.md	7297	2026-02-28 21:03:16	set-cookie-parser 
+kimi-3d-v2/app/node_modules/shebang-command/readme.md	495	2026-02-28 21:03:16	shebang-command [![Build Status](https://travis-ci.org/kevva/shebang-command.svg?branch=master)](https://travis-ci.org/kevva/shebang-command)
+kimi-3d-v2/app/node_modules/shebang-regex/readme.md	649	2026-02-28 21:03:16	shebang-regex [![Build Status](https://travis-ci.org/sindresorhus/shebang-regex.svg?branch=master)](https://travis-ci.org/sindresorhus/shebang-regex)
+kimi-3d-v2/app/node_modules/sonner/LICENSE.md	1070	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/sonner/README.md	867	2026-02-28 21:03:16	Usage
+kimi-3d-v2/app/node_modules/source-map-js/README.md	26040	2026-02-28 21:03:16	Source Map JS
+kimi-3d-v2/app/node_modules/stats-gl/README.md	4763	2026-02-28 21:03:16	📈 stats-gl
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/README.md	3000	2026-02-28 21:03:18	three.js
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/examples/fonts/README.md	334	2026-02-28 21:03:18	MgOpen typefaces
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/examples/fonts/ttf/README.md	188	2026-02-28 21:03:18	Kenney Fonts
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/examples/jsm/libs/basis/README.md	1448	2026-02-28 21:03:18	Basis Universal GPU Texture Compression
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/examples/jsm/libs/draco/README.md	1489	2026-02-28 21:03:18	Draco 3D Data Compression
+kimi-3d-v2/app/node_modules/stats-gl/node_modules/three/src/nodes/materialx/DISCLAIMER.md	10562	2026-02-28 21:03:18	MaterialX
+kimi-3d-v2/app/node_modules/strip-json-comments/readme.md	1961	2026-02-28 21:03:16	strip-json-comments [![Build Status](https://travis-ci.com/sindresorhus/strip-json-comments.svg?branch=master)](https://travis-ci.com/github/sindresorhus/strip-json-comments)
+kimi-3d-v2/app/node_modules/sucrase/README.md	14789	2026-02-28 21:03:17	Sucrase
+kimi-3d-v2/app/node_modules/supports-color/readme.md	2294	2026-02-28 21:03:16	supports-color [![Build Status](https://travis-ci.org/chalk/supports-color.svg?branch=master)](https://travis-ci.org/chalk/supports-color)
+kimi-3d-v2/app/node_modules/supports-preserve-symlinks-flag/CHANGELOG.md	1989	2026-02-28 21:03:16	Changelog
+kimi-3d-v2/app/node_modules/supports-preserve-symlinks-flag/README.md	2287	2026-02-28 21:03:16	node-supports-preserve-symlinks-flag <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
+kimi-3d-v2/app/node_modules/suspend-react/readme.md	5002	2026-02-28 21:03:16	API
+kimi-3d-v2/app/node_modules/tailwind-merge/LICENSE.md	1070	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/tailwind-merge/README.md	2023	2026-02-28 21:03:16	tailwind-merge
+kimi-3d-v2/app/node_modules/tailwindcss-animate/README.md	11117	2026-02-28 21:03:16	`tailwindcss-animate`
+kimi-3d-v2/app/node_modules/tailwindcss/README.md	2008	2026-02-28 21:03:17	Documentation
+kimi-3d-v2/app/node_modules/tailwindcss/lib/postcss-plugins/nesting/README.md	1728	2026-02-28 21:03:17	tailwindcss/nesting
+kimi-3d-v2/app/node_modules/tailwindcss/lib/value-parser/README.md	198	2026-02-28 21:03:17	postcss-value-parser (forked + inlined)
+kimi-3d-v2/app/node_modules/tailwindcss/src/postcss-plugins/nesting/README.md	1728	2026-02-28 21:03:17	tailwindcss/nesting
+kimi-3d-v2/app/node_modules/tailwindcss/src/value-parser/README.md	198	2026-02-28 21:03:17	postcss-value-parser (forked + inlined)
+kimi-3d-v2/app/node_modules/thenify-all/History.md	180	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/thenify-all/README.md	2513	2026-02-28 21:03:16	thenify-all
+kimi-3d-v2/app/node_modules/thenify/History.md	317	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/thenify/README.md	3784	2026-02-28 21:03:16	thenify
+kimi-3d-v2/app/node_modules/three-mesh-bvh/README.md	44475	2026-02-28 21:03:17	three-mesh-bvh
+kimi-3d-v2/app/node_modules/three-stdlib/README.md	2486	2026-02-28 21:03:18	three-stdlib
+kimi-3d-v2/app/node_modules/three-stdlib/node_modules/fflate/CHANGELOG.md	2154	2026-02-28 21:03:16	0.6.10
+kimi-3d-v2/app/node_modules/three-stdlib/node_modules/fflate/README.md	25412	2026-02-28 21:03:16	fflate
+kimi-3d-v2/app/node_modules/three/README.md	2969	2026-02-28 21:03:18	three.js
+kimi-3d-v2/app/node_modules/three/examples/fonts/README.md	334	2026-02-28 21:03:18	MgOpen typefaces
+kimi-3d-v2/app/node_modules/three/examples/fonts/ttf/README.md	188	2026-02-28 21:03:18	Kenney Fonts
+kimi-3d-v2/app/node_modules/three/examples/jsm/libs/basis/README.md	1448	2026-02-28 21:03:18	Basis Universal GPU Texture Compression
+kimi-3d-v2/app/node_modules/three/examples/jsm/libs/draco/README.md	1489	2026-02-28 21:03:18	Draco 3D Data Compression
+kimi-3d-v2/app/node_modules/three/src/nodes/materialx/DISCLAIMER.md	10562	2026-02-28 21:03:18	MaterialX
+kimi-3d-v2/app/node_modules/tiny-invariant/README.md	4387	2026-02-28 21:03:16	tiny-invariant 🔬💥
+kimi-3d-v2/app/node_modules/tinyglobby/README.md	932	2026-02-28 21:03:16	tinyglobby
+kimi-3d-v2/app/node_modules/to-regex-range/README.md	13585	2026-02-28 21:03:16	to-regex-range [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=W8YFZ425KND68) [![NPM version](https://img.shields.io/npm/v/to-regex-range.svg?style=flat)](https://www.npmjs.com/package/to-regex-range) [![NPM monthly downloads](https://img.shields.io/npm/dm/to-regex-range.svg?style=flat)](https://npmjs.org/package/to-regex-range) [![NPM total downloads](https://img.shields.io/npm/dt/to-regex-range.svg?style=flat)](https://npmjs.org/package/to-regex-range) [![Linux Build Status](https://img.shields.io/travis/micromatch/to-regex-range.svg?style=flat&label=Travis)](https://travis-ci.org/micromatch/to-regex-range)
+kimi-3d-v2/app/node_modules/troika-three-text/CHANGELOG.md	23136	2026-02-28 21:03:16	Change Log
+kimi-3d-v2/app/node_modules/troika-three-text/README.md	20046	2026-02-28 21:03:16	Troika Text for Three.js
+kimi-3d-v2/app/node_modules/troika-three-utils/CHANGELOG.md	12024	2026-02-28 21:03:16	Change Log
+kimi-3d-v2/app/node_modules/troika-three-utils/README.md	1972	2026-02-28 21:03:16	Troika Three.js Utilities
+kimi-3d-v2/app/node_modules/troika-three-utils/docs/BezierMesh.md	2267	2026-02-28 21:03:16	BezierMesh
+kimi-3d-v2/app/node_modules/troika-three-utils/docs/createDerivedMaterial.md	3292	2026-02-28 21:03:16	Three.js Derived Materials
+kimi-3d-v2/app/node_modules/troika-worker-utils/CHANGELOG.md	8722	2026-02-28 21:03:16	Change Log
+kimi-3d-v2/app/node_modules/troika-worker-utils/README.md	4583	2026-02-28 21:03:16	`troika-worker-utils`
+kimi-3d-v2/app/node_modules/ts-api-utils/LICENSE.md	1038	2026-02-28 21:03:16	MIT License
+kimi-3d-v2/app/node_modules/ts-api-utils/README.md	1707	2026-02-28 21:03:16	Usage
+kimi-3d-v2/app/node_modules/ts-interface-checker/README.md	5698	2026-02-28 21:03:16	ts-interface-checker
+kimi-3d-v2/app/node_modules/tslib/README.md	4033	2026-02-28 21:03:16	tslib 
+kimi-3d-v2/app/node_modules/tslib/SECURITY.md	2757	2026-02-28 21:03:16	Security
+kimi-3d-v2/app/node_modules/tunnel-rat/.changeset/README.md	510	2026-02-28 21:03:16	Changesets
+kimi-3d-v2/app/node_modules/tunnel-rat/CHANGELOG.md	220	2026-02-28 21:03:16	tunnel-rat
+kimi-3d-v2/app/node_modules/tunnel-rat/README.md	3200	2026-02-28 21:03:16	Tunnel Rat
+kimi-3d-v2/app/node_modules/tunnel-rat/node_modules/zustand/readme.md	17172	2026-02-28 21:03:16	First create a store
+kimi-3d-v2/app/node_modules/tw-animate-css/README.md	14403	2026-02-28 21:03:16	tw-animate-css
+kimi-3d-v2/app/node_modules/type-check/README.md	10220	2026-02-28 21:03:16	type-check [![Build Status](https://travis-ci.org/gkz/type-check.png?branch=master)](https://travis-ci.org/gkz/type-check)
+kimi-3d-v2/app/node_modules/typescript-eslint/README.md	688	2026-02-28 21:03:16	`typescript-eslint`
+kimi-3d-v2/app/node_modules/typescript/README.md	2842	2026-02-28 21:03:17	TypeScript 
+kimi-3d-v2/app/node_modules/typescript/SECURITY.md	2656	2026-02-28 21:03:17	Security
+kimi-3d-v2/app/node_modules/undici-types/README.md	455	2026-02-28 21:03:16	undici-types
+kimi-3d-v2/app/node_modules/unicode-canonical-property-names-ecmascript/README.md	1686	2026-02-28 21:03:16	unicode-canonical-property-names-ecmascript [![unicode-canonical-property-names-ecmascript on npm](https://img.shields.io/npm/v/unicode-canonical-property-names-ecmascript)](https://www.npmjs.com/package/unicode-canonical-property-names-ecmascript)
+kimi-3d-v2/app/node_modules/unicode-match-property-ecmascript/README.md	2438	2026-02-28 21:03:16	unicode-match-property-ecmascript [![Build status](https://travis-ci.org/mathiasbynens/unicode-match-property-ecmascript.svg?branch=main)](https://travis-ci.org/mathiasbynens/unicode-match-property-ecmascript) [![unicode-match-property-ecmascript on npm](https://img.shields.io/npm/v/unicode-match-property-ecmascript)](https://www.npmjs.com/package/unicode-match-property-ecmascript)
+kimi-3d-v2/app/node_modules/unicode-match-property-value-ecmascript/README.md	2690	2026-02-28 21:03:16	unicode-match-property-value-ecmascript [![unicode-match-property-value-ecmascript on npm](https://img.shields.io/npm/v/unicode-match-property-value-ecmascript)](https://www.npmjs.com/package/unicode-match-property-value-ecmascript)
+kimi-3d-v2/app/node_modules/unicode-property-aliases-ecmascript/README.md	2087	2026-02-28 21:03:16	unicode-property-aliases-ecmascript [![unicode-property-aliases-ecmascript on npm](https://img.shields.io/npm/v/unicode-property-aliases-ecmascript)](https://www.npmjs.com/package/unicode-property-aliases-ecmascript)
+kimi-3d-v2/app/node_modules/update-browserslist-db/README.md	856	2026-02-28 21:03:16	Update Browserslist DB
+kimi-3d-v2/app/node_modules/uri-js/README.md	6416	2026-02-28 21:03:16	URI.js
+kimi-3d-v2/app/node_modules/use-callback-ref/README.md	6654	2026-02-28 21:03:16	API
+kimi-3d-v2/app/node_modules/use-sidecar/README.md	11198	2026-02-28 21:03:16	Terminology: 
+kimi-3d-v2/app/node_modules/use-sync-external-store/README.md	261	2026-02-28 21:03:16	use-sync-external-store
+kimi-3d-v2/app/node_modules/util-deprecate/History.md	282	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/util-deprecate/README.md	1666	2026-02-28 21:03:16	The Node.js `util.deprecate()` function with browser support
+kimi-3d-v2/app/node_modules/utility-types/CHANGELOG.md	96	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/utility-types/README.md	27721	2026-02-28 21:03:16	utility-types
+kimi-3d-v2/app/node_modules/utility-types/SECURITY.md	553	2026-02-28 21:03:16	Security Policy
+kimi-3d-v2/app/node_modules/utility-types/SUPPORT.md	339	2026-02-28 21:03:16	Support
+kimi-3d-v2/app/node_modules/vaul/LICENSE.md	1070	2026-02-28 21:03:16	(no heading)
+kimi-3d-v2/app/node_modules/vaul/README.md	906	2026-02-28 21:03:16	Usage
+kimi-3d-v2/app/node_modules/victory-vendor/CHANGELOG.md	1605	2026-02-28 21:03:17	victory-vendor
+kimi-3d-v2/app/node_modules/victory-vendor/README.md	2195	2026-02-28 21:03:17	VictoryVendor
+kimi-3d-v2/app/node_modules/vite/LICENSE.md	101182	2026-02-28 21:03:16	Vite core license
+kimi-3d-v2/app/node_modules/vite/README.md	1152	2026-02-28 21:03:16	Vite ⚡
+kimi-3d-v2/app/node_modules/void-elements/README.md	951	2026-02-28 21:03:16	Object of "void elements" defined by the HTML specification
+kimi-3d-v2/app/node_modules/webgl-constants/README.md	987	2026-02-28 21:03:16	WebGL constants
+kimi-3d-v2/app/node_modules/webgl-sdf-generator/README.md	5562	2026-02-28 21:03:16	webgl-sdf-generator
+kimi-3d-v2/app/node_modules/which/CHANGELOG.md	2667	2026-02-28 21:03:16	Changes
+kimi-3d-v2/app/node_modules/which/README.md	1352	2026-02-28 21:03:16	which
+kimi-3d-v2/app/node_modules/word-wrap/README.md	6336	2026-02-28 21:03:16	word-wrap [![NPM version](https://img.shields.io/npm/v/word-wrap.svg?style=flat)](https://www.npmjs.com/package/word-wrap) [![NPM monthly downloads](https://img.shields.io/npm/dm/word-wrap.svg?style=flat)](https://npmjs.org/package/word-wrap) [![NPM total downloads](https://img.shields.io/npm/dt/word-wrap.svg?style=flat)](https://npmjs.org/package/word-wrap) [![Linux Build Status](https://img.shields.io/travis/jonschlinkert/word-wrap.svg?style=flat&label=Travis)](https://travis-ci.org/jonschlinkert/word-wrap)
+kimi-3d-v2/app/node_modules/yallist/README.md	4717	2026-02-28 21:03:16	yallist
+kimi-3d-v2/app/node_modules/yocto-queue/readme.md	2096	2026-02-28 21:03:16	yocto-queue [![](https://badgen.net/bundlephobia/minzip/yocto-queue)](https://bundlephobia.com/result?p=yocto-queue)
+kimi-3d-v2/app/node_modules/zod-validation-error/README.md	21876	2026-02-28 21:03:16	zod-validation-error
+kimi-3d-v2/app/node_modules/zod-validation-error/README.v3.md	19166	2026-02-28 21:03:16	zod-validation-error
+kimi-3d-v2/app/node_modules/zod/README.md	6281	2026-02-28 21:03:17	[Read the docs →](https://zod.dev/api)
+kimi-3d-v2/app/node_modules/zustand/README.md	17727	2026-02-28 21:03:16	First create a store
+kimi-3d-v2/strategy_docs/01_visual_strategy.md	5494	2026-02-28 17:25:23	NeutralNet V9 视觉战略文档
+kimi-3d-v2/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 17:26:23	NeutralNet V9 叙事章节文档
+kimi-3d-v2/strategy_docs/03_site_structure.md	8269	2026-02-28 17:27:08	NeutralNet V9 网站结构文档
+kimi-3d-v2/strategy_docs/04_design_system.md	9695	2026-02-28 17:28:18	NeutralNet V9 设计系统文档
+kimi-3d-v2/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 17:29:05	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v2/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 17:30:57	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v2/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 17:32:10	NeutralNet V9 可交互参数系统文档
+kimi-3d-v2/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 17:33:43	NeutralNet V9 System Console IA文档
+kimi-3d-v2/strategy_docs/09_i18n.md	9341	2026-02-28 17:34:43	NeutralNet V9 多语言文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/01_visual_strategy.md	5494	2026-02-28 18:15:16	NeutralNet V9 视觉战略文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 18:15:16	NeutralNet V9 叙事章节文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/03_site_structure.md	8269	2026-02-28 18:15:16	NeutralNet V9 网站结构文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/04_design_system.md	9695	2026-02-28 18:15:16	NeutralNet V9 设计系统文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 18:15:16	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 18:15:16	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 18:15:16	NeutralNet V9 可交互参数系统文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 18:15:17	NeutralNet V9 System Console IA文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9/strategy_docs/09_i18n.md	9341	2026-02-28 18:15:17	NeutralNet V9 多语言文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/01_visual_strategy.md	5494	2026-02-28 18:16:21	NeutralNet V9 视觉战略文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 18:16:21	NeutralNet V9 叙事章节文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/03_site_structure.md	8269	2026-02-28 18:16:21	NeutralNet V9 网站结构文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/04_design_system.md	9695	2026-02-28 18:16:21	NeutralNet V9 设计系统文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 18:16:21	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 18:16:21	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 18:16:21	NeutralNet V9 可交互参数系统文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 18:16:21	NeutralNet V9 System Console IA文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_Final/strategy_docs/09_i18n.md	9341	2026-02-28 18:16:21	NeutralNet V9 多语言文档
+kimi-3d-v3-多国语言版本/NeutralNet_V9_三套对外资料体系.md	46434	2026-03-01 12:22:36	NeutralNet V9 三套对外资料体系
+kimi-3d-v3-多国语言版本/app/README.md	2555	2026-02-28 17:34:58	React + TypeScript + Vite
+kimi-3d-v3-多国语言版本/app/info.md	1389	2026-02-28 17:34:58	(no heading)
+kimi-3d-v3-多国语言版本/strategy_docs/01_visual_strategy.md	5494	2026-02-28 17:25:23	NeutralNet V9 视觉战略文档
+kimi-3d-v3-多国语言版本/strategy_docs/02_narrative_chapters.md	10115	2026-02-28 17:26:23	NeutralNet V9 叙事章节文档
+kimi-3d-v3-多国语言版本/strategy_docs/03_site_structure.md	8269	2026-02-28 17:27:08	NeutralNet V9 网站结构文档
+kimi-3d-v3-多国语言版本/strategy_docs/04_design_system.md	9695	2026-02-28 17:28:18	NeutralNet V9 设计系统文档
+kimi-3d-v3-多国语言版本/strategy_docs/05_wireframe_blueprint.md	11625	2026-02-28 17:29:05	NeutralNet V9 Wireframe Blueprint
+kimi-3d-v3-多国语言版本/strategy_docs/06_v9_cinematic_requirements.md	17579	2026-02-28 17:30:57	NeutralNet V9 电影级3D叙事需求文档
+kimi-3d-v3-多国语言版本/strategy_docs/07_interactive_parameters.md	10416	2026-02-28 17:32:10	NeutralNet V9 可交互参数系统文档
+kimi-3d-v3-多国语言版本/strategy_docs/08_console_ia_v9.md	15135	2026-02-28 17:33:43	NeutralNet V9 System Console IA文档
+kimi-3d-v3-多国语言版本/strategy_docs/09_i18n.md	9341	2026-02-28 17:34:43	NeutralNet V9 多语言文档
+kimi开发/NeutralNet_Kimi开发审计报告_V1.md	8980	2026-02-18 11:38:49	NeutralNet Kimi 开发结果审计报告 V1
+kimi开发/neutralnet/.pytest_cache/README.md	302	2026-02-18 11:32:09	pytest cache directory #
+kimi开发/neutralnet/.venv/lib/python3.14/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md	1541	2026-02-18 11:28:50	(no heading)
+kimi开发/neutralnet/.venv/lib/python3.14/site-packages/pip/_vendor/idna/LICENSE.md	1541	2026-02-18 11:28:50	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md	1518	2026-02-27 22:08:37	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/httpx-0.26.0.dist-info/licenses/LICENSE.md	1508	2026-02-27 22:08:37	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/idna-3.11.dist-info/licenses/LICENSE.md	1541	2026-02-27 22:08:36	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/opentelemetry/sdk/metrics/_internal/exponential_histogram/mapping/ieee_754.md	4980	2026-02-27 22:08:37	IEEE 754 Explained
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md	1541	2026-02-27 22:08:14	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/pip/_vendor/idna/LICENSE.md	1541	2026-02-27 22:08:14	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/starlette-0.35.1.dist-info/licenses/LICENSE.md	1518	2026-02-27 22:08:37	(no heading)
+kimi开发/neutralnet/.venv312/lib/python3.12/site-packages/uvicorn-0.27.0.dist-info/licenses/LICENSE.md	1526	2026-02-27 22:08:36	(no heading)
+kimi开发/neutralnet/DELIVERY_CHECKLIST.md	7250	2026-02-27 23:24:53	NeutralNet 交付清单
+kimi开发/neutralnet/PHASE1_DELIVERY.md	6937	2026-02-18 00:37:21	NeutralNet Phase 1: 环境与基线交付报告
+kimi开发/neutralnet/PHASE1_TEST_BASELINE_DELIVERY.md	11980	2026-02-18 00:39:27	Phase 1: 测试基线交付报告
+kimi开发/neutralnet/PHASE2_DELIVERY.md	12738	2026-02-18 01:10:57	Phase 2: Observability Foundation - Delivery Document
+kimi开发/neutralnet/README.md	775	2026-02-18 00:45:39	NeutralNet v23.0
+kimi开发/neutralnet/docs/FINAL_DEVELOPMENT_REPORT.md	7196	2026-02-27 23:25:03	NeutralNet 完整开发报告
+kimi开发/neutralnet/docs/PHASE1_DEVELOPMENT.md	2834	2026-02-18 00:46:04	NeutralNet 开发过程文档 - Phase 1
+kimi开发/neutralnet/docs/PHASE2_DEVELOPMENT.md	3598	2026-02-18 01:13:43	NeutralNet 开发过程文档 - Phase 2
+kimi开发/neutralnet/docs/PHASE3_DEVELOPMENT.md	3101	2026-02-18 01:16:00	NeutralNet 开发过程文档 - Phase 3
+kimi开发/neutralnet/docs/PHASE45_DEVELOPMENT.md	2402	2026-02-18 01:17:51	NeutralNet 开发过程文档 - Phase 4 & 5
+kimi开发/neutralnet/docs/adr/ADR-001-deployment-architecture.md	5557	2026-02-18 00:32:35	ADR-001: NeutralNet Deployment Architecture
+kimi开发/neutralnet/docs/adr/ADR-002-registry-ha.md	4304	2026-02-18 00:32:35	ADR-002: Registry High Availability Design
+kimi开发/neutralnet/docs/adr/ADR-003-ledger-disaster-recovery.md	7102	2026-02-18 00:32:35	ADR-003: Ledger Disaster Recovery Design
+kimi开发/neutralnet/docs/architecture-diagram.md	23812	2026-02-18 00:36:36	NeutralNet Deployment Architecture Diagram
+kimi开发/neutralnet/docs/secrets-management.md	4339	2026-02-18 00:31:08	NeutralNet Secrets Management
+kimi开发/neutralnet/ops-plane/observability/DEPLOYMENT.md	7130	2026-02-18 01:07:36	NeutralNet Observability - Deployment Guide
+kimi开发/neutralnet/ops-plane/observability/README.md	13228	2026-02-18 01:09:41	NeutralNet Observability Module
+kimi开发/neutralnet/ops_plane/observability/DEPLOYMENT.md	7130	2026-02-27 23:16:39	NeutralNet Observability - Deployment Guide
+kimi开发/neutralnet/ops_plane/observability/README.md	13228	2026-02-27 23:16:39	NeutralNet Observability Module
+kimi开发/neutralnet/tests/README.md	4964	2026-02-18 00:38:02	NeutralNet Test Suite
+kimi设计md/01_视觉哲学.md	23306	2026-02-28 15:58:17	NeutralNet 视觉哲学文档
+kimi设计md/02_网站结构.md	25965	2026-02-28 16:00:10	NeutralNet 网站结构设计
+kimi设计md/03_信息架构.md	83563	2026-02-28 16:00:50	NeutralNet 信息架构蓝图
+kimi设计md/04_LandingPage设计.md	64700	2026-02-28 15:59:37	NeutralNet Landing Page 设计文档
+kimi设计md/05_控制台设计.md	202762	2026-02-28 16:08:44	NeutralNet 产品控制台设计文档
+kimi设计md/06_DesignSystem.md	51450	2026-02-28 16:05:29	NeutralNet Design System
+kimi设计md/07_动效交互.md	83231	2026-02-28 16:06:43	NeutralNet 动效与交互模型
+kimi设计md/08_品牌语义.md	32539	2026-02-28 16:04:40	NeutralNet 品牌语义系统
+研究草案/.beads/README.md	2250	2026-02-27 21:16:28	Beads - AI-Native Issue Tracking
+研究草案/AGENTS.md	3515	2026-02-27 21:16:28	Project Instructions for AI Agents
+研究草案/docs/development-log.md	339	2026-02-27 21:16:28	Development Log
+研究草案/docs/implementation-plan.md	168	2026-02-27 21:16:28	Implementation Plan
+研究草案/docs/regression-report.md	101	2026-02-27 21:16:28	Regression Report
+研究草案/docs/requirements.md	169	2026-02-27 21:16:28	Requirements
+研究草案/gpt-v19.md	16980	2026-02-17 22:34:08	NeutralNet 商业规划书（GPT-V19 最终收敛版）
+研究草案/kimi-v19.md	39262	2026-02-17 22:34:30	NeutralNet 商业计划书
+终局草案/Agent任务卡_QA.md	4793	2026-02-18 00:03:00	Agent任务卡（QA）
+终局草案/Agent任务卡_SRE.md	3161	2026-02-18 00:01:25	Agent任务卡（SRE）
+终局草案/Agent任务卡_后端.md	3641	2026-02-18 00:01:03	Agent任务卡（后端）
+终局草案/NeutralNet_开发说明书_Agent交付版_V23.md	17181	2026-02-17 23:58:21	NeutralNet 开发说明书（Agent交付版）V23
+终局草案/NeutralNet_开发说明书_实现对齐_V24.1.md	10257	2026-02-28 12:36:42	NeutralNet 开发说明书（实现对齐版 V24.1）
+终局草案/NeutralNet_开发说明书_实现对齐_V24.md	5548	2026-02-18 00:21:31	NeutralNet 开发说明书（实现对齐版 V24）
+终局草案/gpt-codex-NeutralNet_开发说明书_V20.md	12364	2026-02-17 22:45:42	NeutralNet 完整开发说明书 V20
+终局草案/gpt-codex-NeutralNet_开发说明书_V21.md	11074	2026-02-17 23:25:15	NeutralNet 完整开发说明书（GPT-Codex-V21）
+终局草案/gpt-deep-research-report.md	33300	2026-02-17 23:13:12	NeutralNet 跨主权智能体网络深度研究与工程交付版
+终局草案/开发流程.md	6996	2026-02-17 23:46:34	NeutralNet 开发流程（开发前计划）
+终局草案/开发过程回溯_V24.md	2596	2026-02-18 00:21:23	NeutralNet 开发过程回溯（V24）
+终局草案/终局裁决.md	7090	2026-02-17 23:45:52	NeutralNet 终局裁决
+终局草案/自动开发任务节点_V24.md	3824	2026-02-18 00:20:25	NeutralNet 自动开发任务节点（V24）

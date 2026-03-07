@@ -1,0 +1,877 @@
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/lib/bls-signatures/src/IBLS.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | /// @notice Minimal BLS verifier interface used by CrossGov.
+  5 |     | /// @dev Production implementation should verify BLS12-381 aggregate signatures.
+  6 |     | interface IBLS {
+  7 |     |     /// @param message Digest to verify.
+  8 |     |     /// @param signature 96-byte G2 signature.
+  9 |     |     /// @param bitmap Signer bitmap (5 bytes).
+ 10 |     |     /// @param pubkeys Selected signer pubkeys (order corresponds to bitmap bits).
+ 11 |     |     function verify(bytes32 message, bytes calldata signature, bytes5 bitmap, bytes[] calldata pubkeys) external view returns (bool);
+ 12 |     | }
+ 13 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/facets/BridgeCoreFacet.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity ^0.8.19;
+   3 |     | 
+   4 |     | import {LibAppStorage} from '../libraries/LibAppStorage.sol';
+   5 |     | import {LibAccessControl} from '../libraries/LibAccessControl.sol';
+   6 |     | import {LibBytes} from '../libraries/LibBytes.sol';
+   7 |     | import {LibMerkle} from '../libraries/LibMerkle.sol';
+   8 |     | import {LibBLS} from '../libraries/LibBLS.sol';
+   9 |     | import {LibBitmap} from '../libraries/LibBitmap.sol';
+  10 |     | import {LibReentrancy} from '../libraries/LibReentrancy.sol';
+  11 |     | import {IBridgeVault} from '../interfaces/IBridgeVault.sol';
+  12 |     | import {IZKVerifier} from '../interfaces/IZKVerifier.sol';
+  13 |     | 
+  14 |     | /// @notice Cross-chain bridge core logic (batch attestation, optimistic challenge, merkle claims).
+  15 | *   | contract BridgeCoreFacet {
+  16 |     |     using LibAppStorage for LibAppStorage.AppStorage;
+  17 |     | 
+  18 |     |     // --- constants ---
+  19 |     |     uint256 internal constant MESSAGE_LEN = 253;
+  20 |     |     uint256 internal constant GAS_LIMIT_EXTERNAL_CALL = 100_000;
+  21 |     |     uint256 internal constant ZK_INPUTS_LEN = 9;
+  22 |     |     uint256 internal constant ZK_INPUT_DOMAIN = 0;
+  23 |     |     uint256 internal constant ZK_INPUT_DIGEST = 1;
+  24 |     |     uint256 internal constant ZK_INPUT_MERKLE_ROOT = 2;
+  25 |     |     uint256 internal constant ZK_INPUT_RECIPIENT = 3;
+  26 |     |     uint256 internal constant ZK_INPUT_SOURCE_CHAIN = 4;
+  27 |     |     uint256 internal constant ZK_INPUT_DEST_CHAIN = 5;
+  28 |     |     uint256 internal constant ZK_INPUT_BATCH_NONCE = 6;
+  29 |     |     uint256 internal constant ZK_INPUT_AMOUNT = 7;
+  30 |     |     uint256 internal constant ZK_INPUT_TIMESTAMP = 8;
+  31 |     | 
+  32 |     |     // --- errors ---
+  33 |     |     error Paused();
+  34 |     |     error BadMessageLength(uint256 got);
+  35 |     |     error DestChainMismatch(uint32 got, uint32 want);
+  36 |     |     error BadRecipient(bytes32 got, bytes32 want);
+  37 |     |     error BatchExists(bytes32 batchId);
+  38 |     |     error BatchNotFound(bytes32 batchId);
+  39 |     |     error BadBatchStatus(LibAppStorage.BatchStatus got);
+  40 |     |     error ChallengeWindowPassed(uint256 nowTs, uint256 deadline);
+  41 |     |     error NotInChallengeWindow(uint256 nowTs, uint256 deadline);
+  42 |     |     error InvalidBond(uint256 got, uint256 want);
+  43 |     |     error InvalidMerkleProof();
+  44 |     |     error LeafAlreadyClaimed(bytes32 leaf);
+  45 |     |     error NonceAlreadyUsed(bytes32 nonceKey);
+  46 |     |     error RecipientZero();
+  47 |     |     error RecipientNotEvmAddress(bytes32 recipient);
+  48 |     |     error InsufficientVaultLiquidity(uint256 needed, uint256 available);
+  49 |     |     error ZKVerifierNotSet();
+  50 |     |     error ZKProofInvalid();
+  51 |     |     error ZKProofReplay(bytes32 replayKey);
+  52 |     |     error BadZKPublicInputsLength(uint256 got, uint256 want);
+  53 |     |     error ZKPublicInputMismatch(uint256 index, bytes32 got, bytes32 want);
+  54 |     |     error NotGuardian();
+  55 |     |     error RelayerStakeTooLow(address relayer, uint256 stake, uint256 minStake);
+  56 |     |     error TreasuryWithdrawFailed();
+  57 |     |     error TimestampTooFarInFuture(uint64 timestamp, uint256 nowTs, uint64 maxFutureDrift);
+  58 |     | 
+  59 |     |     // --- events (Graph indexing) ---
+  60 |     |     event BatchSubmitted(
+  61 |     |         bytes32 indexed batchId,
+  62 |     |         uint64 indexed batchNonce,
+  63 |     |         uint32 indexed sourceChain,
+  64 |     |         bytes32 merkleRoot,
+  65 |     |         uint256 totalValue,
+  66 |     |         uint64 timestamp,
+  67 |     |         bytes signature,
+  68 |     |         bytes5 bitmap
+  69 |     |     );
+  70 |     | 
+  71 |     |     event BatchChallenged(bytes32 indexed batchId, address indexed challenger, uint256 bond);
+  72 |     |     event BatchChallengeResolved(bytes32 indexed batchId, bool valid, uint256 slashedTotal, address indexed resolver);
+  73 |     |     event BatchFinalized(bytes32 indexed batchId, uint256 totalValue);
+  74 |     |     event LeafClaimed(
+  75 |     |         bytes32 indexed batchId,
+  76 |     |         bytes32 indexed leaf,
+  77 |     |         uint64 indexed nonce,
+  78 |     |         address sender,
+  79 |     |         address recipient,
+  80 |     |         uint256 amount
+  81 |     |     );
+  82 |     | 
+  83 |     |     // --- modifiers ---
+  84 |     |     modifier whenNotPaused() {
+  85 |     |         if (LibAppStorage.appStorage().paused) revert Paused();
+  86 |     |         _;
+  87 |     |     }
+  88 |     | 
+  89 |     |     modifier nonReentrant() {
+  90 |     |         LibReentrancy.enter();
+  91 |     |         _;
+  92 |     |         LibReentrancy.exit();
+  93 |     |     }
+  94 |     | 
+  95 |     |     modifier onlyGuardian() {
+  96 |     |         if (!LibAccessControl.hasRole(LibAppStorage.GUARDIAN_ROLE, msg.sender)) revert NotGuardian();
+  97 |     |         _;
+  98 |     |     }
+  99 |     | 
+ 100 |     |     // --- external API ---
+ 101 |     | 
+ 102 |     |     /// @notice Submit a batch attestation message (optimistic mode).
+ 103 |     |     /// @dev message layout MUST match the spec exactly.
+ 104 |     |     function submitBatch(bytes calldata message) external whenNotPaused nonReentrant {
+ 105 |     |         _submitBatch(message, false, new bytes(0), new bytes32[](0));
+ 106 |     |     }
+ 107 |     | 
+ 108 |     |     /// @notice Submit a batch attestation message with an optional ZK proof.
+ 109 |     |     /// @dev If ZK proof verifies, the batch becomes Finalized immediately (no challenge window).
+ 110 |     |     function submitBatchWithZK(bytes calldata message, bytes calldata proof, bytes32[] calldata publicInputs)
+ 111 |     |         external
+ 112 |     |         whenNotPaused
+ 113 |     |         nonReentrant
+ 114 |     |     {
+ 115 |     |         _submitBatch(message, true, proof, publicInputs);
+ 116 |     |     }
+ 117 |     | 
+ 118 |     |     function challengeBatch(uint32 sourceChain, uint64 batchNonce) external payable whenNotPaused nonReentrant {
+ 119 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 120 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 121 |     |         LibAppStorage.Batch storage b = s.batches[id];
+ 122 |     |         if (b.status == LibAppStorage.BatchStatus.None) revert BatchNotFound(id);
+ 123 |     |         if (b.status != LibAppStorage.BatchStatus.Pending) revert BadBatchStatus(b.status);
+ 124 |     | 
+ 125 |     |         uint256 deadline = uint256(b.submittedAt) + uint256(s.challengeWindow);
+ 126 |     |         if (block.timestamp > deadline) revert ChallengeWindowPassed(block.timestamp, deadline);
+ 127 |     | 
+ 128 |     |         uint256 bond = computeBond(b.totalValue);
+ 129 |     |         if (msg.value != bond) revert InvalidBond(msg.value, bond);
+ 130 |     | 
+ 131 |     |         // record state before interactions
+ 132 |     |         b.status = LibAppStorage.BatchStatus.Challenged;
+ 133 |     |         b.challenger = msg.sender;
+ 134 |     |         b.bond = bond;
+ 135 |     | 
+ 136 |     |         emit BatchChallenged(id, msg.sender, bond);
+ 137 |     | 
+ 138 |     |         // keep protocol funds separate from user funds
+ 139 |     |         IBridgeVault(s.treasuryVault).deposit{value: bond}(msg.sender);
+ 140 |     |     }
+ 141 |     | 
+ 142 |     |     /// @notice Resolve a challenged batch (guardian arbitration).
+ 143 |     |     /// @dev Upgrade direction: replace with permissionless dispute game.
+ 144 |     |     function resolveChallenge(uint32 sourceChain, uint64 batchNonce, bool valid) external onlyGuardian whenNotPaused nonReentrant {
+ 145 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 146 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 147 |     |         LibAppStorage.Batch storage b = s.batches[id];
+ 148 |     |         if (b.status == LibAppStorage.BatchStatus.None) revert BatchNotFound(id);
+ 149 |     |         if (b.status != LibAppStorage.BatchStatus.Challenged) revert BadBatchStatus(b.status);
+ 150 |     | 
+ 151 |     |         address challenger = b.challenger;
+ 152 |     |         uint256 bond = b.bond;
+ 153 |     |         bytes5 bitmap = b.bitmap;
+ 154 |     | 
+ 155 |     |         uint256 slashedTotal = 0;
+ 156 |     | 
+ 157 |     |         if (valid) {
+ 158 |     |             // Challenger loses bond to treasury; batch goes back to Pending.
+ 159 |     |             b.status = LibAppStorage.BatchStatus.Pending;
+ 160 |     |             b.challenger = address(0);
+ 161 |     |             b.bond = 0;
+ 162 |     |             // bond already deposited to treasuryVault; no further action.
+ 163 |     |         } else {
+ 164 |     |             // Batch is invalid: cancel it, refund challenger bond and slash signers.
+ 165 |     |             b.status = LibAppStorage.BatchStatus.Canceled;
+ 166 |     | 
+ 167 |     |             // Slash signer stakes and pay challenger as reward.
+ 168 |     |             uint8 signerCount = LibBitmap.count(bitmap);
+ 169 |     |             if (signerCount > 0) {
+ 170 |     |                 uint256 slashPerSigner = (bond + signerCount - 1) / signerCount;
+ 171 |     |                 for (uint8 i = 0; i < 5; i++) {
+ 172 |     |                     if (LibBitmap.isSet(bitmap, i)) {
+ 173 |     |                         address relayer = s.relayers[i];
+ 174 |     |                         uint256 st = s.stakeOf[relayer];
+ 175 |     |                         if (st == 0) continue;
+ 176 |     |                         uint256 slashAmt = st < slashPerSigner ? st : slashPerSigner;
+ 177 |     |                         s.stakeOf[relayer] = st - slashAmt;
+ 178 |     |                         slashedTotal += slashAmt;
+ 179 |     |                     }
+ 180 |     |                 }
+ 181 |     |             }
+ 182 |     | 
+ 183 |     |             // Payout to challenger from treasury vault: bond + slashedTotal
+ 184 |     |             // NOTE: TreasuryVault must hold enough liquidity for this payout.
+ 185 |     |             uint256 payout = bond + slashedTotal;
+ 186 |     |             if (payout > 0) {
+ 187 |     |                 // we do not trust challenger contract; limit gas.
+ 188 |     |                 bool ok = IBridgeVault(s.treasuryVault).withdraw(payable(challenger), payout, GAS_LIMIT_EXTERNAL_CALL);
+ 189 |     |                 if (!ok) revert TreasuryWithdrawFailed();
+ 190 |     |             }
+ 191 |     | 
+ 192 |     |             // clear challenge data
+ 193 |     |             b.challenger = address(0);
+ 194 |     |             b.bond = 0;
+ 195 |     |         }
+ 196 |     | 
+ 197 |     |         emit BatchChallengeResolved(id, valid, slashedTotal, msg.sender);
+ 198 |     |     }
+ 199 |     | 
+ 200 |     |     function finalizeBatch(uint32 sourceChain, uint64 batchNonce) external whenNotPaused {
+ 201 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 202 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 203 |     |         LibAppStorage.Batch storage b = s.batches[id];
+ 204 |     |         if (b.status == LibAppStorage.BatchStatus.None) revert BatchNotFound(id);
+ 205 |     |         if (b.status != LibAppStorage.BatchStatus.Pending) revert BadBatchStatus(b.status);
+ 206 |     | 
+ 207 |     |         uint256 deadline = uint256(b.submittedAt) + uint256(s.challengeWindow);
+ 208 |     |         if (block.timestamp < deadline) revert NotInChallengeWindow(block.timestamp, deadline);
+ 209 |     | 
+ 210 |     |         // Liquidity check: BridgeVault must be able to cover all outstanding obligations.
+ 211 |     |         uint256 needed = s.totalObligation + b.totalValue;
+ 212 |     |         uint256 available = address(s.bridgeVault).balance;
+ 213 |     |         if (available < needed) revert InsufficientVaultLiquidity(needed, available);
+ 214 |     | 
+ 215 |     |         b.status = LibAppStorage.BatchStatus.Finalized;
+ 216 |     |         s.totalObligation = needed;
+ 217 |     | 
+ 218 |     |         emit BatchFinalized(id, b.totalValue);
+ 219 |     |     }
+ 220 |     | 
+ 221 |     |     /// @notice Claim a transfer leaf from a finalized batch.
+ 222 |     |     /// @param sourceChain Source chain ID.
+ 223 |     |     /// @param batchNonce Batch nonce (attestation nonce).
+ 224 |     |     /// @param nonce Transfer nonce (leaf nonce).
+ 225 |     |     /// @param sender Sender (32 bytes, EVM left-padded).
+ 226 |     |     /// @param recipient Recipient (32 bytes, EVM left-padded). Must map to a non-zero EVM address.
+ 227 |     |     /// @param amount Amount.
+ 228 |     |     /// @param proof Merkle proof (length 10).
+ 229 |     |     /// @param index Leaf index (0..1023).
+ 230 |     |     function claim(
+ 231 |     |         uint32 sourceChain,
+ 232 |     |         uint64 batchNonce,
+ 233 |     |         uint64 nonce,
+ 234 |     |         bytes32 sender,
+ 235 |     |         bytes32 recipient,
+ 236 |     |         uint256 amount,
+ 237 |     |         bytes32[] calldata proof,
+ 238 |     |         uint16 index
+ 239 |     |     ) external whenNotPaused nonReentrant {
+ 240 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 241 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 242 |     |         LibAppStorage.Batch storage b = s.batches[id];
+ 243 |     |         if (b.status == LibAppStorage.BatchStatus.None) revert BatchNotFound(id);
+ 244 |     |         if (b.status != LibAppStorage.BatchStatus.Finalized) revert BadBatchStatus(b.status);
+ 245 |     | 
+ 246 |     |         // recipient must be an EVM address (left padded) and not zero
+ 247 |     |         if (uint256(recipient) >> 160 != 0) revert RecipientNotEvmAddress(recipient);
+ 248 |     |         address payable to = payable(LibAppStorage.toAddress(recipient));
+ 249 |     |         if (to == address(0)) revert RecipientZero();
+ 250 |     | 
+ 251 |     |         // leaf hash per spec
+ 252 |     |         bytes32 leaf = keccak256(abi.encodePacked(nonce, sender, recipient, amount));
+ 253 |     |         if (s.leafClaimed[leaf]) revert LeafAlreadyClaimed(leaf);
+ 254 |     | 
+ 255 |     |         // cross-chain replay protection by nonce
+ 256 |     |         bytes32 nonceKey = LibAppStorage.leafId(sourceChain, nonce);
+ 257 |     |         if (s.nonceUsed[nonceKey]) revert NonceAlreadyUsed(nonceKey);
+ 258 |     | 
+ 259 |     |         // verify merkle proof against batch root
+ 260 |     |         if (!LibMerkle.verify(b.merkleRoot, leaf, proof, index)) revert InvalidMerkleProof();
+ 261 |     | 
+ 262 |     |         // effects
+ 263 |     |         s.leafClaimed[leaf] = true;
+ 264 |     |         s.nonceUsed[nonceKey] = true;
+ 265 |     |         b.claimedTotal += amount;
+ 266 |     |         // safety: claimedTotal must never exceed batch totalValue
+ 267 |     |         require(b.claimedTotal <= b.totalValue, 'claimed>total');
+ 268 |     | 
+ 269 |     |         // interactions: withdraw from BridgeVault
+ 270 |     |         bool ok = IBridgeVault(s.bridgeVault).withdraw(to, amount, GAS_LIMIT_EXTERNAL_CALL);
+ 271 |     |         require(ok, 'withdraw failed');
+ 272 |     | 
+ 273 |     |         // update global obligation after successful payout
+ 274 |     |         s.totalObligation -= amount;
+ 275 |     | 
+ 276 |     |         emit LeafClaimed(id, leaf, nonce, LibAppStorage.toAddress(sender), to, amount);
+ 277 |     |     }
+ 278 |     | 
+ 279 |     |     // --- views / pure helpers ---
+ 280 |     | 
+ 281 |     |     function getBatch(uint32 sourceChain, uint64 batchNonce) external view returns (LibAppStorage.Batch memory) {
+ 282 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 283 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 284 |     |         LibAppStorage.Batch memory b = s.batches[id];
+ 285 |     |         if (b.status == LibAppStorage.BatchStatus.None) revert BatchNotFound(id);
+ 286 |     |         return b;
+ 287 |     |     }
+ 288 |     | 
+ 289 |     |     function getTotalObligation() external view returns (uint256) {
+ 290 |     |         return LibAppStorage.appStorage().totalObligation;
+ 291 |     |     }
+ 292 |     | 
+ 293 |     |     function isLeafClaimed(bytes32 leaf) external view returns (bool) {
+ 294 |     |         return LibAppStorage.appStorage().leafClaimed[leaf];
+ 295 |     |     }
+ 296 |     | 
+ 297 |     |     function isNonceUsed(uint32 sourceChain, uint64 nonce) external view returns (bool) {
+ 298 |     |         return LibAppStorage.appStorage().nonceUsed[LibAppStorage.leafId(sourceChain, nonce)];
+ 299 |     |     }
+ 300 |     | 
+ 301 |     |     function computeBond(uint256 batchValue) public pure returns (uint256) {
+ 302 |     |         uint256 tenEth = 10 ether;
+ 303 |     |         uint256 tenth = batchValue / 10;
+ 304 |     |         return tenth > tenEth ? tenth : tenEth;
+ 305 |     |     }
+ 306 |     | 
+ 307 |     |     // --- internal ---
+ 308 |     | 
+ 309 |     |     function _submitBatch(bytes calldata message, bool withZk, bytes memory zkProof, bytes32[] memory publicInputs) internal {
+ 310 |     |         if (message.length != MESSAGE_LEN) revert BadMessageLength(message.length);
+ 311 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 312 |     | 
+ 313 |     |         uint64 batchNonce = LibBytes.toUint64BE(message, 0);
+ 314 |     |         uint32 sourceChain = LibBytes.toUint32BE(message, 8);
+ 315 |     |         uint32 destChain = LibBytes.toUint32BE(message, 12);
+ 316 |     |         bytes32 sender = LibBytes.toBytes32(message, 16);
+ 317 |     |         bytes32 recipient = LibBytes.toBytes32(message, 48);
+ 318 |     |         uint256 amount = LibBytes.toUint256(message, 80);
+ 319 |     |         bytes32 payloadHash = LibBytes.toBytes32(message, 112);
+ 320 |     |         uint64 timestamp = LibBytes.toUint64BE(message, 144);
+ 321 |     |         bytes memory signature = LibBytes.slice(message, 152, 96);
+ 322 |     |         bytes5 bitmap = LibBytes.toBytes5(message, 248);
+ 323 |     | 
+ 324 |     |         if (destChain != s.thisChainId) revert DestChainMismatch(destChain, s.thisChainId);
+ 325 |     |         uint256 nowTs = block.timestamp;
+ 326 |     |         if (uint256(timestamp) > nowTs + uint256(s.forcedInclusionDelay)) {
+ 327 |     |             revert TimestampTooFarInFuture(timestamp, nowTs, s.forcedInclusionDelay);
+ 328 |     |         }
+ 329 |     |         // batch recipient must be the configured BridgeVault (prevents replay to other vault)
+ 330 |     |         bytes32 expectedRecipient = LibAppStorage.toBytes32Address(s.bridgeVault);
+ 331 |     |         if (recipient != expectedRecipient) revert BadRecipient(recipient, expectedRecipient);
+ 332 |     | 
+ 333 |     |         bytes32 id = LibAppStorage.batchId(sourceChain, batchNonce);
+ 334 |     |         if (s.batches[id].status != LibAppStorage.BatchStatus.None) revert BatchExists(id);
+ 335 |     | 
+ 336 |     |         // stake check for signers
+ 337 |     |         for (uint8 i = 0; i < 5; i++) {
+ 338 |     |             if (LibBitmap.isSet(bitmap, i)) {
+ 339 |     |                 address relayer = s.relayers[i];
+ 340 |     |                 uint256 st = s.stakeOf[relayer];
+ 341 |     |                 if (st < s.minimumStake) revert RelayerStakeTooLow(relayer, st, s.minimumStake);
+ 342 |     |             }
+ 343 |     |         }
+ 344 |     | 
+ 345 |     |         // domain-separated digest
+ 346 |     |         bytes32 digest = keccak256(
+ 347 |     |             abi.encodePacked(
+ 348 |     |                 'NN_CROSSGOV_BATCH_V1',
+ 349 |     |                 batchNonce,
+ 350 |     |                 sourceChain,
+ 351 |     |                 destChain,
+ 352 |     |                 sender,
+ 353 |     |                 recipient,
+ 354 |     |                 amount,
+ 355 |     |                 payloadHash,
+ 356 |     |                 timestamp,
+ 357 |     |                 address(this)
+ 358 |     |             )
+ 359 |     |         );
+ 360 |     | 
+ 361 |     |         // verify threshold BLS signature
+ 362 |     |         LibBLS.verifyThreshold(digest, signature, bitmap);
+ 363 |     | 
+ 364 |     |         // optional zk verification
+ 365 |     |         LibAppStorage.BatchStatus status = LibAppStorage.BatchStatus.Pending;
+ 366 |     |         bool finalizedNow = false;
+ 367 |     |         if (withZk) {
+ 368 |     |             address zk = s.zkVerifier;
+ 369 |     |             if (zk == address(0)) revert ZKVerifierNotSet();
+ 370 |     | 
+ 371 |     |             _validateZkPublicInputs(publicInputs, digest, payloadHash, recipient, sourceChain, destChain, batchNonce, amount, timestamp);
+ 372 |     |             bytes32 replayKey = keccak256(zkProof);
+ 373 |     |             if (s.zkProofUsed[replayKey]) revert ZKProofReplay(replayKey);
+ 374 |     | 
+ 375 |     |             bool ok = IZKVerifier(zk).verify(zkProof, publicInputs);
+ 376 |     |             if (!ok) revert ZKProofInvalid();
+ 377 |     |             s.zkProofUsed[replayKey] = true;
+ 378 |     | 
+ 379 |     |             status = LibAppStorage.BatchStatus.Finalized;
+ 380 |     |             finalizedNow = true;
+ 381 |     | 
+ 382 |     |             // liquidity check when finalizing directly
+ 383 |     |             uint256 needed = s.totalObligation + amount;
+ 384 |     |             uint256 available = address(s.bridgeVault).balance;
+ 385 |     |             if (available < needed) revert InsufficientVaultLiquidity(needed, available);
+ 386 |     |             s.totalObligation = needed;
+ 387 |     |         }
+ 388 |     | 
+ 389 |     |         // store
+ 390 |     |         LibAppStorage.Batch storage b = s.batches[id];
+ 391 |     |         b.batchNonce = batchNonce;
+ 392 |     |         b.sourceChain = sourceChain;
+ 393 |     |         b.destChain = destChain;
+ 394 |     |         b.merkleRoot = payloadHash;
+ 395 |     |         b.totalValue = amount;
+ 396 |     |         b.timestamp = timestamp;
+ 397 |     |         b.signature = signature;
+ 398 |     |         b.bitmap = bitmap;
+ 399 |     |         b.submittedAt = uint64(block.timestamp);
+ 400 |     |         b.status = status;
+ 401 |     | 
+ 402 |     |         emit BatchSubmitted(id, batchNonce, sourceChain, payloadHash, amount, timestamp, signature, bitmap);
+ 403 |     | 
+ 404 |     |         if (finalizedNow) {
+ 405 |     |             emit BatchFinalized(id, amount);
+ 406 |     |         }
+ 407 |     |     }
+ 408 |     | 
+ 409 |     |     function _validateZkPublicInputs(
+ 410 |     |         bytes32[] memory publicInputs,
+ 411 |     |         bytes32 digest,
+ 412 |     |         bytes32 payloadHash,
+ 413 |     |         bytes32 recipient,
+ 414 |     |         uint32 sourceChain,
+ 415 |     |         uint32 destChain,
+ 416 |     |         uint64 batchNonce,
+ 417 |     |         uint256 amount,
+ 418 |     |         uint64 timestamp
+ 419 |     |     ) internal view {
+ 420 |     |         if (publicInputs.length != ZK_INPUTS_LEN) revert BadZKPublicInputsLength(publicInputs.length, ZK_INPUTS_LEN);
+ 421 |     | 
+ 422 |     |         bytes32 domain = keccak256(abi.encodePacked('NN_ZK_BATCH_V1', block.chainid, address(this)));
+ 423 |     |         _requireInput(publicInputs, ZK_INPUT_DOMAIN, domain);
+ 424 |     |         _requireInput(publicInputs, ZK_INPUT_DIGEST, digest);
+ 425 |     |         _requireInput(publicInputs, ZK_INPUT_MERKLE_ROOT, payloadHash);
+ 426 |     |         _requireInput(publicInputs, ZK_INPUT_RECIPIENT, recipient);
+ 427 |     |         _requireInput(publicInputs, ZK_INPUT_SOURCE_CHAIN, bytes32(uint256(sourceChain)));
+ 428 |     |         _requireInput(publicInputs, ZK_INPUT_DEST_CHAIN, bytes32(uint256(destChain)));
+ 429 |     |         _requireInput(publicInputs, ZK_INPUT_BATCH_NONCE, bytes32(uint256(batchNonce)));
+ 430 |     |         _requireInput(publicInputs, ZK_INPUT_AMOUNT, bytes32(amount));
+ 431 |     |         _requireInput(publicInputs, ZK_INPUT_TIMESTAMP, bytes32(uint256(timestamp)));
+ 432 |     |     }
+ 433 |     | 
+ 434 |     |     function _requireInput(bytes32[] memory publicInputs, uint256 index, bytes32 expected) internal pure {
+ 435 |     |         bytes32 got = publicInputs[index];
+ 436 |     |         if (got != expected) revert ZKPublicInputMismatch(index, got, expected);
+ 437 |     |     }
+ 438 |     | }
+ 439 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/interfaces/IBridgeVault.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | interface IBridgeVault {
+  5 |     |     event OperatorUpdated(address indexed oldOperator, address indexed newOperator);
+  6 |     |     event Deposited(address indexed from, uint256 amount);
+  7 |     |     event Withdrawn(address indexed to, uint256 amount, bool success);
+  8 |     | 
+  9 |     |     function operator() external view returns (address);
+ 10 |     |     function setOperator(address newOperator) external;
+ 11 |     | 
+ 12 |     |     function deposit(address from) external payable;
+ 13 |     | 
+ 14 |     |     /// @notice Withdraw ETH to recipient with a fixed gas limit.
+ 15 |     |     /// @dev MUST revert only on operator auth; otherwise should return (success).
+ 16 |     |     function withdraw(address payable to, uint256 amount, uint256 gasLimit) external returns (bool success);
+ 17 |     | }
+ 18 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/interfaces/IZKVerifier.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | /// @notice Interface for an optional Groth16 verifier (e.g., Solana header proof verifier).
+  5 |     | interface IZKVerifier {
+  6 |     |     /// @dev Returns true if proof is valid for the given public inputs.
+  7 |     |     function verify(bytes calldata proof, bytes32[] calldata publicInputs) external view returns (bool);
+  8 |     | }
+  9 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibAccessControl.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | import {LibAppStorage} from './LibAppStorage.sol';
+  5 |     | 
+  6 |     | /// @notice OZ AccessControl semantics implemented on top of LibAppStorage.
+  7 |     | /// @dev Mirrors OpenZeppelin Contracts v4.9.3 behavior (storage/layout adapted for Diamond).
+  8 |     | library LibAccessControl {
+  9 |     |     error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);
+ 10 |     | 
+ 11 |     |     function hasRole(bytes32 role, address account) internal view returns (bool) {
+ 12 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 13 |     |         return s.roles[role][account];
+ 14 |     |     }
+ 15 |     | 
+ 16 |     |     function checkRole(bytes32 role, address account) internal view {
+ 17 |     |         if (!hasRole(role, account)) revert AccessControlUnauthorizedAccount(account, role);
+ 18 |     |     }
+ 19 |     | 
+ 20 |     |     function getRoleAdmin(bytes32 role) internal view returns (bytes32) {
+ 21 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 22 |     |         bytes32 admin = s.roleAdmins[role];
+ 23 |     |         // OZ default: if unset, DEFAULT_ADMIN_ROLE
+ 24 |     |         if (admin == bytes32(0) && role != LibAppStorage.DEFAULT_ADMIN_ROLE) {
+ 25 |     |             return LibAppStorage.DEFAULT_ADMIN_ROLE;
+ 26 |     |         }
+ 27 |     |         return admin;
+ 28 |     |     }
+ 29 |     | 
+ 30 |     |     function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal {
+ 31 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 32 |     |         bytes32 previous = getRoleAdmin(role);
+ 33 |     |         s.roleAdmins[role] = adminRole;
+ 34 |     |         emit RoleAdminChanged(role, previous, adminRole);
+ 35 |     |     }
+ 36 |     | 
+ 37 |     |     function _grantRole(bytes32 role, address account) internal {
+ 38 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 39 |     |         if (!s.roles[role][account]) {
+ 40 |     |             s.roles[role][account] = true;
+ 41 |     |             emit RoleGranted(role, account, msg.sender);
+ 42 |     |         }
+ 43 |     |     }
+ 44 |     | 
+ 45 |     |     function _revokeRole(bytes32 role, address account) internal {
+ 46 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 47 |     |         if (s.roles[role][account]) {
+ 48 |     |             s.roles[role][account] = false;
+ 49 |     |             emit RoleRevoked(role, account, msg.sender);
+ 50 |     |         }
+ 51 |     |     }
+ 52 |     | 
+ 53 |     |     // --- events (match OZ IAccessControl) ---
+ 54 |     |     event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole);
+ 55 |     |     event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender);
+ 56 |     |     event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender);
+ 57 |     | }
+ 58 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibAppStorage.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity ^0.8.19;
+   3 |     | 
+   4 |     | /// @notice Diamond storage for NeutralNet CrossGov.
+   5 |     | /// @dev All facets MUST access state through this AppStorage.
+   6 |     | library LibAppStorage {
+   7 |     |     bytes32 internal constant APP_STORAGE_POSITION = keccak256('neutralnet.crossgov.app.storage.v1');
+   8 |     | 
+   9 |     |     // Roles (OZ-style)
+  10 |     |     bytes32 internal constant DEFAULT_ADMIN_ROLE = 0x00;
+  11 |     |     bytes32 internal constant ADMIN_ROLE = keccak256('ADMIN_ROLE');
+  12 |     |     bytes32 internal constant RELAYER_ROLE = keccak256('RELAYER_ROLE');
+  13 |     |     bytes32 internal constant GUARDIAN_ROLE = keccak256('GUARDIAN_ROLE');
+  14 |     | 
+  15 |     |     enum BatchStatus {
+  16 |     |         None,
+  17 |     |         Pending,
+  18 |     |         Challenged,
+  19 |     |         Finalized,
+  20 |     |         Canceled
+  21 |     |     }
+  22 |     | 
+  23 |     |     struct Batch {
+  24 |     |         uint64 batchNonce;
+  25 |     |         uint32 sourceChain;
+  26 |     |         uint32 destChain;
+  27 |     |         bytes32 merkleRoot; // payload_hash
+  28 |     |         uint256 totalValue; // amount
+  29 |     |         uint64 timestamp; // from message
+  30 |     |         bytes signature; // 96 bytes
+  31 |     |         bytes5 bitmap; // 5 bytes
+  32 |     |         uint64 submittedAt;
+  33 |     |         BatchStatus status;
+  34 |     |         address challenger;
+  35 |     |         uint256 bond;
+  36 |     |         uint256 claimedTotal;
+  37 |     |     }
+  38 |     | 
+  39 |     |     struct AppStorage {
+  40 |     |         // Emergency
+  41 |     |         bool paused;
+  42 |     | 
+  43 |     |         // Reentrancy guard for facets (1 = unlocked, 2 = locked)
+  44 |     |         uint256 reentrancyStatus;
+  45 |     | 
+  46 |     |         // Chain config
+  47 |     |         uint32 thisChainId;
+  48 |     |         mapping(uint32 => bytes32) peerChains; // e.g., Solana program id / peer contract id
+  49 |     | 
+  50 |     |         // Access control (OZ AccessControl-compatible storage)
+  51 |     |         mapping(bytes32 => mapping(address => bool)) roles;
+  52 |     |         mapping(bytes32 => bytes32) roleAdmins;
+  53 |     | 
+  54 |     |         // Relayers (fixed 5)
+  55 |     |         address[5] relayers;
+  56 |     |         bytes[5] blsPubkeys; // encoding is verifier-specific
+  57 |     |         mapping(address => uint256) stakeOf; // per relayer address
+  58 |     | 
+  59 |     |         // Verifiers
+  60 |     |         address blsVerifier; // IBLS
+  61 |     |         address zkVerifier;  // optional
+  62 |     |         address upgradeController; // timelock + multisig upgrade controller
+  63 |     | 
+  64 |     |         // Optimistic params
+  65 |     |         uint8 signatureThreshold; // 3
+  66 |     |         uint64 challengeWindow; // 14400
+  67 |     |         uint64 forcedInclusionDelay; // 600 (reserved for upgrades / liveness)
+  68 |     |         uint256 minimumStake; // 50 ether
+  69 |     | 
+  70 |     |         // Vaults
+  71 |     |         address bridgeVault;   // user funds
+  72 |     |         address treasuryVault; // protocol funds (bond/stake/fees)
+  73 |     | 
+  74 |     |         // Batches and claims
+  75 |     |         mapping(bytes32 => Batch) batches; // batchId = keccak256(sourceChain, batchNonce)
+  76 |     |         mapping(bytes32 => bool) leafClaimed; // leafHash -> claimed
+  77 |     |         mapping(bytes32 => bool) nonceUsed; // leafId(sourceChain, nonce) -> claimed (cross-chain replay protection)
+  78 |     |         mapping(bytes32 => bool) zkProofUsed; // zk proof replay protection
+  79 |     |         uint256 totalObligation; // total finalized-but-unclaimed value across all batches
+  80 |     | 
+  81 |     |         // Reserved for future storage expansion (append-only)
+  82 |     |         uint256[41] __gap;
+  83 |     |     }
+  84 |     | 
+  85 |     |     function appStorage() internal pure returns (AppStorage storage s) {
+  86 |     |         bytes32 position = APP_STORAGE_POSITION;
+  87 |     |         assembly {
+  88 |     |             s.slot := position
+  89 |     |         }
+  90 |     |     }
+  91 |     | 
+  92 |     |     function batchId(uint32 sourceChain, uint64 batchNonce) internal pure returns (bytes32) {
+  93 |     |         return keccak256(abi.encodePacked(sourceChain, batchNonce));
+  94 |     |     }
+  95 |     | 
+  96 |     |     function leafId(uint32 sourceChain, uint64 nonce) internal pure returns (bytes32) {
+  97 |     |         return keccak256(abi.encodePacked(sourceChain, nonce));
+  98 |     |     }
+  99 |     | 
+ 100 |     |     function toBytes32Address(address a) internal pure returns (bytes32) {
+ 101 |     |         return bytes32(uint256(uint160(a)));
+ 102 |     |     }
+ 103 |     | 
+ 104 |     |     function toAddress(bytes32 b) internal pure returns (address) {
+ 105 |     |         return address(uint160(uint256(b)));
+ 106 |     |     }
+ 107 |     | }
+ 108 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibBLS.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | import {IBLS} from 'bls-signatures/IBLS.sol';
+  5 |     | import {LibAppStorage} from './LibAppStorage.sol';
+  6 |     | import {LibBitmap} from './LibBitmap.sol';
+  7 |     | 
+  8 |     | library LibBLS {
+  9 |     |     error BLSVerifierNotSet();
+ 10 |     |     error InvalidSignature();
+ 11 |     | 
+ 12 |     |     function verifyThreshold(bytes32 digest, bytes memory signature, bytes5 bitmap) internal view {
+ 13 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 14 |     |         address verifier = s.blsVerifier;
+ 15 |     |         if (verifier == address(0)) revert BLSVerifierNotSet();
+ 16 |     | 
+ 17 |     |         uint8 signerCount = LibBitmap.count(bitmap);
+ 18 |     |         require(signerCount >= s.signatureThreshold, 'BLS:THRESHOLD');
+ 19 |     | 
+ 20 |     |         // Build pubkey list for selected signers.
+ 21 |     |         bytes[] memory pubkeys = new bytes[](signerCount);
+ 22 |     |         uint256 j = 0;
+ 23 |     |         for (uint8 i = 0; i < 5; i++) {
+ 24 |     |             if (LibBitmap.isSet(bitmap, i)) {
+ 25 |     |                 pubkeys[j] = s.blsPubkeys[i];
+ 26 |     |                 j++;
+ 27 |     |             }
+ 28 |     |         }
+ 29 |     | 
+ 30 |     |         bool ok = IBLS(verifier).verify(digest, signature, bitmap, pubkeys);
+ 31 |     |         if (!ok) revert InvalidSignature();
+ 32 |     |     }
+ 33 |     | }
+ 34 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibBitmap.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | library LibBitmap {
+  5 |     |     error InvalidBitmapByte(uint8 index, uint8 value);
+  6 |     | 
+  7 |     |     function count(bytes5 bitmap) internal pure returns (uint8 c) {
+  8 |     |         unchecked {
+  9 |     |             for (uint8 i = 0; i < 5; i++) {
+ 10 |     |                 uint8 v = uint8(bitmap[i]);
+ 11 |     |                 // Strict: only allow 0 or 1 to reduce ambiguity.
+ 12 |     |                 if (v > 1) revert InvalidBitmapByte(i, v);
+ 13 |     |                 if (v == 1) c++;
+ 14 |     |             }
+ 15 |     |         }
+ 16 |     |     }
+ 17 |     | 
+ 18 |     |     function isSet(bytes5 bitmap, uint8 index) internal pure returns (bool) {
+ 19 |     |         require(index < 5, 'BITMAP_OOB');
+ 20 |     |         return uint8(bitmap[index]) == 1;
+ 21 |     |     }
+ 22 |     | }
+ 23 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibBytes.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | /// @notice Calldata decoding helpers for fixed-layout bytes messages.
+  5 |     | library LibBytes {
+  6 |     |     error BytesOutOfBounds(uint256 start, uint256 length, uint256 total);
+  7 |     | 
+  8 |     |     function toUint64BE(bytes calldata data, uint256 start) internal pure returns (uint64 value) {
+  9 |     |         if (data.length < start + 8) revert BytesOutOfBounds(start, 8, data.length);
+ 10 |     |         assembly {
+ 11 |     |             let word := calldataload(add(data.offset, start))
+ 12 |     |             value := shr(192, word)
+ 13 |     |         }
+ 14 |     |     }
+ 15 |     | 
+ 16 |     |     function toUint32BE(bytes calldata data, uint256 start) internal pure returns (uint32 value) {
+ 17 |     |         if (data.length < start + 4) revert BytesOutOfBounds(start, 4, data.length);
+ 18 |     |         assembly {
+ 19 |     |             let word := calldataload(add(data.offset, start))
+ 20 |     |             value := shr(224, word)
+ 21 |     |         }
+ 22 |     |     }
+ 23 |     | 
+ 24 |     |     function toBytes32(bytes calldata data, uint256 start) internal pure returns (bytes32 value) {
+ 25 |     |         if (data.length < start + 32) revert BytesOutOfBounds(start, 32, data.length);
+ 26 |     |         assembly {
+ 27 |     |             value := calldataload(add(data.offset, start))
+ 28 |     |         }
+ 29 |     |     }
+ 30 |     | 
+ 31 |     |     function toUint256(bytes calldata data, uint256 start) internal pure returns (uint256 value) {
+ 32 |     |         if (data.length < start + 32) revert BytesOutOfBounds(start, 32, data.length);
+ 33 |     |         assembly {
+ 34 |     |             value := calldataload(add(data.offset, start))
+ 35 |     |         }
+ 36 |     |     }
+ 37 |     | 
+ 38 |     |     function slice(bytes calldata data, uint256 start, uint256 len) internal pure returns (bytes memory out) {
+ 39 |     |         if (data.length < start + len) revert BytesOutOfBounds(start, len, data.length);
+ 40 |     |         out = new bytes(len);
+ 41 |     |         // Copy calldata -> memory
+ 42 |     |         assembly {
+ 43 |     |             calldatacopy(add(out, 0x20), add(data.offset, start), len)
+ 44 |     |         }
+ 45 |     |     }
+ 46 |     | 
+ 47 |     |     function toBytes5(bytes calldata data, uint256 start) internal pure returns (bytes5 value) {
+ 48 |     |         if (data.length < start + 5) revert BytesOutOfBounds(start, 5, data.length);
+ 49 |     |         assembly {
+ 50 |     |             let word := calldataload(add(data.offset, start))
+ 51 |     |             // bytes5 is left-aligned in a 32-byte word, and calldataload already places
+ 52 |     |             // the first byte at the high end, so no shift is needed.
+ 53 |     |             value := word
+ 54 |     |         }
+ 55 |     |     }
+ 56 |     | }
+ 57 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibMerkle.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | library LibMerkle {
+  5 |     |     // Empty leaf definition per spec.
+  6 |     |     bytes32 internal constant EMPTY_LEAF = keccak256('0');
+  7 |     | 
+  8 |     |     error InvalidProofLength(uint256 got, uint256 want);
+  9 |     | 
+ 10 |     |     /// @notice Verify a Merkle proof for a fixed-height (10) tree.
+ 11 |     |     /// @param root Expected Merkle root.
+ 12 |     |     /// @param leaf Leaf hash.
+ 13 |     |     /// @param proof Sibling hashes from leaf level upwards. Must be length 10.
+ 14 |     |     /// @param index Leaf index (0..1023).
+ 15 |     |     function verify(bytes32 root, bytes32 leaf, bytes32[] calldata proof, uint16 index) internal pure returns (bool) {
+ 16 |     |         if (proof.length != 10) revert InvalidProofLength(proof.length, 10);
+ 17 |     | 
+ 18 |     |         bytes32 computed = leaf;
+ 19 |     |         uint256 idx = uint256(index);
+ 20 |     |         for (uint256 i = 0; i < 10; i++) {
+ 21 |     |             bytes32 sibling = proof[i];
+ 22 |     |             if (idx & 1 == 0) {
+ 23 |     |                 computed = keccak256(abi.encodePacked(computed, sibling));
+ 24 |     |             } else {
+ 25 |     |                 computed = keccak256(abi.encodePacked(sibling, computed));
+ 26 |     |             }
+ 27 |     |             idx >>= 1;
+ 28 |     |         }
+ 29 |     |         return computed == root;
+ 30 |     |     }
+ 31 |     | }
+ 32 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/src/libraries/LibReentrancy.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | import {LibAppStorage} from './LibAppStorage.sol';
+  5 |     | 
+  6 |     | library LibReentrancy {
+  7 |     |     error Reentrancy();
+  8 |     | 
+  9 |     |     function enter() internal {
+ 10 |     |         LibAppStorage.AppStorage storage s = LibAppStorage.appStorage();
+ 11 |     |         if (s.reentrancyStatus != 1) revert Reentrancy();
+ 12 |     |         s.reentrancyStatus = 2;
+ 13 |     |     }
+ 14 |     | 
+ 15 |     |     function exit() internal {
+ 16 |     |         LibAppStorage.appStorage().reentrancyStatus = 1;
+ 17 |     |     }
+ 18 |     | }
+ 19 |     | 
+
+/Users/cnyirui/git/projects/coin-vpn/智能合约/new/test/echidna/BondEchidna.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.19;
+  3 |     | 
+  4 |     | import {BridgeCoreFacet} from "../../src/facets/BridgeCoreFacet.sol";
+  5 |     | 
+  6 | *r  | contract BondEchidna {
+  7 |     |     BridgeCoreFacet internal core;
+  8 |     |     uint256 private x;
+  9 |     |     uint256 private y;
+ 10 |     | 
+ 11 |     |     constructor() {
+ 12 | *   |         core = new BridgeCoreFacet();
+ 13 |     |     }
+ 14 |     | 
+ 15 |     |     function setX(uint256 value) external {
+ 16 |     |         x = value;
+ 17 |     |     }
+ 18 |     | 
+ 19 |     |     function setY(uint256 value) external {
+ 20 | *   |         y = value;
+ 21 |     |     }
+ 22 |     | 
+ 23 |     |     function echidna_bond_min() external view returns (bool) {
+ 24 |     |         return core.computeBond(x) >= 10 ether;
+ 25 |     |     }
+ 26 |     | 
+ 27 |     |     function echidna_bond_clamped() external view returns (bool) {
+ 28 |     |         uint256 b = core.computeBond(y);
+ 29 |     |         uint256 oneTenth = y / 10;
+ 30 |     |         if (oneTenth > 10 ether) {
+ 31 |     |             return b == oneTenth;
+ 32 |     |         }
+ 33 |     |         return b == 10 ether;
+ 34 |     |     }
+ 35 |     | 
+ 36 |     |     function echidna_bond_monotonic() external view returns (bool) {
+ 37 |     |         if (x <= y) {
+ 38 |     |             return core.computeBond(x) <= core.computeBond(y);
+ 39 |     |         }
+ 40 |     |         return true;
+ 41 |     |     }
+ 42 |     | }
+ 43 |     | 
+

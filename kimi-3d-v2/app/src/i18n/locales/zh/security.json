@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "安全防护",
+    "title": "Iron Dome 2.0",
+    "subtitle": "多层防御保护网络免受滥用，配备自动化威胁检测和去中心化保险覆盖。"
+  },
+  "defense": {
+    "title": "五层防御",
+    "subtitle": "多层保护协同工作",
+    "layers": {
+      "portBlocking": {
+        "name": "端口封锁",
+        "desc": "封锁危险端口（SMTP、SSH）"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "过滤恶意域名"
+      },
+      "snort": {
+        "name": "Snort检测",
+        "desc": "实时流量分析"
+      },
+      "passiveSniff": {
+        "name": "被动检测",
+        "desc": "行为模式监控"
+      },
+      "rateLimit": {
+        "name": "速率限制",
+        "desc": "单连接节流控制"
+      }
+    },
+    "status": "运行中"
+  },
+  "circuitBreaker": {
+    "title": "三级熔断机制",
+    "subtitle": "对检测到的威胁进行升级响应",
+    "levels": {
+      "l1": {
+        "name": "限速",
+        "trigger": "速率超过5Mbps",
+        "action": "限制到128Kbps并发出警报"
+      },
+      "l2": {
+        "name": "重置",
+        "trigger": "确认恶意活动",
+        "action": "发送TCP RST并冻结质押"
+      },
+      "l3": {
+        "name": "隔离",
+        "trigger": "严重违规",
+        "action": "完全隔离并加入黑名单"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "可验证执行",
+    "title": "可审计证据链",
+    "description": "每个动作都被记录、加密签名并可验证。我们的证据链为争议解决提供防篡改的网络事件证明。",
+    "features": [
+      "规则集哈希承诺",
+      "配置签名",
+      "随机探针验证",
+      "防篡改审计日志"
+    ],
+    "types": {
+      "config": "配置哈希",
+      "signature": "签名",
+      "probe": "探针结果",
+      "event": "事件日志"
+    }
+  },
+  "riskPool": {
+    "badge": "风险池",
+    "title": "保险覆盖",
+    "subtitle": "去中心化保险保护Host免受不可逆损失",
+    "calculator": {
+      "title": "赔付计算器",
+      "deductible": "免赔额",
+      "payoutCap": "赔付上限",
+      "lossAmount": "损失金额（模拟）",
+      "estimatedPayout": "预计赔付",
+      "finalPayout": "最终赔付"
+    },
+    "stats": {
+      "balance": "池余额",
+      "capacity": "容量",
+      "utilization": "利用率",
+      "claims": "理赔（30天）"
+    }
+  }
+}

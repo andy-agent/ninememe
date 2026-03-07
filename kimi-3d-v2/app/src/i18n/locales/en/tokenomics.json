@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "Tokenomics",
+    "title": "Dual-Token Economy",
+    "subtitle": "NEUT for governance and staking, NC for settlement and payments. A sustainable economic model powering the NeutralNet protocol."
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "Governance & Staking",
+      "features": [
+        "Node staking for Host eligibility",
+        "Governance voting rights",
+        "QoS priority and fee discounts",
+        "Value capture from protocol growth"
+      ],
+      "price": "Price",
+      "staked": "Staked"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Neutral Credits",
+      "features": [
+        "USD-pegged settlement token",
+        "Non-transferable credits",
+        "Off-chain high-frequency accounting",
+        "Periodic netting and settlement"
+      ],
+      "peg": "Peg",
+      "circulating": "Circulating"
+    }
+  },
+  "flow": {
+    "badge": "Economic Handshake",
+    "title": "Token Flow",
+    "subtitle": "Complete economic cycle from user payment to Host earnings",
+    "steps": {
+      "userPayment": {
+        "from": "User",
+        "to": "Network",
+        "desc": "Payment for services"
+      },
+      "hostEarnings": {
+        "from": "Network",
+        "to": "Host",
+        "desc": "Host earnings"
+      },
+      "riskPool": {
+        "from": "Network",
+        "to": "Risk Pool",
+        "desc": "Insurance fund"
+      },
+      "treasury": {
+        "from": "Network",
+        "to": "Treasury",
+        "desc": "Protocol fees"
+      },
+      "burn": {
+        "from": "Treasury",
+        "to": "Burn",
+        "desc": "Buyback and burn"
+      }
+    }
+  },
+  "allocation": {
+    "title": "NEUT Allocation",
+    "subtitle": "Total supply: 100 million NEUT tokens, distributed across stakeholders with long-term vesting schedules.",
+    "categories": {
+      "mining": "Node Mining",
+      "ecosystem": "Ecosystem Fund",
+      "team": "Team",
+      "investors": "Investors",
+      "liquidity": "Liquidity"
+    },
+    "totalSupply": "Total Supply"
+  },
+  "deflation": {
+    "badge": "Deflation Mechanism",
+    "title": "Sustainable Token Economics",
+    "description": "30% of protocol fees are used to buy back and burn NEUT tokens, creating deflationary pressure as network usage grows.",
+    "burned": "NEUT Burned (24h)",
+    "features": [
+      "30% of fees → Buyback and Burn",
+      "Dynamic supply based on network activity",
+      "Staking incentives for long-term holders",
+      "Anti-death-spiral treasury policy"
+    ]
+  }
+}

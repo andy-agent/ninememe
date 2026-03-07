@@ -1,0 +1,64 @@
+Compiling 4 files with Solc 0.8.19
+Solc 0.8.19 finished in 1.43s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:28:5:
+   |
+28 |     function assertTrue(bool ok, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:32:5:
+   |
+32 |     function assertEq(uint256 a, uint256 b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:36:5:
+   |
+36 |     function assertEq(address a, address b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:40:5:
+   |
+40 |     function assertEq(bytes32 a, bytes32 b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:44:5:
+   |
+44 |     function assertEq(bytes4 a, bytes4 b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:48:5:
+   |
+48 |     function assertEq(bool a, bool b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:52:5:
+   |
+52 |     function assertFalse(bool ok, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+2026-03-06T02:46:57.841464Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/BLSPubkeyEncoding.t.sol:BLSPubkeyEncodingTest
+[PASS] test_attack_invalid_pubkey_encoding_is_rejected() (gas: 313428)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.57ms (771.29µs CPU time)
+
+Ran 1 test for test/attacks/BLSSignatureLength.t.sol:BLSSignatureLengthTest
+[PASS] test_attack_invalid_signature_length_is_rejected() (gas: 313007)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.59ms (778.88µs CPU time)
+
+Ran 1 test for test/attacks/BLSEmptySignature.t.sol:BLSEmptySignatureTest
+[PASS] test_attack_empty_signature_is_rejected() (gas: 312771)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.58ms (778.50µs CPU time)
+
+Ran 1 test for test/attacks/BLSMalleability.t.sol:BLSMalleabilityTest
+[PASS] test_attack_high_s_signature_is_rejected() (gas: 320224)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.59ms (779.92µs CPU time)
+
+Ran 4 test suites in 115.13ms (18.33ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

@@ -1,0 +1,98 @@
+# P0 Critical Alerts
+# P0级关键告警 - 需要立即响应
+
+groups:
+  - name: p0_critical
+    interval: 15s
+    rules:
+      # Service Down Alert
+      - alert: ServiceDown
+        expr: up{job=~"registry|gateway|ledger"} == 0
+        for: 1m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "Service {{ $labels.job }} has been down for more than 1 minute"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/service-down"
+
+      # High Error Rate
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5.."}[5m])) by (job)
+            /
+            sum(rate(http_requests_total[5m])) by (job)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "High error rate on {{ $labels.job }}"
+          description: "Error rate is {{ $value | humanizePercentage }} for {{ $labels.job }}"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/high-error-rate"
+
+      # Ledger Inconsistency
+      - alert: LedgerInconsistency
+        expr: ledger_consistency_check_failed == 1
+        for: 0m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "Ledger inconsistency detected"
+          description: "Ledger consistency check has failed"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/ledger-inconsistency"
+
+      # Database Connection Failure
+      - alert: DatabaseConnectionFailure
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: p0
+          team: dba
+        annotations:
+          summary: "PostgreSQL connection failure"
+          description: "Cannot connect to PostgreSQL database"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/db-connection-failure"
+
+      # Redis Connection Failure
+      - alert: RedisConnectionFailure
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "Redis connection failure"
+          description: "Cannot connect to Redis"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/redis-connection-failure"
+
+      # Circuit Breaker Level 3
+      - alert: CircuitBreakerLevel3
+        expr: circuit_breaker_level == 3
+        for: 0m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "Circuit breaker level 3 triggered"
+          description: "Endpoint {{ $labels.endpoint_id }} has triggered level 3 circuit breaker"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/circuit-breaker-l3"
+
+      # WAL Replication Lag
+      - alert: WALReplicationLag
+        expr: |
+          (
+            ledger_wal_sequence_number - ledger_wal_replicated_sequence_number
+          ) > 1000
+        for: 2m
+        labels:
+          severity: p0
+          team: sre
+        annotations:
+          summary: "WAL replication lag detected"
+          description: "WAL replication lag is {{ $value }} entries"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/wal-replication-lag"

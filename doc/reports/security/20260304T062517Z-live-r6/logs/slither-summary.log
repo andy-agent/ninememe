@@ -1,0 +1,53 @@
+'forge clean' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约/new)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约/new)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 25
+Number of contracts in dependencies: 4
+Number of contracts in tests       : 2
+Source lines of code (SLOC) in source files: 1389
+Source lines of code (SLOC) in dependencies: 31
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 40
+Number of low issues: 9
+Number of medium issues: 1
+Number of high issues: 0
+
+ERCs: ERC165
+
++---------------------------+-------------+--------+------------+--------------+--------------+
+| Name                      | # functions | ERCS   | ERC20 info | Complex code | Features     |
++---------------------------+-------------+--------+------------+--------------+--------------+
+| Diamond                   | 5           | ERC165 |            | No           | Receive ETH  |
+|                           |             |        |            |              | Delegatecall |
+|                           |             |        |            |              | Assembly     |
+| BridgeCoreFacet           | 15          |        |            | Yes          | Receive ETH  |
+|                           |             |        |            |              | Send ETH     |
+| DiamondCutFacet           | 2           |        |            | No           | Delegatecall |
+| DiamondLoupeFacet         | 8           |        |            | No           |              |
+| EmergencyFacet            | 3           |        |            | No           |              |
+| GovernanceFacet           | 24          |        |            | Yes          | Receive ETH  |
+|                           |             |        |            |              | Send ETH     |
+| OwnershipFacet            | 2           |        |            | No           |              |
+| UpgradeTimelockMultisig   | 8           |        |            | No           |              |
+| LibAccessControl          | 6           |        |            | No           |              |
+| LibAppStorage             | 6           |        |            | No           | Assembly     |
+| LibBLS                    | 1           |        |            | No           |              |
+| LibBitmap                 | 2           |        |            | No           |              |
+| LibBytes                  | 6           |        |            | No           | Assembly     |
+| LibDiamond                | 13          |        |            | No           | Delegatecall |
+|                           |             |        |            |              | Assembly     |
+| LibMerkle                 | 2           |        |            | No           |              |
+| LibReentrancy             | 2           |        |            | No           |              |
+| BridgeVault               | 9           |        |            | No           | Receive ETH  |
+|                           |             |        |            |              | Send ETH     |
+| TreasuryVault             | 9           |        |            | No           | Receive ETH  |
+|                           |             |        |            |              | Send ETH     |
+| AttestedZKVerifier        | 6           |        |            | No           | Ecrecover    |
+|                           |             |        |            |              | Assembly     |
+| ThresholdECDSABLSVerifier | 5           |        |            | No           | Ecrecover    |
+|                           |             |        |            |              | Assembly     |
++---------------------------+-------------+--------+------------+--------------+--------------+
+INFO:Slither:. analyzed (31 contracts)

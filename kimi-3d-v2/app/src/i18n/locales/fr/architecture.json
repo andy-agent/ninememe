@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "Conception Système",
+    "title": "Architecture Réseau en Couches",
+    "subtitle": "Système de routage à trois couches conçu pour l'échelle, la sécurité et la souveraineté. Des relais backbone haute vitesse aux agents hôtes dédiés."
+  },
+  "layers": {
+    "title": "Couches Réseau",
+    "l0": {
+      "name": "Couche Relay (L0)",
+      "description": "Infrastructure backbone haut débit",
+      "features": [
+        "Nœuds de centre de données de niveau entreprise",
+        "Protocoles de transport cryptés",
+        "Mise en pool et multiplexage de connexions",
+        "Atténuation DDoS et limitation de débit"
+      ],
+      "specs": {
+        "nodes": "Nœuds",
+        "latency": "Latence Moyenne",
+        "throughput": "Débit"
+      }
+    },
+    "l1": {
+      "name": "Couche Exit (L1)",
+      "description": "Points de sortie distribués",
+      "features": [
+        "Pool d'adresses IP résidentielles",
+        "Infrastructure de sortie partagée",
+        "Système de surveillance de réputation",
+        "Mécanismes de refroidissement dynamiques"
+      ],
+      "specs": {
+        "nodes": "Nœuds",
+        "latency": "Latence Moyenne",
+        "coverage": "Couverture"
+      }
+    },
+    "l2": {
+      "name": "Couche SHA (L2)",
+      "description": "Hôtes souverains dédiés",
+      "features": [
+        "Connexions résidentielles privées",
+        "Opérateurs hôtes vérifiés par des humains",
+        "Services de gestion de compte",
+        "Disponibilité SLA garantie"
+      ],
+      "specs": {
+        "nodes": "Nœuds",
+        "latency": "Latence Moyenne",
+        "sla": "Disponibilité SLA"
+      }
+    }
+  },
+  "flow": {
+    "title": "Cycle de Vie des Requêtes",
+    "subtitle": "De la découverte initiale au règlement final—comment les requêtes traversent le réseau",
+    "steps": {
+      "discovery": {
+        "title": "Découverte",
+        "desc": "Interroger les endpoints disponibles"
+      },
+      "handshake": {
+        "title": "Handshake",
+        "desc": "Verrouiller le budget et le stake"
+      },
+      "routing": {
+        "title": "Routage",
+        "desc": "Sélectionner le chemin optimal"
+      },
+      "execution": {
+        "title": "Exécution",
+        "desc": "Traiter via le nœud SHA"
+      },
+      "settlement": {
+        "title": "Règlement",
+        "desc": "Transférer NC et reçu"
+      }
+    }
+  },
+  "sha": {
+    "badge": "Agent Hôte Souverain",
+    "title": "Exécution AI Hébergée par des Humains",
+    "description": "SHA est l'innovation centrale de NeutralNet. Les hôtes humains fournissent les informations d'identification du monde physique que les agents AI n'ont pas—numéros de téléphone locaux, comptes bancaires et adresses IP résidentielles.",
+    "features": [
+      "Gestion de compte de service AI local",
+      "Traitement de paiement et rechargement",
+      "Assistance pour les appels et la récupération",
+      "Disponibilité SLA garantie"
+    ],
+    "nodeLabel": "Nœud Hôte",
+    "nodeDesc": "IP Résidentielle + Compte Local"
+  },
+  "routing": {
+    "title": "Routage de Couche Explicite",
+    "subtitle": "Exigences de routage déclarées par le SDK—pas de sniffing, pas de devinettes. Entièrement auditable et respectueux de la vie privée.",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

@@ -1,0 +1,89 @@
+generated_at=2026-03-06T02:39:29Z
+host=ser834761672262
+core_active=active
+diamond_sidecar_active=active
+tx_sidecar_active=active
+--- core env snapshot (sanitized) ---
+BLOCKCHAIN_DEPLOY_STAGE=ready
+DIAMOND_SIGNER_URL=http://127.0.0.1:18998/sign/diamond-batch
+DIAMOND_SIGNER_TOKEN=<redacted>
+BLOCKCHAIN_TX_SIGNER_URL=http://127.0.0.1:18999/sign-and-send
+BLOCKCHAIN_TX_SIGNER_TOKEN=<redacted>
+BLOCKCHAIN_TX_SIGNER_ADDRESS=0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F
+--- unit files ---
+# /etc/systemd/system/token-neutralnet-core.service
+[Unit]
+Description=Token NeutralNet Core API Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/code/coin-vpn/codex开发/neutralnet-core
+Environment=PORT=18110
+Environment=STORE_BACKEND=file
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf
+[Service]
+Environment=BLOCKCHAIN_ENABLED=true
+Environment=BLOCKCHAIN_NETWORK=ethereum-sepolia
+Environment=BLOCKCHAIN_DEPLOY_STAGE=ready
+Environment=BLOCKCHAIN_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/iDTq_3IsaDspIOfbIMgdj
+Environment=BLOCKCHAIN_CONTRACT_ADDRESS=0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7
+Environment=BLOCKCHAIN_EXPLORER_BASE_URL=https://sepolia.etherscan.io
+Environment=BLOCKCHAIN_CONFIRMATIONS=1
+Environment=BLOCKCHAIN_TIMEOUT_MS=120000
+Environment=BLOCKCHAIN_CONTRACT_MODE=diamond_submitBatchWithZK
+Environment=BLOCKCHAIN_SOURCE_CHAIN_ID=100
+Environment=BLOCKCHAIN_ANCHOR_AMOUNT_WEI=0
+Environment=BLOCKCHAIN_DIAMOND_ZK_PROOF=0x99
+Environment=BLOCKCHAIN_DIAMOND_ALLOW_MOCK_SIGNATURE=false
+Environment=DIAMOND_SIGNER_URL=http://127.0.0.1:18998/sign/diamond-batch
+Environment=DIAMOND_SIGNER_TOKEN=e432babfc43de752d3221cbcb28faa6f3f6edd6686e92865
+Environment=BLOCKCHAIN_TX_SIGNER_URL=http://127.0.0.1:18999/sign-and-send
+Environment=BLOCKCHAIN_TX_SIGNER_TOKEN=c08df9688b4a0b4e0120b2c882ca1b411acb1d5be343c52b
+Environment=BLOCKCHAIN_TX_SIGNER_ADDRESS=0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F
+# /etc/systemd/system/token-neutralnet-diamond-signer.service
+[Unit]
+Description=Token NeutralNet Diamond Signer Sidecar
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/code/coin-vpn/codex开发/neutralnet-core
+EnvironmentFile=/etc/neutralnet/diamond-signer.env
+ExecStart=/usr/bin/node ./scripts/diamond_signer_http_sidecar.mjs
+Restart=always
+RestartSec=2
+User=root
+
+[Install]
+WantedBy=multi-user.target
+# /etc/systemd/system/token-neutralnet-tx-signer.service
+[Unit]
+Description=Token NeutralNet Tx Signer Sidecar
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/code/coin-vpn/codex开发/neutralnet-core
+EnvironmentFile=/etc/neutralnet/tx-signer.env
+ExecStart=/usr/bin/node ./scripts/tx_signer_service.mjs
+Restart=always
+RestartSec=2
+User=root
+
+[Install]
+WantedBy=multi-user.target
+--- backups ---
+/etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf.bak.20260304111524
+/etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf.bak.20260304111546
+/etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf.bak.20260304142009
+/etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf.bak.20260306T015658Z
+/etc/systemd/system/token-neutralnet-core.service.d/10-blockchain.conf.bak.20260306T021949Z

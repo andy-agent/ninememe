@@ -1,0 +1,4 @@
+387:          "BLOCKCHAIN_PRIVATE_KEY is forbidden in production-like mode; use managed signer account via BLOCKCHAIN_TX_FROM"
+392:          "BLOCKCHAIN_DIAMOND_SIGNER_CMD is forbidden in production-like mode; use DIAMOND_SIGNER_URL + DIAMOND_SIGNER_TOKEN"
+397:          throw new Error("DIAMOND_SIGNER_URL is required in production-like mode for diamond_submitBatchWithZK");
+400:          throw new Error("DIAMOND_SIGNER_TOKEN is required in production-like mode for diamond_submitBatchWithZK");

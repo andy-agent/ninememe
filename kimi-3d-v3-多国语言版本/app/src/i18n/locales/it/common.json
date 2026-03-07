@@ -1,0 +1,52 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "Protocollo di Infrastruttura AI Transfrontaliera"
+  },
+  "nav": {
+    "architecture": "Architettura",
+    "host": "Host",
+    "tokenomics": "Tokenomica",
+    "security": "Sicurezza",
+    "docs": "Documentazione",
+    "console": "Console",
+    "pricing": "Prezzi",
+    "help": "Aiuto"
+  },
+  "actions": {
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "view": "Visualizza",
+    "search": "Cerca",
+    "filter": "Filtra",
+    "export": "Esporta",
+    "explore": "Esplora",
+    "getStarted": "Inizia",
+    "learnMore": "Scopri di più",
+    "apply": "Applica",
+    "connect": "Connetti"
+  },
+  "status": {
+    "ok": "OK",
+    "warning": "Avviso",
+    "critical": "Critico",
+    "unknown": "Sconosciuto",
+    "processing": "Elaborazione",
+    "pending": "In attesa",
+    "completed": "Completato",
+    "failed": "Fallito",
+    "active": "Attivo",
+    "inactive": "Inattivo"
+  },
+  "units": {
+    "ms": "ms",
+    "mbps": "Mbps",
+    "gbps": "Gbps",
+    "usd": "USD",
+    "neut": "NEUT",
+    "nc": "NC"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "covered_invariants": [
+    "totalAssetsCorrectness",
+    "onlyAdminCanUpdateRelayers",
+    "stateTransitionValidity",
+    "noReentrancy"
+  ],
+  "functions_with_direct_obligations": [
+    "processMessage",
+    "withdrawProtocolBalance",
+    "proposeRoot",
+    "finalizeRoot",
+    "resolveChallenge",
+    "updateRelayers"
+  ],
+  "potential_violations_detected_by_static_heuristics": [
+    "resolveChallenge uses caller-provided proofValid; must be replaced by cryptographic proof verifier in production",
+    "sum(protocolBalance) requires ghost state for full formal proof"
+  ]
+}

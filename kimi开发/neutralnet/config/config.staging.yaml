@@ -1,0 +1,110 @@
+# NeutralNet Configuration - Staging Environment
+# 预发布环境配置
+
+environment: staging
+log_level: info
+
+# Server Configuration
+server:
+  http_port: 8080
+  grpc_port: 50051
+  metrics_port: 9090
+  read_timeout: 30s
+  write_timeout: 30s
+  idle_timeout: 120s
+
+# Database Configuration
+database:
+  postgres:
+    host: ${DB_HOST}
+    port: 5432
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
+    database: neutralnet
+    ssl_mode: require
+    max_open_conns: 50
+    max_idle_conns: 25
+    conn_max_lifetime: 1h
+  
+  redis:
+    host: ${REDIS_HOST}
+    port: 6379
+    password: ${REDIS_PASSWORD}
+    database: 0
+    pool_size: 50
+    min_idle_conns: 10
+
+# Registry Configuration
+registry:
+  heartbeat_interval: 30s
+  heartbeat_timeout: 90s
+  cleanup_interval: 5m
+  default_ttl: 24h
+  replication_factor: 2
+
+# Routing Configuration
+routing:
+  algorithm: weighted_round_robin
+  health_check_interval: 10s
+  health_check_timeout: 5s
+  max_failures: 3
+  failure_reset_interval: 60s
+
+# Ledger Configuration
+ledger:
+  wal_dir: /app/wal
+  snapshot_dir: /app/snapshots
+  snapshot_interval: 1h
+  max_wal_size: 500MB
+  sync_interval: 5s
+  settlement_interval: 24h
+
+# Circuit Breaker Configuration
+circuit_breaker:
+  level1_threshold: 10
+  level2_threshold: 25
+  level3_threshold: 50
+  level1_action: throttle
+  level2_action: freeze
+  level3_action: ban
+  recovery_interval: 300s
+
+# SLA Configuration
+sla:
+  availability_target: 99.5
+  p95_latency_ms: 200
+  appeal_success_rate: 95.0
+  max_recovery_time_seconds: 600
+
+# Economic Configuration
+economic:
+  min_budget_nc: 10
+  max_budget_nc: 1000000
+  default_quota_multiplier: 1.5
+  pow_difficulty: 4
+  challenge_timeout: 60s
+
+# Observability Configuration
+observability:
+  metrics_enabled: true
+  tracing_enabled: true
+  logging_enabled: true
+  jaeger_endpoint: http://tempo:4317
+  prometheus_pushgateway: ""
+  log_format: json
+
+# Security Configuration
+security:
+  jwt_secret: ${JWT_SECRET}
+  api_key_header: X-API-Key
+  rate_limit_requests: 5000
+  rate_limit_window: 60s
+  enable_tls: true
+
+# Feature Flags
+features:
+  enable_sha: true
+  enable_circuit_breaker: true
+  enable_economic_handshake: true
+  enable_audit_receipts: true
+  enable_appeals: true

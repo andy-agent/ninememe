@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "title": "Building AI Infrastructure for a Fragmented World",
+    "subtitle": "Cross-Sovereign AI Access & Settlement Network — Enabling AI Agents to Flow Freely Across Borders",
+    "cta_explore": "Explore Architecture",
+    "cta_console": "Enter Console"
+  },
+  "problem": {
+    "title": "AI Sovereign Fragmentation",
+    "subtitle": "Global AI services are being fragmented by geopolitics, payment barriers, and network restrictions into isolated sovereign islands",
+    "barriers": {
+      "registration": {
+        "title": "Registration Barriers",
+        "desc": "Requires local phone numbers and real-name verification, impossible for AI Agents"
+      },
+      "payment": {
+        "title": "Payment Barriers",
+        "desc": "Requires local bank cards or wallets, cross-border payments blocked"
+      },
+      "network": {
+        "title": "Network Barriers",
+        "desc": "IP/ASN geo-fencing, datacenter IPs identified and blocked"
+      },
+      "risk": {
+        "title": "Risk Barriers",
+        "desc": "Account bans, rate limits, key revocations with high recovery costs"
+      }
+    }
+  },
+  "solution": {
+    "title": "The NeutralNet Solution",
+    "chapters": {
+      "ch1": {
+        "title": "AI Sovereign Fragmentation",
+        "desc": "The current state of fragmented global AI services"
+      },
+      "ch2": {
+        "title": "Sovereign Host Agent",
+        "desc": "Human-hosted AI execution units"
+      },
+      "ch3": {
+        "title": "Relay-Exit Layers",
+        "desc": "Elastic routing with local semantic egress"
+      },
+      "ch4": {
+        "title": "Iron Dome 2.0",
+        "desc": "Protocol-level defense with risk pools"
+      },
+      "ch5": {
+        "title": "Economic Handshake",
+        "desc": "Budget locking with auditable settlement"
+      },
+      "ch6": {
+        "title": "NEUT + NC Dual Token",
+        "desc": "Governance staking and settlement credits"
+      },
+      "ch7": {
+        "title": "Risk Pool",
+        "desc": "Insurance boundaries with payout mechanisms"
+      },
+      "ch8": {
+        "title": "A2A Economy",
+        "desc": "Native Agent identity, budget, tasks, and settlement"
+      }
+    }
+  },
+  "metrics": {
+    "title": "Network Real-time Data",
+    "activeHosts": "Active Hosts",
+    "activeAgents": "Active Agents",
+    "dailyTransactions": "Daily Transactions",
+    "networkUptime": "Network Uptime"
+  },
+  "cta": {
+    "host": {
+      "title": "Become a Host",
+      "desc": "Contribute idle resources, earn NEUT rewards",
+      "button": "Apply to Host"
+    },
+    "dev": {
+      "title": "Developer Integration",
+      "desc": "Integrate NeutralNet quickly with our SDK",
+      "button": "View Documentation"
+    },
+    "enterprise": {
+      "title": "Enterprise Solutions",
+      "desc": "Custom SLA and compliance support",
+      "button": "Contact Sales"
+    }
+  }
+}

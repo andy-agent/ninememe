@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "主権を超えるAIインフラ"
+  },
+  "nav": {
+    "architecture": "アーキテクチャ",
+    "docs": "ドキュメント",
+    "security": "セキュリティ",
+    "host": "ホストになる",
+    "pricing": "料金",
+    "tokenomics": "トークノミクス",
+    "login": "ログイン",
+    "signup": "登録",
+    "console": "コンソール",
+    "dashboard": "ダッシュボード",
+    "settings": "設定",
+    "logout": "ログアウト"
+  },
+  "footer": {
+    "product": "製品",
+    "resources": "リソース",
+    "company": "会社",
+    "legal": "法的情報",
+    "copyright": "© 2025 NeutralNet. All rights reserved.",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "cookies": "Cookieポリシー"
+  },
+  "actions": {
+    "getStarted": "始める",
+    "learnMore": "詳しく見る",
+    "contactSales": "営業に問い合わせ",
+    "viewDocs": "ドキュメントを見る",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "submit": "送信",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "edit": "編集",
+    "close": "閉じる",
+    "back": "戻る",
+    "next": "次へ",
+    "continue": "続ける",
+    "apply": "申請"
+  },
+  "status": {
+    "active": "アクティブ",
+    "inactive": "非アクティブ",
+    "pending": "保留中",
+    "completed": "完了",
+    "failed": "失敗",
+    "loading": "読み込み中...",
+    "online": "オンライン",
+    "offline": "オフライン"
+  },
+  "errors": {
+    "generic": "問題が発生しました",
+    "notFound": "ページが見つかりません",
+    "unauthorized": "アクセスが拒否されました",
+    "networkError": "ネットワークエラー。もう一度お試しください。"
+  }
+}

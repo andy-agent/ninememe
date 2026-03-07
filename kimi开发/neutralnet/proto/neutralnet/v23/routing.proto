@@ -1,0 +1,207 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+import "neutralnet/v23/endpoint.proto";
+
+// Routing service - explicit tier-based routing with fallback
+
+// Routing preference weights
+message RoutingWeights {
+  double reputation_weight = 1;
+  double latency_weight = 2;
+  double price_weight = 3;
+  double availability_weight = 4;
+}
+
+// Routing policy configuration
+message RoutingPolicy {
+  string policy_id = 1;
+  string name = 2;
+  RoutingWeights weights = 3;
+  double min_reputation_threshold = 4;
+  int32 max_latency_ms = 5;
+  bool require_healthy = 6;
+  int32 fallback_timeout_ms = 7;
+  map<string, string> rules = 8;
+}
+
+// Route selection for a session
+message RouteSelection {
+  string route_id = 1;
+  string session_id = 2;
+  
+  // Primary endpoint chain
+  EndpointInfo primary_relay = 3;
+  EndpointInfo primary_exit = 4;
+  EndpointInfo primary_sha = 5;
+  
+  // Fallback endpoint chain
+  EndpointInfo fallback_relay = 6;
+  EndpointInfo fallback_exit = 7;
+  EndpointInfo fallback_sha = 8;
+  
+  // Route metadata
+  ServiceTier tier = 9;
+  double estimated_cost_nc = 10;
+  int32 estimated_latency_ms = 11;
+  double route_score = 12;
+  
+  // Selection reason
+  string selection_reason = 13;
+  map<string, double> score_breakdown = 14;
+  
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp expires_at = 16;
+}
+
+// Discover route request
+message DiscoverRouteRequest {
+  // Client requirements (explicit tier selection)
+  bool needs_residential = 1;
+  bool needs_sha = 2;
+  Region target_region = 3;
+  ModelFamily model_family = 4;
+  int32 latency_budget_ms = 5;
+  double budget_nc = 6;
+  
+  // Client context
+  string client_id = 7;
+  string session_id = 8;
+  
+  // Optional policy override
+  string policy_id = 9;
+  RoutingWeights custom_weights = 10;
+  
+  map<string, string> labels = 11;
+}
+
+// Discover route response
+message DiscoverRouteResponse {
+  RouteSelection route = 1;
+  GenericResponse status = 2;
+}
+
+// Route scoring request (for debugging/analysis)
+message ScoreRouteRequest {
+  string relay_id = 1;
+  string exit_id = 2;
+  string sha_id = 3;
+  RoutingWeights weights = 4;
+}
+
+// Route scoring response
+message ScoreRouteResponse {
+  double total_score = 1;
+  map<string, double> component_scores = 2;
+  GenericResponse status = 3;
+}
+
+// Fallback trigger request
+message TriggerFallbackRequest {
+  string route_id = 1;
+  string session_id = 2;
+  string failed_endpoint_id = 3;
+  string failure_reason = 4;
+}
+
+// Fallback trigger response
+message TriggerFallbackResponse {
+  bool fallback_activated = 1;
+  EndpointInfo new_relay = 2;
+  EndpointInfo new_exit = 3;
+  EndpointInfo new_sha = 4;
+  GenericResponse status = 5;
+}
+
+// Route health check
+message CheckRouteHealthRequest {
+  string route_id = 1;
+  string relay_id = 2;
+  string exit_id = 3;
+  string sha_id = 4;
+}
+
+// Route health check response
+message CheckRouteHealthResponse {
+  bool healthy = 1;
+  repeated string unhealthy_endpoints = 2;
+  map<string, string> health_details = 3;
+  GenericResponse status = 4;
+}
+
+// Route update event
+message RouteUpdateEvent {
+  enum EventType {
+    EVENT_UNSPECIFIED = 0;
+    EVENT_ROUTE_CREATED = 1;
+    EVENT_ROUTE_UPDATED = 2;
+    EVENT_ROUTE_EXPIRED = 3;
+    EVENT_FALLBACK_TRIGGERED = 4;
+    EVENT_ENDPOINT_FAILED = 5;
+  }
+  
+  EventType event_type = 1;
+  string route_id = 2;
+  string session_id = 3;
+  RouteSelection route = 4;
+  google.protobuf.Timestamp timestamp = 5;
+}
+
+// Subscribe to route updates
+message SubscribeRouteUpdatesRequest {
+  string client_id = 1;
+  repeated string route_ids = 2;
+}
+
+// Routing metrics
+message RoutingMetrics {
+  string route_id = 1;
+  int32 total_requests = 2;
+  int32 successful_requests = 3;
+  int32 failed_requests = 4;
+  int32 fallback_count = 5;
+  double avg_latency_ms = 6;
+  double p95_latency_ms = 7;
+  double p99_latency_ms = 8;
+  google.protobuf.Timestamp collected_at = 9;
+}
+
+// Get routing metrics request
+message GetRoutingMetricsRequest {
+  string route_id = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+}
+
+// Get routing metrics response
+message GetRoutingMetricsResponse {
+  RoutingMetrics metrics = 1;
+  GenericResponse status = 2;
+}
+
+// Routing service definition
+service RoutingService {
+  // Discover optimal route for session
+  rpc DiscoverRoute(DiscoverRouteRequest) returns (DiscoverRouteResponse);
+  
+  // Score a specific route combination
+  rpc ScoreRoute(ScoreRouteRequest) returns (ScoreRouteResponse);
+  
+  // Trigger fallback for failed route
+  rpc TriggerFallback(TriggerFallbackRequest) returns (TriggerFallbackResponse);
+  
+  // Check route health
+  rpc CheckRouteHealth(CheckRouteHealthRequest) returns (CheckRouteHealthResponse);
+  
+  // Subscribe to route updates (streaming)
+  rpc SubscribeRouteUpdates(SubscribeRouteUpdatesRequest) returns (stream RouteUpdateEvent);
+  
+  // Get routing metrics
+  rpc GetRoutingMetrics(GetRoutingMetricsRequest) returns (GetRoutingMetricsResponse);
+}

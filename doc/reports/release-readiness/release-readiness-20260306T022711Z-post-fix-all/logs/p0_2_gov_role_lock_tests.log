@@ -1,0 +1,11 @@
+No files changed, compilation skipped
+2026-03-06T02:27:16.723090Z  WARN evm::traces::external: etherscan config not found
+
+Ran 4 tests for test/attacks/GovernanceRoleTimelock.t.sol:GovernanceRoleTimelockTest
+[PASS] test_attack_admin_direct_grant_control_role_reverts() (gas: 21482)
+[PASS] test_attack_admin_direct_revoke_control_role_reverts() (gas: 23896)
+[PASS] test_defense_admin_can_manage_non_control_role() (gas: 42829)
+[PASS] test_defense_timelock_can_grant_and_revoke_control_role() (gas: 40536)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 988.33µs (243.46µs CPU time)
+
+Ran 1 test suite in 101.68ms (988.33µs CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

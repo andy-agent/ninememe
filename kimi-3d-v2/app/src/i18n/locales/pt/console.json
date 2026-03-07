@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "Visão Geral",
+    "projects": "Projetos",
+    "endpoints": "Pontos de Extremidade",
+    "sessions": "Sessões",
+    "policy": "Estúdio de Políticas",
+    "evidence": "Cofre de Evidências",
+    "incidents": "Incidentes",
+    "risk_pool": "Pool de Risco",
+    "settlements": "Liquidações",
+    "billing": "Faturamento",
+    "agents": "Agentes",
+    "hosts": "Hosts",
+    "rbac": "RBAC",
+    "audit": "Registros de Auditoria",
+    "api_keys": "Chaves API",
+    "integrations": "Integrações"
+  }
+}

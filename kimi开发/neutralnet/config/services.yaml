@@ -1,0 +1,90 @@
+# NeutralNet Service Configuration
+
+services:
+  # Control Plane Services
+  registry:
+    name: registry
+    version: "0.1.0"
+    host: ${REGISTRY_HOST:-0.0.0.0}
+    port: ${REGISTRY_PORT:-8001}
+    grpc_port: ${REGISTRY_GRPC_PORT:-50051}
+    
+  router:
+    name: router
+    version: "0.1.0"
+    host: ${ROUTER_HOST:-0.0.0.0}
+    port: ${ROUTER_PORT:-8002}
+    grpc_port: ${ROUTER_GRPC_PORT:-50052}
+    
+  policy:
+    name: policy
+    version: "0.1.0"
+    host: ${POLICY_HOST:-0.0.0.0}
+    port: ${POLICY_PORT:-8003}
+    grpc_port: ${POLICY_GRPC_PORT:-50053}
+
+  # Data Plane Services
+  relay:
+    name: relay
+    version: "0.1.0"
+    host: ${RELAY_HOST:-0.0.0.0}
+    port: ${RELAY_PORT:-8101}
+    grpc_port: ${RELAY_GRPC_PORT:-50101}
+    websocket_port: ${RELAY_WS_PORT:-8111}
+    
+  exit:
+    name: exit
+    version: "0.1.0"
+    host: ${EXIT_HOST:-0.0.0.0}
+    port: ${EXIT_PORT:-8102}
+    grpc_port: ${EXIT_GRPC_PORT:-50102}
+    region: ${EXIT_REGION:-US}
+    
+  sha:
+    name: sha
+    version: "0.1.0"
+    host: ${SHA_HOST:-0.0.0.0}
+    port: ${SHA_PORT:-8103}
+    grpc_port: ${SHA_GRPC_PORT:-50103}
+
+  # Economic Plane Services
+  ledger:
+    name: ledger
+    version: "0.1.0"
+    host: ${LEDGER_HOST:-0.0.0.0}
+    port: ${LEDGER_PORT:-8201}
+    grpc_port: ${LEDGER_GRPC_PORT:-50201}
+    
+  settlement:
+    name: settlement
+    version: "0.1.0"
+    host: ${SETTLEMENT_HOST:-0.0.0.0}
+    port: ${SETTLEMENT_PORT:-8202}
+    grpc_port: ${SETTLEMENT_GRPC_PORT:-50202}
+    
+  riskpool:
+    name: riskpool
+    version: "0.1.0"
+    host: ${RISKPOOL_HOST:-0.0.0.0}
+    port: ${RISKPOOL_PORT:-8203}
+    grpc_port: ${RISKPOOL_GRPC_PORT:-50203}
+
+  # Ops Plane Services
+  audit:
+    name: audit
+    version: "0.1.0"
+    host: ${AUDIT_HOST:-0.0.0.0}
+    port: ${AUDIT_PORT:-8301}
+    grpc_port: ${AUDIT_GRPC_PORT:-50301}
+
+# Service Discovery
+service_discovery:
+  type: ${SD_TYPE:-consul}  # consul, etcd, kubernetes
+  address: ${SD_ADDRESS:-localhost:8500}
+  ttl: ${SD_TTL:-30}
+  
+# Load Balancer
+load_balancer:
+  enabled: ${LB_ENABLED:-false}
+  type: ${LB_TYPE:-nginx}  # nginx, haproxy, envoy
+  health_check_interval: ${LB_HEALTH_CHECK_INTERVAL:-10}

@@ -1,0 +1,4 @@
+jq: error: syntax error, unexpected INVALID_CHARACTER (Unix shell quoting issues?) at <top-level>, line 1:
+.transactions[] | select(.transactionType==\"CREATE\" and .contractName==\"Diamond\") | .contractAddress                                           
+jq: 1 compile error
+missing Diamond address in run-latest.json

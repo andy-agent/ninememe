@@ -1,0 +1,6 @@
+build=0
+test=0
+slither=255
+mythril=0
+echidna=0
+certora=0

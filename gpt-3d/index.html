@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NeutralNet · 跨主权 AI 基础设施协议</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+  <link rel="stylesheet" href="v9.css"/>
+
+<script src="vendor/three/build/three.min.js"></script>
+<script src="vendor/three/examples/js/controls/OrbitControls.js"></script>
+
+<script src="vendor/three/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="vendor/three/examples/js/postprocessing/RenderPass.js"></script>
+<script src="vendor/three/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="vendor/three/examples/js/shaders/CopyShader.js"></script>
+<script src="vendor/three/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="vendor/three/examples/js/shaders/BokehShader.js"></script>
+<script src="vendor/three/examples/js/postprocessing/BokehPass.js"></script>
+<script src="vendor/three/examples/js/shaders/SSAOShader.js"></script>
+<script src="vendor/three/examples/js/postprocessing/SSAOPass.js"></script>
+<script src="vendor/three/examples/js/shaders/RGBShiftShader.js"></script>
+</head>
+
+
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">叙事首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/host/">Host 经济</a>
+          <a href="/tokenomics/">NEUT + NC</a>
+          <a href="/security/">Iron Dome 2.0</a>
+          <a href="/dashboard/">控制台</a>
+        </div>
+
+        <div class="nav-cta">
+          <div class="langSwitch">
+            <a data-lang="zh" href="index.html">中文</a>
+            <a data-lang="en" href="/en/">EN</a>
+          </div>
+          <a class="btn ghost hamburger" id="menuBtn" href="javascript:void(0)">菜单</a>
+          <a class="btn ghost" href="/docs/">Docs</a>
+          <a class="btn primary" href="/login.html">登录</a>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="index.html">叙事首页</a>
+        <a href="/architecture/">架构</a>
+        <a href="/host/">Host 经济</a>
+        <a href="/tokenomics/">NEUT + NC</a>
+        <a href="/security/">Iron Dome 2.0</a>
+        <a href="/dashboard/">控制台</a>
+        <div class="hr"></div>
+        <a href="/docs/">Docs</a>
+        <a href="/login.html">登录</a>
+        <div class="hr"></div>
+        <a href="/en/">English</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <section class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="heroCard reveal">
+          <div class="heroCopy">
+            <div class="pillTag"><span style="width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:var(--glow-accent)"></span> Narrative‑Driven Protocol • Investor‑Grade</div>
+            <h1>AI Agent 经济体的<br/>主权基础设施</h1>
+            <p>NeutralNet 把 <b>AI 主权碎片化</b> 的现实重构为一个可达、可结算、可防御的协议网络：<b>Relay‑Exit</b> 分层路由提供可达性，<b>Sovereign Host Agent</b> 在本地主权内托管账号与支付，<b>Economic Handshake</b> 在调用前冻结预算、调用后清算结算，并以 <b>Iron Dome 2.0</b> 将风险变为可审计、可赔付、可规模化的安全边界。</p>
+            <div class="cta">
+              <a class="btn primary" href="#narrative">进入视觉白皮书</a>
+              <a class="btn" href="/architecture/">架构可视化</a>
+              <a class="btn ghost" href="/login.html">登录控制台</a>
+            </div>
+            <div class="metrics">
+              <div class="metric"><div class="k">99.97%</div><div class="l">SLA 可用性（示例）</div></div>
+              <div class="metric"><div class="k">47+</div><div class="l">覆盖国家/地区（示例）</div></div>
+              <div class="metric"><div class="k">12K+</div><div class="l">活跃节点（示例）</div></div>
+              <div class="metric"><div class="k">$3.0M</div><div class="l">种子轮融资（示例）</div></div>
+            </div>
+            <p class="subline" style="margin-top:14px">隐喻：地下铁路（Underground Railroad）× 主权基石（Sovereign Foundation）× 铁穹（Iron Dome）</p>
+          </div>
+        </div>
+
+        <div class="heroViz reveal">
+          <div class="heroVizHeader">
+            <div class="title">Sovereign Fragmentation Map</div>
+            <div class="hint">滚动可触发「架构绘制」与「章节入场」</div>
+          </div>
+                    <div class="heroVizBody">
+            <div class="v9HeroGrid">
+
+              <!-- Cinematic Stage (3D + Post FX) -->
+              <div id="v9Stage" class="v9StageWrap" aria-label="NeutralNet V9 cinematic protocol stage">
+                <div class="v9StageOverlay"></div>
+                <div class="v9StageHUD">
+                  <div class="v9HUDRow">
+                    <span class="v9Pill"><span class="v9Dot"></span> 风险 <b id="v9HudRisk">—</b></span>
+                    <span class="v9Pill"><span class="v9Dot" style="background:var(--success)"></span> 成本 <b id="v9HudPrice">—</b></span>
+                    <span class="v9Pill"><span class="v9Dot" style="background:var(--warning)"></span> P95 <b id="v9HudP95">—</b></span>
+                  </div>
+                  <div class="v9HUDRow" style="opacity:.85">
+                    <span class="v9Pill"><span class="v9Dot" style="background:var(--accent)"></span> Relay‑Exit 分层</span>
+                    <span class="v9Pill"><span class="v9Dot" style="background:var(--sovereign)"></span> SHA / 主权桥接</span>
+                    <span class="v9Pill"><span class="v9Dot" style="background:var(--success)"></span> Economic Handshake</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Explainable Parameters -->
+              <div class="v9Panel" id="v9ParamPanel">
+                <h3>系统参数（可解释）</h3>
+
+                <div class="v9Grid2">
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Stake（NEUT 质押）</div>
+                      <div class="value" id="v9ValStake">—</div>
+                    </div>
+                    <input type="range" id="v9Stake" />
+                  </div>
+
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Budget（NC 预算）</div>
+                      <div class="value" id="v9ValBudget">—</div>
+                    </div>
+                    <input type="range" id="v9Budget" />
+                  </div>
+
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Latency profile（0–1）</div>
+                      <div class="value" id="v9ValLatency">—</div>
+                    </div>
+                    <input type="range" id="v9Latency" />
+                  </div>
+
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Pool health（0.3–1）</div>
+                      <div class="value" id="v9ValPool">—</div>
+                    </div>
+                    <input type="range" id="v9Pool" />
+                  </div>
+
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Deductible（免赔线）</div>
+                      <div class="value" id="v9ValDeductible">—</div>
+                    </div>
+                    <input type="range" id="v9Deductible" />
+                  </div>
+
+                  <div class="v9Field">
+                    <div class="row">
+                      <div class="label">Risk score（推导）</div>
+                      <div class="value" id="v9ValRisk">—</div>
+                    </div>
+                    <div class="hint">Risk = f(latency, sovereignty pressure, threat, deductible, stake, pool health)</div>
+                  </div>
+                </div>
+
+                <div class="v9Charts">
+                  <div class="v9Chart">
+                    <div class="title">结算脉冲（清算/对账） <span>NC netting</span></div>
+                    <canvas id="v9ChartSettlement"></canvas>
+                  </div>
+
+                  <div class="v9Chart">
+                    <div class="title">赔付曲线（免赔线 → 上限） <span>Risk Pool</span></div>
+                    <canvas id="v9ChartPayout"></canvas>
+                  </div>
+
+                  <div class="v9Chart">
+                    <div class="title">P95 分布（延迟画像） <span>Relay‑Exit</span></div>
+                    <canvas id="v9ChartLatency"></canvas>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+      <div class="card reveal" style="margin-top:18px">
+        <div class="grid2">
+          <div>
+            <h3>为什么现在必须是“跨主权 AI 基础设施”？</h3>
+            <p>同一个「调用」，在不同主权里语义不同：访问、支付、合规与账号都被边界切割。NeutralNet 的目标不是“更快的 API”，而是让 <b>Agent 在全球自由获得服务</b> 成为一种可被验证与结算的能力。</p>
+          </div>
+          <div>
+            <h3>你会看到什么</h3>
+            <p>这是一个 <b>视觉白皮书 + 可交互控制台</b>：前者用于融资展示与叙事理解，后者用于生产级运营——端点、会话追踪、账单、风险与熔断、RBAC、审计与事件 RCA。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:16px">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+          <div style="display:flex; gap:10px; align-items:center">
+            <span class="kbd">Scroll</span>
+            <span style="color:rgba(248,250,252,.72)">按章节理解协议：问题 → 架构 → 安全 → 经济 → 生态</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn pill" href="/docs/">Docs</a>
+            <a class="btn pill" href="/security/">Security</a>
+            <a class="btn pill" href="/tokenomics/">Tokenomics</a>
+            <a class="btn pill" href="status.html">Status</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="narrative" class="section">
+    <div class="container">
+
+      <div class="chapter reveal">
+        <div>
+          <div class="num">CHAPTER 01</div>
+          <h2>AI 主权碎片化</h2>
+          <p>全球 AI 服务被地缘政治、支付围栏、网络封锁切割为“主权服务岛”。NeutralNet 把它定义为一个可度量的网络问题：<b>可达性、支付性、合规性、账号可用性</b> 被同时约束。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i></i> Sovereign Islands</div>
+            <div class="hr"></div>
+            <div class="grid2">
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Access</h3><p>网络封锁 / 地区限制 / API Gateway</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Pay</h3><p>信用卡 / 支付渠道 / 计费主体</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Compliance</h3><p>数据主权 / 合规责任 / 审计</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Account</h3><p>账号封禁 / 风控 / 行为指纹</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 02</div>
+          <h2>Sovereign Host Agent</h2>
+          <p>把“账号 + 支付 + 合规”托管在 <b>本地主权内</b> 的 Host 上，形成可授权、可撤销、可审计的服务封装。SHA 不是代理，而是一个 <b>主权内的执行容器</b>：它让调用语义回到合法的地理与主体。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i></i> SHA = Account Asset</div>
+            <div class="hr"></div>
+            <div class="card" style="background:rgba(10,10,15,.35)">
+              <h3>身份资产化（可组合）</h3>
+              <p>Host 把本地账号能力封装为标准 API；Agent 获得可用性与合规；协议获得可结算的服务供给。</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+              <span class="badge"><i style="background:var(--sovereign)"></i> L2 Dedicated Exit</span>
+              <span class="badge"><i style="background:var(--accent)"></i> API Standardization</span>
+              <span class="badge"><i style="background:var(--info)"></i> Audit Trail</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 03</div>
+          <h2>Relay‑Exit 分层</h2>
+          <p>把网络不确定性拆成可解释层：<b>L0 Relay</b> 负责转发去中心化，<b>L1 Shared Exit</b> 提供规模化出口，<b>L2 Dedicated Exit</b> 为高价值 Agent 提供专属通道 + SHA。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i></i> Layered Routing</div>
+            <div class="hr"></div>
+            <img src="assets/architecture.svg" alt="Relay-Exit architecture diagram" style="width:100%; height:auto; opacity:.92"/>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="/architecture/">打开交互架构</a>
+              <a class="btn pill" href="offchain.html">链下路由状态</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 04</div>
+          <h2>Iron Dome 2.0</h2>
+          <p>不是“安全功能”，而是协议级防御体系：五维感知、三级熔断、风险池联动。目标是让异常可检测、可解释、可止血、可赔付。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i style="background:var(--warning)"></i> Defense‑in‑Depth</div>
+            <div class="hr"></div>
+            <div class="grid2">
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>五维感知</h3><p>流量 / 行为 / 地理 / 时间 / 关联风险</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>三级熔断</h3><p>Host → 区域 → 全局（带回滚与降级）</p></div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="/security/">安全中心</a>
+              <a class="btn pill" href="events.html">事件与 RCA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 05</div>
+          <h2>Economic Handshake</h2>
+          <p>调用前冻结预算，调用后结算与净额清算；以配额函数抵御 Economic DoS，让每一次调用都具备可控成本与可追溯账单。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i style="background:var(--success)"></i> Pre‑Lock → Execute → Settle</div>
+            <div class="hr"></div>
+            <div class="card" style="background:rgba(10,10,15,.35)">
+              <h3>预算锁定（NC）</h3>
+              <p>预算 = 配额函数 × SLA × 风险系数。预算被锁定在链上/链下可验证账本中，事件触发时可自动赔付。</p>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="billing.html">账单与预算</a>
+              <a class="btn pill" href="invoice_detail.html">发票详情</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 06</div>
+          <h2>NEUT + NC 双代币</h2>
+          <p>一枚负责 <b>激励与担保</b>（NEUT），一枚负责 <b>计价与结算</b>（NC）。用代币把“可靠性与风险”变成可定价、可配置的协议参数。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i></i> Dual‑Token Model</div>
+            <div class="hr"></div>
+            <div class="grid2">
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>NEUT</h3><p>治理、质押、担保、激励分配</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>NC</h3><p>计价、预算、结算、净额清算</p></div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="/tokenomics/">Tokenomics</a>
+              <a class="btn pill" href="reports.html">经济报告</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 07</div>
+          <h2>风险池（Host 经济）</h2>
+          <p>把不可恢复事件“保险化”，让 Host 可规模化：风险事件在协议内被识别、分级、触发赔付；Host 收益与风险暴露被统一建模。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i style="background:var(--warning)"></i> Risk Pool</div>
+            <div class="hr"></div>
+            <div class="card" style="background:rgba(10,10,15,.35)">
+              <h3>SLA + 风险系数</h3>
+              <p>收益 = 贡献 × SLA × 风险折价。风险池承担极端事件尾部风险，形成可持续供给。</p>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="/host/">Host 经济模型</a>
+              <a class="btn pill" href="/dashboard/">Host 控制台</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter reveal" style="margin-top:26px">
+        <div>
+          <div class="num">CHAPTER 08</div>
+          <h2>A2A：Agent 经济体</h2>
+          <p>当 Agent 彼此交易与协作，协议成为经济底座。NeutralNet 的终局不是“连接”，而是建立一个 <b>无需许可的 Agent‑to‑Agent 市场</b>：路由、信用、结算、仲裁与声誉在协议内演化。</p>
+        </div>
+        <div class="stage">
+          <div class="inner">
+            <div class="badge"><i style="background:var(--accent)"></i> Agent‑to‑Agent</div>
+            <div class="hr"></div>
+            <div class="grid2">
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Agent Identity</h3><p>数字护照、授权与可撤销访问</p></div>
+              <div class="card" style="background:rgba(10,10,15,.35)"><h3>Agent Commerce</h3><p>价格发现、信用、仲裁与声誉</p></div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn pill" href="docs.html#agents">开发者入口</a>
+              <a class="btn pill" href="contact.html">申请演示</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:34px">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap">
+          <div>
+            <h3 style="margin-top:0">从叙事到生产：登录后进入控制台</h3>
+            <p>官网用于融资展示；登录后进入生产级控制台：端点详情、会话追踪、事件 RCA、RBAC、审计日志、账单与发票、安全与风险池、链上/链下状态。</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="/login.html">进入控制台</a>
+            <a class="btn" href="components.html">组件库</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<div class="container footer">
+    <div class="hr"></div>
+    <div class="cols">
+      <div>
+        <div class="brand" style="gap:10px; margin-bottom:10px">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </div>
+        <p>一个 Narrative‑Driven 的跨主权 AI 协议：可达、可结算、可防御，并面向未来 Agent 经济体。</p>
+        <div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+      </div>
+      <div>
+        <h4>协议章节</h4>
+        <p><a href="/architecture/">Relay‑Exit 架构</a></p>
+        <p><a href="/host/">Host 经济</a></p>
+        <p><a href="/tokenomics/">NEUT + NC</a></p>
+        <p><a href="/security/">Iron Dome 2.0</a></p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <p><a href="/login.html">控制台</a></p>
+        <p><a href="status.html">系统状态</a></p>
+        <p><a href="/docs/">Docs</a></p>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <p><a href="about.html">关于</a></p>
+        <p><a href="contact.html">联系</a></p>
+        <p><a href="legal.html">条款与隐私</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="v9_cinematic.js"></script>
+</body>
+</html>

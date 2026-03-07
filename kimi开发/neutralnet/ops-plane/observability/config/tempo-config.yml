@@ -1,0 +1,101 @@
+# Tempo Configuration
+# Full documentation: https://grafana.com/docs/tempo/latest/configuration/
+
+server:
+  http_listen_port: 3200
+  grpc_listen_port: 9095
+
+# Distributor receives spans and forwards them to ingesters
+distributor:
+  receivers:
+    # OTLP gRPC
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+        http:
+          endpoint: "0.0.0.0:4318"
+    # Jaeger
+    jaeger:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:14250"
+        thrift_binary:
+          endpoint: "0.0.0.0:6832"
+        thrift_compact:
+          endpoint: "0.0.0.0:6831"
+        thrift_http:
+          endpoint: "0.0.0.0:14268"
+    # Zipkin
+    zipkin:
+      endpoint: "0.0.0.0:9411"
+
+# Ingester stores spans in memory and flushes to backend
+ingester:
+  max_block_duration: 5m               # Flush data every 5 minutes
+  max_block_bytes: 100_000_000         # 100MB
+  trace_idle_period: 10s               # Idle traces are flushed after 10s
+  flush_check_period: 10s
+  lifecycler:
+    ring:
+      kvstore:
+        store: inmemory
+      replication_factor: 1
+    final_sleep: 0s
+
+# Compactor compacts blocks for better query performance
+compactor:
+  compaction:
+    compaction_window: 1h              # Compact blocks older than 1 hour
+    max_compaction_objects: 1000000
+    block_retention: 1h
+    compacted_block_retention: 10m
+
+# Storage backend
+storage:
+  trace:
+    backend: local                     # Use local filesystem for storage
+    wal:
+      path: /tmp/tempo/wal
+    local:
+      path: /tmp/tempo/blocks
+    pool:
+      max_workers: 100
+      queue_depth: 10000
+
+# Overrides allow per-tenant limits
+overrides:
+  defaults:
+    ingestion:
+      rate_limit_bytes: 15000000       # 15MB per second
+      max_traces_per_user: 10000
+    global:
+      max_bytes_per_trace: 5000000     # 5MB per trace
+
+# Metrics generator generates metrics from spans
+metrics_generator:
+  registry:
+    external_labels:
+      source: tempo
+      cluster: neutralnet
+  storage:
+    path: /tmp/tempo/generator/wal
+    remote_write:
+      - url: http://prometheus:9090/api/v1/write
+        send_exemplars: true
+  traces_storage:
+    path: /tmp/tempo/generator/traces
+
+# Enable metrics generator
+overrides:
+  defaults:
+    metrics_generator:
+      processors: [service-graphs, span-metrics]
+
+# Search configuration
+search:
+  enabled: true
+
+# Usage report
+usage_report:
+  reporting_enabled: false

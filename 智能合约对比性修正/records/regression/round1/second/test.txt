@@ -1,0 +1,41 @@
+No files changed, compilation skipped
+2026-03-03T10:18:21.751054Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/defenses/Pause.t.sol:PauseTest
+[PASS] test_defense_pause_blocks_core_actions() (gas: 296895)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.19ms (135.88µs CPU time)
+
+Ran 1 test for test/attacks/InsufficientStakeAttack.t.sol:InsufficientStakeAttackTest
+[PASS] test_attack_submit_with_insufficient_stake_reverts() (gas: 70876)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 890.00µs (78.29µs CPU time)
+
+Ran 2 tests for test/attacks/BitmapThresholdAttack.t.sol:BitmapThresholdAttackTest
+[PASS] test_attack_invalid_bitmap_byte_reverts() (gas: 58721)
+[PASS] test_attack_threshold_bypass_fails() (gas: 61637)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.86ms (138.38µs CPU time)
+
+Ran 1 test for test/attacks/ChallengeWindowAttack.t.sol:ChallengeWindowAttackTest
+[PASS] test_attack_challenge_after_window_reverts() (gas: 316268)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 936.33µs (129.96µs CPU time)
+
+Ran 1 test for test/attacks/ReentrancyAttack.t.sol:ReentrancyAttackTest
+[PASS] test_attack_reentrancy_on_claim_fails_to_doubleSpend() (gas: 1205028)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.08ms (247.08µs CPU time)
+
+Ran 1 test for test/defenses/ChallengeFlow.t.sol:ChallengeFlowTest
+[PASS] test_defense_challenge_invalid_batch_cancels_and_slashes() (gas: 391860)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.34ms (1.42ms CPU time)
+
+Ran 1 test for test/happy/HappyPath.t.sol:HappyPathTest
+[PASS] test_happy_submit_finalize_claim() (gas: 451653)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.65ms (228.42µs CPU time)
+
+Ran 1 test for test/attacks/ReplayBatchAttack.t.sol:ReplayBatchAttackTest
+[PASS] test_attack_replay_batch_submission_reverts() (gas: 283324)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 876.42µs (133.88µs CPU time)
+
+Ran 1 test for test/invariants/BondFuzz.t.sol:BondFuzzTest
+[PASS] test_fuzz_computeBond(uint256) (runs: 500, μ: 5900, ~: 5904)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.03ms (5.86ms CPU time)
+
+Ran 9 test suites in 138.30ms (18.86ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)

@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "成为Host",
+    "title": "分享资源，赚取NEUT",
+    "subtitle": "将闲置的带宽和本地AI账号转化为被动收入。Host节点为NeutralNet基础设施提供动力并获得奖励。",
+    "cta_primary": "立即申请",
+    "cta_secondary": "查看要求"
+  },
+  "stats": {
+    "earnings": "月收入",
+    "hosts": "活跃Host",
+    "uptime": "平均在线率",
+    "countries": "覆盖国家"
+  },
+  "howItWorks": {
+    "title": "如何运作",
+    "subtitle": "三步开始赚钱",
+    "steps": {
+      "install": {
+        "title": "安装",
+        "desc": "下载并在您的设备上安装NeutralNet Host软件"
+      },
+      "configure": {
+        "title": "配置",
+        "desc": "设置节点参数并连接您的账号"
+      },
+      "earn": {
+        "title": "赚钱",
+        "desc": "当您的节点处理请求时开始赚取NEUT代币"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "收益计算器",
+    "title": "估算您的收益",
+    "description": "调整滑块，根据您的带宽和在线承诺查看潜在的月收入。",
+    "bandwidth": "上传带宽",
+    "uptime": "在线承诺",
+    "estimated": "预计月收入",
+    "bonus": "+ NEUT奖励",
+    "breakdown": {
+      "bandwidth": "带宽",
+      "hosting": "账号托管",
+      "appeals": "申诉服务"
+    }
+  },
+  "requirements": {
+    "title": "Host要求",
+    "subtitle": "运行NeutralNet节点的最低配置",
+    "items": {
+      "upload": {
+        "label": "上传速度",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "下载速度",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "在线时间",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "静态IP",
+        "value": "优先"
+      }
+    }
+  },
+  "protection": {
+    "badge": "风险保护",
+    "title": "Iron Dome 2.0 全面保护",
+    "description": "您的节点受到我们多层防御系统的保护。我们过滤恶意流量、管理IP声誉，并通过风险池提供保险覆盖。",
+    "features": [
+      "自动威胁检测和拦截",
+      "IP声誉管理",
+      "法律责任保护",
+      "风险池保险覆盖"
+    ]
+  },
+  "cta": {
+    "title": "准备好成为Host了吗？",
+    "description": "加入1,247+ Host，通过为跨主权AI基础设施提供动力来赚取NEUT。",
+    "button": "申请成为Host"
+  }
+}

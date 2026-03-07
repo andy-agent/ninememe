@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>经济模型 · NeutralNet</title>
+<link href="../../style.css" rel="stylesheet"/>
+<link href="../../mobile.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="topbar">
+<div class="container">
+<div class="nav">
+<a aria-label="NeutralNet" class="brand" href="/en/">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</a>
+<div aria-label="Primary" class="navlinks" role="navigation">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">Architecture</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">Console</a>
+<a href="components.html">Components</a>
+</div>
+<div class="nav-cta">
+<a class="btn ghost hamburger" href="javascript:void(0)" id="menuBtn">菜单</a>
+<a class="btn ghost" href="/en/docs/">文档</a>
+<a class="btn primary" href="/en/dashboard/">进入控制台</a>
+</div>
+</div>
+<div aria-label="Mobile menu" class="mobileMenu" id="mobileMenu">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">架构</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">控制台</a>
+<a href="components.html">组件库</a>
+<div class="hr"></div>
+<a href="/en/docs/">文档</a>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="pagehead reveal">
+<div class="badge"><i></i> NEUT · NC · 风险池 · 结算</div>
+<h1 style="margin-top:10px">经济模型</h1>
+</div>
+</div>
+<div class="container section">
+<div class="grid two">
+<div class="card reveal">
+<div class="badge"><i></i> 双代币分工</div>
+<h3 style="margin-top:10px">NEUT = 治理与担保；NC = 消费与结算</h3>
+<p>把“波动资产”与“计费资产”分离：NEUT 用于激励与安全，NC 用于稳定计价与账单透明。</p>
+<div class="hr"></div>
+<div class="grid two">
+<div class="card" style="padding:14px; background:rgba(5,7,12,.25)">
+<h3 style="margin:0 0 6px">NEUT</h3>
+<p>质押、投票、罚没、激励分配；用于抵押 SHA 行为与 SLA。</p>
+</div>
+<div class="card" style="padding:14px; background:rgba(5,7,12,.25)">
+<h3 style="margin:0 0 6px">NC</h3>
+<p>稳定计价、预算锁定、费用结算与净额清算；对应真实成本。</p>
+</div>
+</div>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> 经济握手</div>
+<h3 style="margin-top:10px">把调用变成“有上限、有担保”的交易</h3>
+<p>Handshake 在调用前冻结预算、绑定 SLA 与风控规则。调用后按使用量结算，多退少补，并生成审计记录。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>参数</th><th>含义</th><th>示例</th></tr>
+<tr><td>Budget</td><td>NC 上限</td><td>20 NC</td></tr>
+<tr><td>Stake</td><td>NEUT 担保</td><td>10 NEUT</td></tr>
+<tr><td>Policy Hash</td><td>规则承诺</td><td>0x7f..aa</td></tr>
+<tr><td>Escrow</td><td>冻结余额</td><td>NC/NEUT</td></tr>
+</table>
+</div>
+</div>
+<div class="grid two" style="margin-top:18px">
+<div class="card reveal">
+<div class="badge"><i></i> 风险池</div>
+<h3 style="margin-top:10px">用“保险逻辑”处理不可控损失</h3>
+<p>当出现永久封禁、长时间不可恢复等事件，风险池按照规则赔付。风险池来源：L2 费用抽成、治理拨款、罚没资金等。</p>
+<div class="hr"></div>
+<div class="grid two">
+<div>
+<div class="pill ok"><span class="s"></span> 资金来源：Fee</div><br/>
+<div class="pill ok"><span class="s"></span> 资金来源：Slashing</div><br/>
+<div class="pill warn"><span class="s"></span> 资金来源：Treasury</div>
+</div>
+<div>
+<div class="pill ok"><span class="s"></span> 赔付：永久封禁</div><br/>
+<div class="pill warn"><span class="s"></span> 赔付：长时故障</div><br/>
+<div class="pill bad"><span class="s"></span> 不赔付：违规行为</div>
+</div>
+</div>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> 结算与净额</div>
+<h3 style="margin-top:10px">让多方交易像支付网络一样清算</h3>
+<p>NeutralNet 维护链下账本，按周期对用户与 Host 进行净额清算，降低链上频繁结算成本，同时保持可审计性。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>批次</th><th>周期</th><th>总额</th><th>Host 分配</th><th>状态</th></tr>
+<tr><td>net-202602</td><td>Feb</td><td>6,000 NC</td><td>4,800 NC</td><td><span class="pill ok"><span class="s"></span>已分发</span></td></tr>
+<tr><td>net-202601</td><td>Jan</td><td>5,500 NC</td><td>4,400 NC</td><td><span class="pill ok"><span class="s"></span>已分发</span></td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="container footer">
+<div class="hr"></div>
+<div class="cols">
+<div>
+<div class="brand" style="gap:10px; margin-bottom:10px">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</div>
+<p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+<div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+</div>
+<div>
+<h4>产品</h4>
+<p><a href="/en/architecture/">架构</a></p>
+<p><a href="/en/tokenomics/">经济模型</a></p>
+<p><a href="/en/security/">安全与合规</a></p>
+<p><a href="/en/dashboard/">控制台</a></p>
+</div>
+<div>
+<h4>开发者</h4>
+<p><a href="/en/docs/">文档</a></p>
+<p><a href="components.html">组件库</a></p>
+<p><a href="status.html">系统状态</a></p>
+</div>
+<div>
+<h4>公司</h4>
+<p><a href="about.html">关于</a></p>
+<p><a href="contact.html">联系</a></p>
+<p><a href="legal.html">条款与隐私</a></p>
+</div>
+</div>
+</div>
+<script src="../../app.js"></script>
+</body>
+</html>

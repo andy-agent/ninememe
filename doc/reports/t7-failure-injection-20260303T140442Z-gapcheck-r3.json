@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-03-03T14:04:43.317Z",
+  "mode": "bad-rpc-failure-injection-r3",
+  "sessionId": "4a00a682-8ed8-4fdb-ae78-fe766df46c0c",
+  "closeChainAnchor": {
+    "status": "failed",
+    "error": "connect ECONNREFUSED 127.0.0.1:9",
+    "txHash": null
+  },
+  "anchorQuery": {
+    "status": "failed",
+    "error": "connect ECONNREFUSED 127.0.0.1:9",
+    "txHash": null
+  }
+}

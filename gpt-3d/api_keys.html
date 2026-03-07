@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>API Keys · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body data-auth="1">
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/tokenomics/">经济模型</a>
+          <a href="/security/">安全与合规</a>
+          <a href="/dashboard/">控制台</a>
+          <a href="components.html">组件库</a>
+        </div>
+        <div class="nav-cta">
+          <span class="chip">已登录：<b id="userPill">—</b></span>
+          <a class="btn ghost" id="logoutBtn" href="javascript:void(0)">退出</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> API Keys</div>
+        <h3 style="margin-top:10px">密钥列表</h3>
+        <table class="table" style="margin-top:12px">
+          <tr><th>Key ID</th><th>描述</th><th>创建</th><th>权限</th><th>状态</th><th>动作</th></tr>
+          <tr><td>key-abcdef</td><td>生产</td><td>2026-01-01</td><td>call, settle</td><td><span class="pill ok"><span class="s"></span>Active</span></td><td><a class="btn ghost demoToast" href="javascript:void(0)">撤销</a></td></tr>
+          <tr><td>key-123456</td><td>测试</td><td>2026-02-15</td><td>call</td><td><span class="pill warn"><span class="s"></span>Paused</span></td><td><a class="btn demoToast" href="javascript:void(0)">启用</a></td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge"><i></i> Create</div>
+        <h3 style="margin-top:10px">创建新密钥（生产级表单结构）</h3>
+        <label style="margin-top:12px">名称</label>
+        <input class="input" placeholder="例如：prod-app"/>
+        <label style="margin-top:12px">权限</label>
+        <select>
+          <option>call</option>
+          <option>call + settle</option>
+          <option>call + settle + admin-read</option>
+        </select>
+        <label style="margin-top:12px">IP Allowlist（可选）</label>
+        <input class="input" placeholder="203.0.113.10, 203.0.113.11"/>
+        <div class="hr"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn primary demoToast" href="javascript:void(0)">创建（Demo）</a>
+          <a class="btn ghost" href="/docs/">查看 SDK</a>
+        </div>
+        <div style="margin-top:10px"><small>生产建议：加入 RBAC、密钥轮换、审计日志、环境隔离与泄露告警。</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite">
+    <div class="title">—</div>
+    <div class="msg">—</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

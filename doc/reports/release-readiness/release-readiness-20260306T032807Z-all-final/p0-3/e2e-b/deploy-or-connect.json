@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-03-06T03:28:22.512Z",
+  "stage": "connect-or-deploy",
+  "expected": {
+    "contract": "0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7",
+    "selector": "0x197d71e6",
+    "mode": "diamond_submitBatchWithZK"
+  },
+  "remote": {
+    "contract": "0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7",
+    "mode": "diamond_submitBatchWithZK"
+  },
+  "observed": {
+    "chainId": 11155111,
+    "codeBytes": 526,
+    "selectorFacet": "0x10bd6c8031539a16dc4E5e8f25D7DF3e223a7f6E",
+    "vaults": {
+      "bridgeVault": "0x62F0ef822f886EDEE4f67f798Aed0A4B24802099",
+      "treasuryVault": "0x286D8ABb9E8755701f9b6553344c4A83937CD423"
+    },
+    "params": {
+      "threshold": 3,
+      "challengeWindow": 60,
+      "forcedInclusionDelay": 600,
+      "minimumStake": "0"
+    },
+    "verifier": {
+      "expected": {
+        "blsVerifier": "0x22b25c8fd916f1d6236b52c2abecda14e3ce5d78",
+        "zkVerifier": "0xa4a933d8e3399f06e27d9941c1b9051c2f346325",
+        "blsCodehash": "0xb2850d4110d296864f8465e8c2ccd5116895a0e3d7cf4ba5da47c1952a617d96",
+        "zkCodehash": "0x378da3876c0cfa1cef8a03b3ff0d50b920d15defd93af6ed4c96340a170746ac",
+        "attester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d"
+      },
+      "storageSlots": {
+        "blsSlot": "0xebaf3214d9da07a9b08f9da99ec4dce9e88c9a7415dd276e3d72b56324a1ca4c",
+        "blsVerifier": "0x22b25c8fd916f1d6236b52c2abecda14e3ce5d78",
+        "zkSlot": "0xebaf3214d9da07a9b08f9da99ec4dce9e88c9a7415dd276e3d72b56324a1ca4d",
+        "zkVerifier": "0xa4a933d8e3399f06e27d9941c1b9051c2f346325"
+      },
+      "runtime": {
+        "blsCodehash": "0xb2850d4110d296864f8465e8c2ccd5116895a0e3d7cf4ba5da47c1952a617d96",
+        "zkCodehash": "0x378da3876c0cfa1cef8a03b3ff0d50b920d15defd93af6ed4c96340a170746ac",
+        "blsAttester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d",
+        "zkAttester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d"
+      }
+    },
+    "deployment": {
+      "chainEnabled": true,
+      "network": "ethereum-sepolia",
+      "contractAddress": "0xa65bb1b4de17f1abafd67cadf298809f6c05fcb7",
+      "stage": "ready",
+      "txPublisher": "configured",
+      "rpcReachable": true,
+      "chainId": 11155111,
+      "latestBlock": 10393758,
+      "publisherAddress": "0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F",
+      "lastError": null
+    }
+  },
+  "checks": {
+    "chainIdMatched": true,
+    "codePresent": true,
+    "selectorFacetPresent": true,
+    "bridgeVaultValid": true,
+    "treasuryVaultValid": true,
+    "backendContractMatched": true,
+    "backendChainEnabled": true,
+    "backendRpcReachable": true,
+    "remoteContractMatched": true,
+    "remoteModeMatched": true,
+    "blsVerifierMatched": true,
+    "zkVerifierMatched": true,
+    "blsCodehashMatched": true,
+    "zkCodehashMatched": true,
+    "blsAttesterMatched": true,
+    "zkAttesterMatched": true
+  },
+  "passed": true
+}

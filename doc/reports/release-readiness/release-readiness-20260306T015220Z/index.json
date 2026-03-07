@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-03-06T01:52:23Z",
+  "sessionId": "release-readiness-20260306T015220Z",
+  "outDir": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z",
+  "steps": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/steps.tsv",
+  "artifacts": {
+    "p0_1": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/p0-1/key-signer-hardening.json",
+    "p0_2": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/p0-2/control-plane-lock-matrix.json",
+    "p0_3": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/p0-3/f07-signoff.json",
+    "p0_4": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/p0-4/rollback-timing.json"
+  }
+}

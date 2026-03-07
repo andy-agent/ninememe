@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "Design do Sistema",
+    "title": "Arquitetura de Rede em Camadas",
+    "subtitle": "Sistema de roteamento de três camadas projetado para escala, segurança e soberania. De relés de backbone de alta velocidade a agentes host dedicados."
+  },
+  "layers": {
+    "title": "Camadas de Rede",
+    "l0": {
+      "name": "Camada Relay (L0)",
+      "description": "Infraestrutura backbone de alto rendimento",
+      "features": [
+        "Nós de data center de nível empresarial",
+        "Protocolos de transporte criptografados",
+        "Agrupamento e multiplexação de conexões",
+        "Mitigação DDoS e limitação de taxa"
+      ],
+      "specs": {
+        "nodes": "Nós",
+        "latency": "Latência Média",
+        "throughput": "Taxa de Transferência"
+      }
+    },
+    "l1": {
+      "name": "Camada Exit (L1)",
+      "description": "Pontos de saída distribuídos",
+      "features": [
+        "Pools de endereços IP residenciais",
+        "Infraestrutura de saída compartilhada",
+        "Sistema de monitoramento de reputação",
+        "Mecanismos de resfriamento dinâmico"
+      ],
+      "specs": {
+        "nodes": "Nós",
+        "latency": "Latência Média",
+        "coverage": "Cobertura"
+      }
+    },
+    "l2": {
+      "name": "Camada SHA (L2)",
+      "description": "Hosts soberanos dedicados",
+      "features": [
+        "Conexões residenciais privadas",
+        "Operadores de host verificados por humanos",
+        "Serviços de gerenciamento de conta",
+        "Disponibilidade SLA garantida"
+      ],
+      "specs": {
+        "nodes": "Nós",
+        "latency": "Latência Média",
+        "sla": "Disponibilidade SLA"
+      }
+    }
+  },
+  "flow": {
+    "title": "Ciclo de Vida de Solicitações",
+    "subtitle": "Da descoberta inicial ao acordo final—como as solicitações fluem pela rede",
+    "steps": {
+      "discovery": {
+        "title": "Descoberta",
+        "desc": "Consultar endpoints disponíveis"
+      },
+      "handshake": {
+        "title": "Handshake",
+        "desc": "Bloquear orçamento e stake"
+      },
+      "routing": {
+        "title": "Roteamento",
+        "desc": "Selecionar caminho ótimo"
+      },
+      "execution": {
+        "title": "Execução",
+        "desc": "Processar via nó SHA"
+      },
+      "settlement": {
+        "title": "Acordo",
+        "desc": "Transferir NC e recibo"
+      }
+    }
+  },
+  "sha": {
+    "badge": "Agente Host Soberano",
+    "title": "Execução AI Hospedada por Humanos",
+    "description": "SHA é a inovação central da NeutralNet. Hosts humanos fornecem as credenciais do mundo físico que os agentes AI não têm—números de telefone locais, contas bancárias e endereços IP residenciais.",
+    "features": [
+      "Gerenciamento de conta de serviço AI local",
+      "Processamento de pagamento e recarga",
+      "Assistência de apelação e recuperação",
+      "Disponibilidade SLA garantida"
+    ],
+    "nodeLabel": "Nó Host",
+    "nodeDesc": "IP Residencial + Conta Local"
+  },
+  "routing": {
+    "title": "Roteamento de Camada Explícito",
+    "subtitle": "Requisitos de roteamento declarados pelo SDK—sem sniffing, sem suposições. Totalmente auditável e respeitador da privacidade.",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

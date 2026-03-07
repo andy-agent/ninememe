@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "Übersicht",
+    "projects": "Projekte",
+    "endpoints": "Endpunkte",
+    "sessions": "Sitzungen",
+    "policy": "Richtlinienstudio",
+    "evidence": "Beweistresor",
+    "incidents": "Vorfälle",
+    "risk_pool": "Risikopool",
+    "settlements": "Abrechnungen",
+    "billing": "Abrechnung",
+    "agents": "Agenten",
+    "hosts": "Hosts",
+    "rbac": "RBAC",
+    "audit": "Audit-Protokolle",
+    "api_keys": "API-Schlüssel",
+    "integrations": "Integrationen"
+  }
+}

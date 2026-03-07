@@ -1,0 +1,334 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+
+// SHA (Secure Hosted Agent) service - account pool and adapter layer
+
+// Account status in the pool
+enum AccountStatus {
+  ACCOUNT_STATUS_UNSPECIFIED = 0;
+  ACCOUNT_STATUS_ACTIVE = 1;      // Currently active
+  ACCOUNT_STATUS_STANDBY = 2;     // Standby, ready to activate
+  ACCOUNT_STATUS_COOLDOWN = 3;    // In cooldown after failure
+  ACCOUNT_STATUS_SUSPENDED = 4;   // Suspended due to issues
+  ACCOUNT_STATUS_TERMINATED = 5;  // Permanently terminated
+}
+
+// Provider types for model adapters
+enum ProviderType {
+  PROVIDER_UNSPECIFIED = 0;
+  PROVIDER_OPENAI = 1;
+  PROVIDER_ANTHROPIC = 2;
+  PROVIDER_GOOGLE = 3;
+  PROVIDER_MOONSHOT = 4;
+  PROVIDER_DEEPSEEK = 5;
+  PROVIDER_VOLCANO = 6;
+}
+
+// SHA account information
+message SHAAccount {
+  string account_id = 1;
+  string account_name = 2;
+  ProviderType provider = 3;
+  
+  // Account credentials (encrypted)
+  string api_key_ref = 4;  // Reference to encrypted credential store
+  string api_endpoint = 5;
+  
+  // Status
+  AccountStatus status = 6;
+  HealthStatus health_status = 7;
+  
+  // Usage tracking
+  int32 current_sessions = 8;
+  int32 max_sessions = 9;
+  int64 total_requests = 10;
+  int64 total_tokens = 11;
+  
+  // Failure tracking
+  int32 consecutive_failures = 12;
+  int32 total_failures = 13;
+  google.protobuf.Timestamp last_failure_at = 14;
+  string last_failure_reason = 15;
+  
+  // Timestamps
+  google.protobuf.Timestamp created_at = 16;
+  google.protobuf.Timestamp activated_at = 17;
+  google.protobuf.Timestamp last_used_at = 18;
+  
+  // Metadata
+  map<string, string> labels = 19;
+  ModelFamily supported_models = 20;
+}
+
+// Account pool configuration
+message AccountPoolConfig {
+  string pool_id = 1;
+  string pool_name = 2;
+  ProviderType provider = 3;
+  ModelFamily model_family = 4;
+  Region region = 5;
+  
+  // Pool sizing
+  int32 min_active_accounts = 6;
+  int32 max_active_accounts = 7;
+  int32 standby_ratio = 8;  // Standby accounts per active account
+  
+  // Failover config
+  int32 failover_threshold = 9;        // Failures before failover
+  int32 cooldown_seconds = 10;         // Cooldown period after failure
+  int32 max_consecutive_failures = 11; // Max failures before suspension
+  
+  // Health check config
+  int32 health_check_interval_seconds = 12;
+  int32 health_check_timeout_seconds = 13;
+}
+
+// Model invocation request (unified format)
+message InvokeRequest {
+  string session_id = 1;
+  string request_id = 2;
+  
+  // Model specification
+  string model = 3;  // e.g., "gpt-4", "claude-3-opus"
+  ProviderType provider = 4;
+  
+  // Input
+  repeated Message messages = 5;
+  string prompt = 6;  // For completion-style APIs
+  
+  // Generation parameters
+  double temperature = 7;
+  int32 max_tokens = 8;
+  double top_p = 9;
+  int32 top_k = 10;
+  double frequency_penalty = 11;
+  double presence_penalty = 12;
+  
+  // Streaming
+  bool stream = 13;
+  
+  // Tools (function calling)
+  repeated Tool tools = 14;
+  string tool_choice = 15;
+  
+  // Response format
+  string response_format = 16;  // "json", "text"
+  
+  // Timeout
+  int32 timeout_ms = 17;
+  
+  map<string, string> metadata = 18;
+}
+
+// Chat message
+message Message {
+  string role = 1;  // "system", "user", "assistant", "tool"
+  string content = 2;
+  repeated ContentPart content_parts = 3;  // For multi-modal
+  string name = 4;  // For tool messages
+  string tool_call_id = 5;
+  repeated ToolCall tool_calls = 6;
+}
+
+// Content part for multi-modal messages
+message ContentPart {
+  enum ContentType {
+    TYPE_UNSPECIFIED = 0;
+    TYPE_TEXT = 1;
+    TYPE_IMAGE = 2;
+    TYPE_AUDIO = 3;
+    TYPE_VIDEO = 4;
+  }
+  ContentType type = 1;
+  string text = 2;
+  ImageContent image = 3;
+}
+
+// Image content
+message ImageContent {
+  string url = 1;
+  bytes data = 2;
+  string mime_type = 3;
+  string detail = 4;  // "low", "high", "auto"
+}
+
+// Tool definition
+message Tool {
+  string type = 1;  // "function"
+  FunctionDef function = 2;
+}
+
+// Function definition
+message FunctionDef {
+  string name = 1;
+  string description = 2;
+  string parameters = 3;  // JSON schema
+}
+
+// Tool call in assistant message
+message ToolCall {
+  string id = 1;
+  string type = 2;
+  FunctionCall function = 3;
+}
+
+// Function call
+message FunctionCall {
+  string name = 1;
+  string arguments = 2;  // JSON string
+}
+
+// Model invocation response (unified format)
+message InvokeResponse {
+  string request_id = 1;
+  string session_id = 2;
+  
+  // Response content
+  string content = 3;
+  repeated Message messages = 4;  // For multi-turn
+  
+  // Usage
+  UsageMetrics usage = 5;
+  
+  // Tool calls
+  repeated ToolCall tool_calls = 6;
+  
+  // Finish reason
+  string finish_reason = 7;  // "stop", "length", "tool_calls", "content_filter"
+  
+  // Provider info
+  ProviderType provider = 8;
+  string model = 9;
+  
+  // Timing
+  int32 latency_ms = 10;
+  google.protobuf.Timestamp created_at = 11;
+  
+  // Error info (if failed)
+  string error_code = 12;
+  string error_message = 13;
+  
+  // Account used
+  string account_id = 14;
+}
+
+// Streaming chunk
+message StreamChunk {
+  string request_id = 1;
+  string session_id = 2;
+  
+  // Content delta
+  string content_delta = 3;
+  
+  // Usage (may be present in final chunk)
+  UsageMetrics usage = 4;
+  
+  // Finish reason (in final chunk)
+  string finish_reason = 5;
+  
+  // Chunk metadata
+  bool is_final = 6;
+  int32 chunk_index = 7;
+}
+
+// Get account request
+message GetAccountRequest {
+  string account_id = 1;
+}
+
+// Get account response
+message GetAccountResponse {
+  SHAAccount account = 1;
+  GenericResponse status = 2;
+}
+
+// List accounts request
+message ListAccountsRequest {
+  ProviderType provider = 1;
+  AccountStatus status = 2;
+  HealthStatus health_status = 3;
+  Pagination pagination = 4;
+}
+
+// List accounts response
+message ListAccountsResponse {
+  repeated SHAAccount accounts = 1;
+  Pagination pagination = 2;
+  GenericResponse status = 3;
+}
+
+// Add account request
+message AddAccountRequest {
+  string account_name = 1;
+  ProviderType provider = 2;
+  string api_key = 3;  // Will be encrypted
+  string api_endpoint = 4;
+  map<string, string> labels = 5;
+}
+
+// Add account response
+message AddAccountResponse {
+  string account_id = 1;
+  GenericResponse status = 2;
+}
+
+// Remove account request
+message RemoveAccountRequest {
+  string account_id = 1;
+  string reason = 2;
+}
+
+// Remove account response
+message RemoveAccountResponse {
+  GenericResponse status = 1;
+}
+
+// Failover event
+message FailoverEvent {
+  string session_id = 1;
+  string failed_account_id = 2;
+  string new_account_id = 3;
+  string failover_reason = 4;
+  int32 failover_duration_ms = 5;
+  google.protobuf.Timestamp timestamp = 6;
+}
+
+// Health check result for account
+message AccountHealthCheck {
+  string account_id = 1;
+  HealthStatus old_status = 2;
+  HealthStatus new_status = 3;
+  int32 latency_ms = 4;
+  string error = 5;
+  google.protobuf.Timestamp checked_at = 6;
+}
+
+// SHA service definition
+service SHAService {
+  // Model invocation
+  rpc Invoke(InvokeRequest) returns (InvokeResponse);
+  rpc InvokeStream(InvokeRequest) returns (stream StreamChunk);
+  
+  // Account management
+  rpc GetAccount(GetAccountRequest) returns (GetAccountResponse);
+  rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+  rpc AddAccount(AddAccountRequest) returns (AddAccountResponse);
+  rpc RemoveAccount(RemoveAccountRequest) returns (RemoveAccountResponse);
+  
+  // Health monitoring (streaming)
+  rpc SubscribeHealthUpdates(google.protobuf.Empty) returns (stream AccountHealthCheck);
+  
+  // Failover events (streaming)
+  rpc SubscribeFailoverEvents(google.protobuf.Empty) returns (stream FailoverEvent);
+}
+
+// Empty message helper
+message Empty {
+}

@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-03-06T05:29:32.235Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "apiPrefix": "/api",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[configured]",
+  "roleModel": [
+    "Architect",
+    "Developer",
+    "Operator",
+    "Finance",
+    "Support",
+    "Security",
+    "Compliance",
+    "Ecosystem",
+    "Reviewer"
+  ],
+  "results": {
+    "roleChecks": [],
+    "frontendCoverage": [],
+    "backendCoverage": [],
+    "requirementContext": null,
+    "personas": [],
+    "policy": {
+      "original": null,
+      "patched": null,
+      "restored": null
+    },
+    "support": {
+      "appealId": null,
+      "approvedPayoutNc": null
+    },
+    "finance": {
+      "beforeAppeal": null,
+      "summary": null
+    },
+    "ops": {
+      "dashboard": null,
+      "alertsCount": null,
+      "topHosts": []
+    },
+    "ecosystem": {
+      "handshake": null
+    },
+    "security": {
+      "validation400": null
+    }
+  },
+  "error": "213c02cc-28ec-426c-9430-d9328f5f1fbd: anchor failed: BLOCKCHAIN_TX_SIGNER_URL http 500: {\"error\":\"execution reverted (unknown custom error) (action=\\\"estimateGas\\\", data=\\\"0x2fa1f437000000000000000000000000fa35743a97d60352a8d52db8e142fc5ed1e8c73e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002b5e3af16b1880000\\\", reason=null, transaction={ \\\"data\\\": \\\"0x197d71e600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000180000000000000000000000000000000000"
+}

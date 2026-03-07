@@ -1,0 +1,223 @@
+'forge clean' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity)
+INFO:Detectors:
+Detector: uninitialized-local
+BridgeCoreFacet._submitBatch(bytes,bool,bytes,bytes32[]).finalizedNow (src/facets/BridgeCoreFacet.sol#342) is a local variable never initialized
+LibBLS.verifyThreshold(bytes32,bytes,bytes5).j (src/libraries/LibBLS.sol#22) is a local variable never initialized
+BridgeCoreFacet.resolveChallenge(uint32,uint64,bool).slashedTotal (src/facets/BridgeCoreFacet.sol#136) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+INFO:Detectors:
+Detector: unused-return
+BridgeCoreFacet.resolveChallenge(uint32,uint64,bool) (src/facets/BridgeCoreFacet.sol#125-178) ignores return value by IBridgeVault(s.treasuryVault).withdraw(address(challenger),payout,GAS_LIMIT_EXTERNAL_CALL) (src/facets/BridgeCoreFacet.sol#169)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: missing-zero-check
+BridgeVault.withdraw(address,uint256,uint256).to (src/vaults/BridgeVault.sol#33) lacks a zero-check on :
+		- (success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/BridgeVault.sol#35)
+TreasuryVault.withdraw(address,uint256,uint256).to (src/vaults/TreasuryVault.sol#33) lacks a zero-check on :
+		- (success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/TreasuryVault.sol#35)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in BridgeCoreFacet.challengeBatch(uint32,uint64) (src/facets/BridgeCoreFacet.sol#99-121):
+	External calls:
+	- IBridgeVault(s.treasuryVault).deposit{value: bond}(msg.sender) (src/facets/BridgeCoreFacet.sol#118)
+	Event emitted after the call(s):
+	- BatchChallenged(id,msg.sender,bond) (src/facets/BridgeCoreFacet.sol#120)
+Reentrancy in BridgeCoreFacet.resolveChallenge(uint32,uint64,bool) (src/facets/BridgeCoreFacet.sol#125-178):
+	External calls:
+	- IBridgeVault(s.treasuryVault).withdraw(address(challenger),payout,GAS_LIMIT_EXTERNAL_CALL) (src/facets/BridgeCoreFacet.sol#169)
+	Event emitted after the call(s):
+	- BatchChallengeResolved(id,valid,slashedTotal,msg.sender) (src/facets/BridgeCoreFacet.sol#177)
+Reentrancy in GovernanceFacet.stake() (src/facets/GovernanceFacet.sol#214-222):
+	External calls:
+	- IBridgeVault(s.treasuryVault).deposit{value: msg.value}(msg.sender) (src/facets/GovernanceFacet.sol#220)
+	Event emitted after the call(s):
+	- RelayerStaked(msg.sender,msg.value,s.stakeOf[msg.sender]) (src/facets/GovernanceFacet.sol#221)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: return-bomb
+BridgeVault.withdraw(address,uint256,uint256) (src/vaults/BridgeVault.sol#33-37) tries to limit the gas of an external call that controls implicit decoding
+	(success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/BridgeVault.sol#35)
+TreasuryVault.withdraw(address,uint256,uint256) (src/vaults/TreasuryVault.sol#33-37) tries to limit the gas of an external call that controls implicit decoding
+	(success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/TreasuryVault.sol#35)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb
+INFO:Detectors:
+Detector: timestamp
+BridgeCoreFacet.challengeBatch(uint32,uint64) (src/facets/BridgeCoreFacet.sol#99-121) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (src/facets/BridgeCoreFacet.sol#107)
+BridgeCoreFacet.finalizeBatch(uint32,uint64) (src/facets/BridgeCoreFacet.sol#180-199) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (src/facets/BridgeCoreFacet.sol#188)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+Diamond.fallback() (src/Diamond.sol#35-54) uses assembly
+	- INLINE ASM (src/Diamond.sol#39-53)
+LibAppStorage.appStorage() (src/libraries/LibAppStorage.sol#83-88) uses assembly
+	- INLINE ASM (src/libraries/LibAppStorage.sol#85-87)
+LibBytes.toUint64BE(bytes,uint256) (src/libraries/LibBytes.sol#8-14) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#10-13)
+LibBytes.toUint32BE(bytes,uint256) (src/libraries/LibBytes.sol#16-22) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#18-21)
+LibBytes.toBytes32(bytes,uint256) (src/libraries/LibBytes.sol#24-29) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#26-28)
+LibBytes.toUint256(bytes,uint256) (src/libraries/LibBytes.sol#31-36) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#33-35)
+LibBytes.slice(bytes,uint256,uint256) (src/libraries/LibBytes.sol#38-45) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#42-44)
+LibBytes.toBytes5(bytes,uint256) (src/libraries/LibBytes.sol#47-55) uses assembly
+	- INLINE ASM (src/libraries/LibBytes.sol#49-54)
+LibDiamond.diamondStorage() (src/libraries/LibDiamond.sol#37-42) uses assembly
+	- INLINE ASM (src/libraries/LibDiamond.sol#39-41)
+LibDiamond.initializeDiamondCut(address,bytes) (src/libraries/LibDiamond.sol#173-194) uses assembly
+	- INLINE ASM (src/libraries/LibDiamond.sol#185-188)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: pragma
+4 different versions of Solidity are used:
+	- Version constraint ^0.8.19 is used by:
+		-^0.8.19 (lib/bls-signatures/src/IBLS.sol#2)
+		-^0.8.19 (src/Diamond.sol#2)
+		-^0.8.19 (src/facets/BridgeCoreFacet.sol#2)
+		-^0.8.19 (src/facets/DiamondCutFacet.sol#2)
+		-^0.8.19 (src/facets/DiamondLoupeFacet.sol#2)
+		-^0.8.19 (src/facets/EmergencyFacet.sol#2)
+		-^0.8.19 (src/facets/GovernanceFacet.sol#2)
+		-^0.8.19 (src/facets/OwnershipFacet.sol#2)
+		-^0.8.19 (src/interfaces/IBridgeVault.sol#2)
+		-^0.8.19 (src/interfaces/IDiamondCut.sol#2)
+		-^0.8.19 (src/interfaces/IDiamondLoupe.sol#2)
+		-^0.8.19 (src/interfaces/IERC165.sol#2)
+		-^0.8.19 (src/interfaces/IZKVerifier.sol#2)
+		-^0.8.19 (src/libraries/LibAccessControl.sol#2)
+		-^0.8.19 (src/libraries/LibAppStorage.sol#2)
+		-^0.8.19 (src/libraries/LibBLS.sol#2)
+		-^0.8.19 (src/libraries/LibBitmap.sol#2)
+		-^0.8.19 (src/libraries/LibBytes.sol#2)
+		-^0.8.19 (src/libraries/LibDiamond.sol#2)
+		-^0.8.19 (src/libraries/LibMerkle.sol#2)
+		-^0.8.19 (src/libraries/LibReentrancy.sol#2)
+		-^0.8.19 (src/vaults/BridgeVault.sol#2)
+		-^0.8.19 (src/vaults/TreasuryVault.sol#2)
+		-^0.8.19 (src/verifiers/MockBLSVerifier.sol#2)
+		-^0.8.19 (src/verifiers/MockZKVerifier.sol#2)
+	- Version constraint ^0.8.0 is used by:
+		-^0.8.0 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#3)
+	- Version constraint ^0.8.1 is used by:
+		-^0.8.1 (lib/openzeppelin-contracts/contracts/utils/Address.sol#3)
+	- Version constraint >=0.8.0 is used by:
+		->=0.8.0 (lib/solmate/src/utils/ReentrancyGuard.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Detector: cyclomatic-complexity
+BridgeCoreFacet._submitBatch(bytes,bool,bytes,bytes32[]) (src/facets/BridgeCoreFacet.sol#289-376) has a high cyclomatic complexity (13).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.19 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.19 (lib/bls-signatures/src/IBLS.sol#2)
+	- ^0.8.19 (src/Diamond.sol#2)
+	- ^0.8.19 (src/facets/BridgeCoreFacet.sol#2)
+	- ^0.8.19 (src/facets/DiamondCutFacet.sol#2)
+	- ^0.8.19 (src/facets/DiamondLoupeFacet.sol#2)
+	- ^0.8.19 (src/facets/EmergencyFacet.sol#2)
+	- ^0.8.19 (src/facets/GovernanceFacet.sol#2)
+	- ^0.8.19 (src/facets/OwnershipFacet.sol#2)
+	- ^0.8.19 (src/interfaces/IBridgeVault.sol#2)
+	- ^0.8.19 (src/interfaces/IDiamondCut.sol#2)
+	- ^0.8.19 (src/interfaces/IDiamondLoupe.sol#2)
+	- ^0.8.19 (src/interfaces/IERC165.sol#2)
+	- ^0.8.19 (src/interfaces/IZKVerifier.sol#2)
+	- ^0.8.19 (src/libraries/LibAccessControl.sol#2)
+	- ^0.8.19 (src/libraries/LibAppStorage.sol#2)
+	- ^0.8.19 (src/libraries/LibBLS.sol#2)
+	- ^0.8.19 (src/libraries/LibBitmap.sol#2)
+	- ^0.8.19 (src/libraries/LibBytes.sol#2)
+	- ^0.8.19 (src/libraries/LibDiamond.sol#2)
+	- ^0.8.19 (src/libraries/LibMerkle.sol#2)
+	- ^0.8.19 (src/libraries/LibReentrancy.sol#2)
+	- ^0.8.19 (src/vaults/BridgeVault.sol#2)
+	- ^0.8.19 (src/vaults/TreasuryVault.sol#2)
+	- ^0.8.19 (src/verifiers/MockBLSVerifier.sol#2)
+	- ^0.8.19 (src/verifiers/MockZKVerifier.sol#2)
+Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- ^0.8.0 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#3)
+Version constraint ^0.8.1 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- ^0.8.1 (lib/openzeppelin-contracts/contracts/utils/Address.sol#3)
+Version constraint >=0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- >=0.8.0 (lib/solmate/src/utils/ReentrancyGuard.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in LibDiamond.initializeDiamondCut(address,bytes) (src/libraries/LibDiamond.sol#173-194):
+	- (success,error) = _init.delegatecall(_calldata) (src/libraries/LibDiamond.sol#181)
+Low level call in BridgeVault.withdraw(address,uint256,uint256) (src/vaults/BridgeVault.sol#33-37):
+	- (success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/BridgeVault.sol#35)
+Low level call in TreasuryVault.withdraw(address,uint256,uint256) (src/vaults/TreasuryVault.sol#33-37):
+	- (success,None) = to.call{gas: gasLimit,value: amount}() (src/vaults/TreasuryVault.sol#35)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: naming-convention
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._diamondCut (src/facets/DiamondCutFacet.sol#11) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._init (src/facets/DiamondCutFacet.sol#11) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._calldata (src/facets/DiamondCutFacet.sol#11) is not in mixedCase
+Parameter DiamondLoupeFacet.facetFunctionSelectors(address)._facet (src/facets/DiamondLoupeFacet.sol#20) is not in mixedCase
+Parameter DiamondLoupeFacet.facetAddress(bytes4)._functionSelector (src/facets/DiamondLoupeFacet.sol#30) is not in mixedCase
+Parameter LibDiamond.setContractOwner(address)._newOwner (src/libraries/LibDiamond.sol#44) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._diamondCut (src/libraries/LibDiamond.sol#67) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._init (src/libraries/LibDiamond.sol#67) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._calldata (src/libraries/LibDiamond.sol#67) is not in mixedCase
+Parameter LibDiamond.addFunctions(address,bytes4[])._facetAddress (src/libraries/LibDiamond.sol#84) is not in mixedCase
+Parameter LibDiamond.addFunctions(address,bytes4[])._functionSelectors (src/libraries/LibDiamond.sol#84) is not in mixedCase
+Parameter LibDiamond.replaceFunctions(address,bytes4[])._facetAddress (src/libraries/LibDiamond.sol#106) is not in mixedCase
+Parameter LibDiamond.replaceFunctions(address,bytes4[])._functionSelectors (src/libraries/LibDiamond.sol#106) is not in mixedCase
+Parameter LibDiamond.removeFunctions(address,bytes4[])._facetAddress (src/libraries/LibDiamond.sol#129) is not in mixedCase
+Parameter LibDiamond.removeFunctions(address,bytes4[])._functionSelectors (src/libraries/LibDiamond.sol#129) is not in mixedCase
+Parameter LibDiamond.removeFunction(address,bytes4)._facetAddress (src/libraries/LibDiamond.sol#141) is not in mixedCase
+Parameter LibDiamond.removeFunction(address,bytes4)._selector (src/libraries/LibDiamond.sol#141) is not in mixedCase
+Parameter LibDiamond.initializeDiamondCut(address,bytes)._init (src/libraries/LibDiamond.sol#173) is not in mixedCase
+Parameter LibDiamond.initializeDiamondCut(address,bytes)._calldata (src/libraries/LibDiamond.sol#173) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: unindexed-event-address
+Event IDiamondCut.DiamondCut(IDiamondCut.FacetCut[],address,bytes) (src/interfaces/IDiamondCut.sol#20) has address parameters but no indexed parameters
+Event LibDiamond.DiamondCut(IDiamondCut.FacetCut[],address,bytes) (src/libraries/LibDiamond.sol#35) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Slither:. analyzed (28 contracts with 101 detectors), 53 result(s) found

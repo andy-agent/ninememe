@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-03-06T02:33:34.087Z",
+  "stage": "ready",
+  "checks": {
+    "privateKeyPresent": false,
+    "signerCmdPresent": false,
+    "signerUrlPresent": true,
+    "signerTokenPresent": true,
+    "txSignerUrlPresent": true,
+    "txSignerTokenPresent": true,
+    "stageReady": true
+  },
+  "pass": true
+}

@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "Tornar-se Host",
+    "title": "Ganhe NEUT Compartilhando Recursos",
+    "subtitle": "Transforme sua largura de banda não utilizada e contas AI locais em renda passiva. Nós host alimentam a infraestrutura NeutralNet e ganham recompensas.",
+    "cta_primary": "Aplicar Agora",
+    "cta_secondary": "Ver Requisitos"
+  },
+  "stats": {
+    "earnings": "Ganhos Mensais",
+    "hosts": "Hosts Ativos",
+    "uptime": "Tempo de Atividade Médio",
+    "countries": "Países Cobertos"
+  },
+  "howItWorks": {
+    "title": "Como Funciona",
+    "subtitle": "Três passos simples para começar a ganhar",
+    "steps": {
+      "install": {
+        "title": "Instalar",
+        "desc": "Baixe e instale o software NeutralNet Host em seu dispositivo"
+      },
+      "configure": {
+        "title": "Configurar",
+        "desc": "Configure os parâmetros do seu nó e conecte suas contas"
+      },
+      "earn": {
+        "title": "Ganhar",
+        "desc": "Comece a ganhar tokens NEUT quando seu nó processar solicitações"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "Calculadora de Ganhos",
+    "title": "Estime Seus Ganhos",
+    "description": "Ajuste os controles deslizantes para ver seus ganhos mensais potenciais com base na sua largura de banda e compromisso de tempo de atividade.",
+    "bandwidth": "Largura de Banda de Upload",
+    "uptime": "Compromisso de Tempo de Atividade",
+    "estimated": "Ganhos Mensais Estimados",
+    "bonus": "+ Recompensas NEUT",
+    "breakdown": {
+      "bandwidth": "Largura de Banda",
+      "hosting": "Hospedagem de Conta",
+      "appeals": "Serviço de Apelação"
+    }
+  },
+  "requirements": {
+    "title": "Requisitos de Host",
+    "subtitle": "Especificações mínimas para executar um nó NeutralNet",
+    "items": {
+      "upload": {
+        "label": "Velocidade de Upload",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "Velocidade de Download",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "Tempo de Atividade",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "IP Estático",
+        "value": "Preferido"
+      }
+    }
+  },
+  "protection": {
+    "badge": "Proteção de Risco",
+    "title": "Protegido pelo Iron Dome 2.0",
+    "description": "Seu nó é protegido por nosso sistema de defesa multicamada. Filtramos tráfego malicioso, gerenciamos reputação IP e fornecemos cobertura de seguro através do risk pool.",
+    "features": [
+      "Detecção e bloqueio automático de ameaças",
+      "Gerenciamento de reputação IP",
+      "Proteção de responsabilidade legal",
+      "Cobertura de seguro risk pool"
+    ]
+  },
+  "cta": {
+    "title": "Pronto para Tornar-se Host?",
+    "description": "Junte-se a mais de 1.247 hosts ganhando NEUT alimentando a infraestrutura AI transfronteiriça.",
+    "button": "Aplicar para Ser Host"
+  }
+}

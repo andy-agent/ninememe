@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Bug Bounty · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/tokenomics/">经济模型</a>
+          <a href="/security/">安全与合规</a>
+          <a href="/dashboard/">控制台</a>
+          <a href="components.html">组件库</a>
+        </div>
+        <div class="nav-cta">
+          <a class="btn ghost hamburger" id="menuBtn" href="javascript:void(0)">菜单</a>
+          <a class="btn ghost" href="/docs/">文档</a>
+          <a class="btn primary" href="/dashboard/">进入控制台</a>
+        </div>
+      </div>
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="index.html">首页</a>
+        <a href="/architecture/">架构</a>
+        <a href="/tokenomics/">经济模型</a>
+        <a href="/security/">安全与合规</a>
+        <a href="/dashboard/">控制台</a>
+        <a href="components.html">组件库</a>
+        <div class="hr"></div>
+        <a href="/docs/">文档</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pagehead reveal">
+      <div class="badge"><i></i> Responsible Disclosure</div>
+      <h1 style="margin-top:10px">Bug Bounty</h1>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> Rewards</div>
+        <h3 style="margin-top:10px">奖励范围（示例）</h3>
+        <table class="table" style="margin-top:12px">
+          <tr><th>级别</th><th>示例</th><th>奖励</th></tr>
+          <tr><td>Critical</td><td>资金/结算可被篡改</td><td>50k–100k NC</td></tr>
+          <tr><td>High</td><td>权限绕过 / 数据泄露</td><td>10k–50k NC</td></tr>
+          <tr><td>Medium</td><td>DoS / 信息泄露边缘</td><td>1k–10k NC</td></tr>
+          <tr><td>Low</td><td>轻微漏洞</td><td>200–1k NC</td></tr>
+        </table>
+      </div>
+      <div class="card reveal">
+        <div class="badge"><i></i> Submit</div>
+        <h3 style="margin-top:10px">提交（Demo）</h3>
+        <label style="margin-top:12px">标题</label>
+        <input class="input" placeholder="e.g. Auth bypass in /v1/handshake"/>
+        <label style="margin-top:12px">详情</label>
+        <textarea class="input" placeholder="Steps, impact, PoC..."></textarea>
+        <div style="margin-top:12px">
+          <a class="btn primary" href="javascript:void(0)">提交（Demo）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer">
+    <div class="hr"></div>
+    <div class="cols">
+      <div>
+        <div class="brand" style="gap:10px; margin-bottom:10px">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </div>
+        <p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+        <div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <p><a href="/architecture/">架构</a></p>
+        <p><a href="/tokenomics/">经济模型</a></p>
+        <p><a href="/security/">安全与合规</a></p>
+        <p><a href="/dashboard/">控制台</a></p>
+      </div>
+      <div>
+        <h4>开发者</h4>
+        <p><a href="/docs/">文档</a></p>
+        <p><a href="components.html">组件库</a></p>
+        <p><a href="status.html">系统状态</a></p>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <p><a href="about.html">关于</a></p>
+        <p><a href="contact.html">联系</a></p>
+        <p><a href="legal.html">条款与隐私</a></p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

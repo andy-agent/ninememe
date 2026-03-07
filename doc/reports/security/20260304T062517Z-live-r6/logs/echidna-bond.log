@@ -1,0 +1,26 @@
+[2026-03-04 14:26:00.85] Compiling `test/echidna/BondEchidna.sol`... Done! (4.399639s)
+Analyzing contract: /Users/cnyirui/git/projects/coin-vpn/智能合约/new/test/echidna/BondEchidna.sol:BondEchidna
+[2026-03-04 14:26:05.28] Running slither on `test/echidna/BondEchidna.sol`... Done! (0.409367s)
+Loaded 0 transaction sequences from security/echidna-corpus/reproducers
+Loaded 2 transaction sequences from security/echidna-corpus/coverage
+[2026-03-04 14:26:05.76] [Worker 0] New coverage: 156 instr, 2 contracts, 1 seqs in corpus
+[2026-03-04 14:26:05.76] [Worker 0] Sequence replayed from corpus file 995974321628593125.txt (1/1)
+[2026-03-04 14:26:05.76] [Worker 1] New coverage: 156 instr, 2 contracts, 2 seqs in corpus
+[2026-03-04 14:26:05.76] [Worker 1] Sequence replayed from corpus file 2251032317727928534.txt (1/1)
+[2026-03-04 14:26:06.84] [Worker 1] Test limit reached. Stopping.
+[2026-03-04 14:26:06.85] [Worker 0] Test limit reached. Stopping.
+[2026-03-04 14:26:06.85] [status] tests: 0/3, fuzzing: 10120/10000, values: [], cov: 156, corpus: 2, gas/s: 244979185
+echidna_bond_clamped: passing
+echidna_bond_monotonic: passing
+echidna_bond_min: passing
+
+Unique instructions: 156
+Unique codehashes: 2
+Corpus size: 2
+Seed: 8413239326212070080
+Total calls: 10120
+
+[2026-03-04 14:26:06.85] Saving test reproducers... Done! (0.000001s)
+[2026-03-04 14:26:06.85] Saving corpus... Done! (0.000087s)
+[2026-03-04 14:26:06.85] Saving foundry reproducers... Done! (0.000011s)
+[2026-03-04 14:26:06.85] Saving coverage... Done! (0.161954s)

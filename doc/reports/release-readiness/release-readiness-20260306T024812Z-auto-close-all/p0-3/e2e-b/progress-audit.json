@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-03-06T02:50:57.406Z",
+  "preflight": {
+    "destructiveAllowed": true,
+    "stopReason": null
+  },
+  "dod": [
+    {
+      "id": "DoD1",
+      "name": "deploy/connect success and init state",
+      "passed": true
+    },
+    {
+      "id": "DoD2",
+      "name": ">=5 real-chain e2e flows passed",
+      "passed": false
+    },
+    {
+      "id": "DoD3",
+      "name": "per-case on-chain evidence complete",
+      "passed": false
+    },
+    {
+      "id": "DoD4",
+      "name": "failure loop validated (diagnose/fix/retest)",
+      "passed": true
+    },
+    {
+      "id": "DoD5",
+      "name": "one-click verify entry exists",
+      "passed": true
+    },
+    {
+      "id": "DoD6",
+      "name": "checkpoint + progress audit complete",
+      "passed": false
+    }
+  ],
+  "repairs": [
+    {
+      "at": "2026-03-06T02:49:30.877Z",
+      "category": "e2e",
+      "action": "4round",
+      "result": "passed",
+      "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260306T024827-verify-20260306T024818Z.json"
+    },
+    {
+      "at": "2026-03-06T02:50:55.965Z",
+      "category": "e2e",
+      "action": "commercial",
+      "result": "failed",
+      "detail": "see /Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T024812Z-auto-close-all/p0-3/e2e-b/commercial.log"
+    },
+    {
+      "at": "2026-03-06T02:50:57.234Z",
+      "category": "e2e",
+      "action": "failure-injection",
+      "result": "passed",
+      "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T024812Z-auto-close-all/p0-3/e2e-b/t7-failure-injection.json"
+    },
+    {
+      "at": "2026-03-06T02:50:57.346Z",
+      "category": "e2e",
+      "action": "run",
+      "result": "failed",
+      "detail": "attempt=0"
+    }
+  ],
+  "allPassed": false
+}

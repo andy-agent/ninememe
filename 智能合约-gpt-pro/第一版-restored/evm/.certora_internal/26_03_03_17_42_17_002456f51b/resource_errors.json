@@ -1,0 +1,13 @@
+{
+    "topics": [
+        {
+            "name": "type_check",
+            "messages": [
+                {
+                    "message": "Error in spec file (BondRules.spec:7:20): Syntax error: unexpected token near `ether`",
+                    "location": []
+                }
+            ]
+        }
+    ]
+}

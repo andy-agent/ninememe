@@ -1,0 +1,12 @@
+Saving last configuration file to .certora_internal/26_03_03_17_42_47_834290fb32/run.conf
+There is no TAC file. Going to script CertoraProver/certoraBuild.py to main_with_args()
+main build cache key computed based on {'files': ['src/facets/BridgeCoreFacet.sol'], 'package_version_for_build_cache': 'certora-cli 8.8.1', 'packages': ['bls-signatures/=lib/bls-signatures/src', 'bls-signatures/src/=lib/bls-signatures/src', 'openzeppelin-contracts/=lib/openzeppelin-contracts/contracts', 'solmate/=lib/solmate/src', 'solmate/src/=lib/solmate/src'], 'packages_path': 'node_modules', 'solc': '/opt/homebrew/bin/solc', 'solc_allow_path': '.', 'test_condition': 'True'}
+Creating dir /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_42_47_834290fb32/.certora_config
+In /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/spec/BondRules.spec, found the imports: []
+copying spec file /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/spec/BondRules.spec to /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_42_47_834290fb32/.certora_sources/.0_BondRules.spec.spec
+writing /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_42_47_834290fb32/.certora_verify.json
+Failed to run Certora Prover typechecker locally.
+Please check the errors below for problems in the specifications (.spec files) or the prover_args defined in the .conf file.
+[main] ERROR ALWAYS - Found errors in spec/BondRules.spec:
+[main] ERROR ALWAYS - Error in spec file (BondRules.spec:7:20): Syntax error: unexpected token near `ether`
+build failed

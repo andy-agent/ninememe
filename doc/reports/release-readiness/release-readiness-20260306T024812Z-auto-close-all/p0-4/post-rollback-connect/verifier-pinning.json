@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-03-06T02:51:24.765Z",
+  "stage": "verifier-pinning",
+  "expected": {
+    "blsVerifier": "0x22b25c8fd916f1d6236b52c2abecda14e3ce5d78",
+    "zkVerifier": "0xa4a933d8e3399f06e27d9941c1b9051c2f346325",
+    "blsCodehash": "0xb2850d4110d296864f8465e8c2ccd5116895a0e3d7cf4ba5da47c1952a617d96",
+    "zkCodehash": "0x378da3876c0cfa1cef8a03b3ff0d50b920d15defd93af6ed4c96340a170746ac",
+    "attester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d"
+  },
+  "observed": {
+    "storageSlots": {
+      "blsSlot": "0xebaf3214d9da07a9b08f9da99ec4dce9e88c9a7415dd276e3d72b56324a1ca4c",
+      "blsVerifier": "0x22b25c8fd916f1d6236b52c2abecda14e3ce5d78",
+      "zkSlot": "0xebaf3214d9da07a9b08f9da99ec4dce9e88c9a7415dd276e3d72b56324a1ca4d",
+      "zkVerifier": "0xa4a933d8e3399f06e27d9941c1b9051c2f346325"
+    },
+    "runtime": {
+      "blsCodehash": "0xb2850d4110d296864f8465e8c2ccd5116895a0e3d7cf4ba5da47c1952a617d96",
+      "zkCodehash": "0x378da3876c0cfa1cef8a03b3ff0d50b920d15defd93af6ed4c96340a170746ac",
+      "blsAttester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d",
+      "zkAttester": "0x56f7924e04c21ff2f076fa6513809b8979797a2d"
+    }
+  },
+  "checks": {
+    "blsVerifierMatched": true,
+    "zkVerifierMatched": true,
+    "blsCodehashMatched": true,
+    "zkCodehashMatched": true,
+    "blsAttesterMatched": true,
+    "zkAttesterMatched": true
+  },
+  "passed": true
+}

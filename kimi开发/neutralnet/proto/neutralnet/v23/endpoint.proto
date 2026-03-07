@@ -1,0 +1,217 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+
+// Endpoint (node) registration and discovery service
+
+// Endpoint capabilities
+message EndpointCapabilities {
+  repeated ModelFamily supported_models = 1;
+  int32 max_concurrent_sessions = 2;
+  int32 max_tokens_per_minute = 3;
+  bool supports_streaming = 4;
+  bool supports_batch = 5;
+  map<string, string> features = 6;
+}
+
+// Endpoint registration info
+message EndpointInfo {
+  string id = 1;
+  string name = 2;
+  NodeType node_type = 3;
+  ServiceTier tier = 4;
+  Region region = 5;
+  
+  // Network addresses
+  string grpc_address = 6;
+  string http_address = 7;
+  string health_check_url = 8;
+  
+  // Capabilities and metadata
+  EndpointCapabilities capabilities = 9;
+  Pricing pricing = 10;
+  SLAMetrics sla = 11;
+  Reputation reputation = 12;
+  StakeInfo stake = 13;
+  
+  // Operational data
+  HealthStatus health_status = 14;
+  google.protobuf.Timestamp registered_at = 15;
+  google.protobuf.Timestamp last_heartbeat = 16;
+  google.protobuf.Timestamp health_changed_at = 17;
+  
+  // Labels for filtering
+  map<string, string> labels = 18;
+  
+  // Version info
+  string version = 19;
+  string protocol_version = 20;
+}
+
+// Register endpoint request
+message RegisterEndpointRequest {
+  EndpointInfo endpoint = 1;
+  Signature signature = 2;
+}
+
+// Register endpoint response
+message RegisterEndpointResponse {
+  string endpoint_id = 1;
+  string registration_token = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  GenericResponse status = 4;
+}
+
+// Update endpoint request
+message UpdateEndpointRequest {
+  string endpoint_id = 1;
+  EndpointInfo endpoint = 2;
+  Signature signature = 3;
+}
+
+// Update endpoint response
+message UpdateEndpointResponse {
+  GenericResponse status = 1;
+}
+
+// Deregister endpoint request
+message DeregisterEndpointRequest {
+  string endpoint_id = 1;
+  string reason = 2;
+  Signature signature = 3;
+}
+
+// Deregister endpoint response
+message DeregisterEndpointResponse {
+  GenericResponse status = 1;
+}
+
+// Heartbeat request
+message HeartbeatRequest {
+  string endpoint_id = 1;
+  HealthStatus health_status = 2;
+  int32 active_sessions = 3;
+  double cpu_usage = 4;
+  double memory_usage = 5;
+  map<string, double> metrics = 6;
+  Signature signature = 7;
+}
+
+// Heartbeat response
+message HeartbeatResponse {
+  google.protobuf.Timestamp next_heartbeat_at = 1;
+  GenericResponse status = 2;
+}
+
+// Query endpoints filter
+message EndpointFilter {
+  repeated NodeType node_types = 1;
+  repeated ServiceTier tiers = 2;
+  repeated Region regions = 3;
+  repeated ModelFamily model_families = 4;
+  repeated HealthStatus health_statuses = 5;
+  double min_reputation = 6;
+  bool require_healthy = 7;
+  map<string, string> labels = 8;
+}
+
+// Query endpoints request
+message QueryEndpointsRequest {
+  EndpointFilter filter = 1;
+  Pagination pagination = 2;
+  // Sorting options
+  string sort_by = 3;  // "reputation", "latency", "price"
+  bool ascending = 4;
+}
+
+// Query endpoints response
+message QueryEndpointsResponse {
+  repeated EndpointInfo endpoints = 1;
+  Pagination pagination = 2;
+  GenericResponse status = 3;
+}
+
+// Get endpoint request
+message GetEndpointRequest {
+  string endpoint_id = 1;
+}
+
+// Get endpoint response
+message GetEndpointResponse {
+  EndpointInfo endpoint = 1;
+  GenericResponse status = 2;
+}
+
+// Subscribe to endpoint updates
+message SubscribeEndpointsRequest {
+  EndpointFilter filter = 1;
+}
+
+// Endpoint update event
+message EndpointUpdateEvent {
+  enum EventType {
+    EVENT_UNSPECIFIED = 0;
+    EVENT_REGISTERED = 1;
+    EVENT_UPDATED = 2;
+    EVENT_DEREGISTERED = 3;
+    EVENT_HEALTH_CHANGED = 4;
+    EVENT_REPUTATION_CHANGED = 5;
+  }
+  
+  EventType event_type = 1;
+  EndpointInfo endpoint = 2;
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+// Health check result
+message HealthCheckResult {
+  string endpoint_id = 1;
+  HealthStatus old_status = 2;
+  HealthStatus new_status = 3;
+  string reason = 4;
+  google.protobuf.Timestamp checked_at = 5;
+}
+
+// Batch health check request
+message BatchHealthCheckRequest {
+  repeated string endpoint_ids = 1;
+}
+
+// Batch health check response
+message BatchHealthCheckResponse {
+  repeated HealthCheckResult results = 1;
+  GenericResponse status = 2;
+}
+
+// Endpoint registry service
+service EndpointRegistry {
+  // Register a new endpoint
+  rpc Register(RegisterEndpointRequest) returns (RegisterEndpointResponse);
+  
+  // Update endpoint info
+  rpc Update(UpdateEndpointRequest) returns (UpdateEndpointResponse);
+  
+  // Deregister an endpoint
+  rpc Deregister(DeregisterEndpointRequest) returns (DeregisterEndpointResponse);
+  
+  // Send heartbeat
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  
+  // Query endpoints
+  rpc Query(QueryEndpointsRequest) returns (QueryEndpointsResponse);
+  
+  // Get single endpoint
+  rpc Get(GetEndpointRequest) returns (GetEndpointResponse);
+  
+  // Subscribe to endpoint updates (streaming)
+  rpc Subscribe(SubscribeEndpointsRequest) returns (stream EndpointUpdateEvent);
+  
+  // Batch health check
+  rpc BatchHealthCheck(BatchHealthCheckRequest) returns (BatchHealthCheckResponse);
+}

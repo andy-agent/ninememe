@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>报告与分析 · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/tokenomics/">经济模型</a>
+          <a href="/security/">安全与合规</a>
+          <a href="/dashboard/">控制台</a>
+          <a href="components.html">组件库</a>
+        </div>
+        <div class="nav-cta">
+          <a class="btn ghost hamburger" id="menuBtn" href="javascript:void(0)">菜单</a>
+          <a class="btn ghost" href="/docs/">文档</a>
+          <a class="btn primary" href="/dashboard/">进入控制台</a>
+        </div>
+      </div>
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="index.html">首页</a>
+        <a href="/architecture/">架构</a>
+        <a href="/tokenomics/">经济模型</a>
+        <a href="/security/">安全与合规</a>
+        <a href="/dashboard/">控制台</a>
+        <a href="components.html">组件库</a>
+        <div class="hr"></div>
+        <a href="/docs/">文档</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pagehead reveal">
+      <div class="badge"><i></i> 可导出 · 可对账 · 可解释</div>
+      <h1 style="margin-top:10px">报告与分析</h1>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> Usage</div>
+        <h3 style="margin-top:10px">用量报表</h3>
+        <table class="table" style="margin-top:12px">
+          <tr><th>周期</th><th>Calls</th><th>Tokens</th><th>NC Spent</th></tr>
+          <tr><td>Feb 2026</td><td>120</td><td>25,000</td><td>180</td></tr>
+          <tr><td>Jan 2026</td><td>90</td><td>19,000</td><td>140</td></tr>
+        </table>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn">导出 CSV</a>
+          <a class="btn ghost">导出 PDF</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="badge"><i></i> Breakdown</div>
+        <h3 style="margin-top:10px">成本分解</h3>
+        <p>按端点、主权、Tier、时间维度拆分成本，支持企业对账与预算管理。</p>
+        <div class="hr"></div>
+        <img src="assets/placeholder.svg" alt="placeholder" style="width:100%; border-radius:16px; border:1px solid rgba(35,55,89,.6)"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer">
+    <div class="hr"></div>
+    <div class="cols">
+      <div>
+        <div class="brand" style="gap:10px; margin-bottom:10px">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </div>
+        <p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+        <div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <p><a href="/architecture/">架构</a></p>
+        <p><a href="/tokenomics/">经济模型</a></p>
+        <p><a href="/security/">安全与合规</a></p>
+        <p><a href="/dashboard/">控制台</a></p>
+      </div>
+      <div>
+        <h4>开发者</h4>
+        <p><a href="/docs/">文档</a></p>
+        <p><a href="components.html">组件库</a></p>
+        <p><a href="status.html">系统状态</a></p>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <p><a href="about.html">关于</a></p>
+        <p><a href="contact.html">联系</a></p>
+        <p><a href="legal.html">条款与隐私</a></p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

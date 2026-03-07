@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Documentação",
+    "title": "Documentação NeutralNet",
+    "subtitle": "Tudo o que você precisa para integrar o NeutralNet em suas aplicações. SDKs, referências de API e exemplos práticos."
+  },
+  "sidebar": {
+    "gettingStarted": "Começar",
+    "apiReference": "Referência API",
+    "sections": {
+      "quickstart": "Início Rápido",
+      "installation": "Instalação",
+      "authentication": "Autenticação",
+      "sessions": "Sessões",
+      "routing": "Roteamento",
+      "errors": "Tratamento de Erros"
+    },
+    "apiEndpoints": {
+      "sessions": "Sessões",
+      "endpoints": "Endpoints",
+      "settlements": "Liquidações",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Início Rápido",
+    "description": "Comece com o NeutralNet em minutos. Este guia o leva através da criação da sua primeira sessão e da sua primeira chamada API."
+  },
+  "installation": {
+    "title": "Instalação",
+    "description": "Instale o SDK NeutralNet usando seu gerenciador de pacotes preferido:",
+    "terminal": "Terminal"
+  },
+  "codeExample": {
+    "title": "Faça Sua Primeira Chamada",
+    "description": "Crie uma sessão e faça sua primeira chamada API:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "nextSteps": {
+    "title": "Próximos Passos",
+    "items": [
+      "Aprenda sobre o ciclo de vida e gerenciamento de sessões",
+      "Explore opções de roteamento e seleção de camadas",
+      "Configure webhooks para atualizações em tempo real",
+      "Implemente tratamento de erros e lógica de repetição"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "Endpoints de API",
+    "methods": {
+      "createSession": "Criar nova sessão",
+      "getSession": "Obter detalhes da sessão",
+      "handshake": "Completar handshake",
+      "call": "Fazer chamada API",
+      "close": "Fechar sessão"
+    }
+  },
+  "support": {
+    "title": "Precisa de Ajuda?",
+    "description": "Junte-se à nossa comunidade de desenvolvedores ou entre em contato com nossa equipe de suporte.",
+    "discord": "Entrar no Discord",
+    "contact": "Contatar Suporte"
+  }
+}

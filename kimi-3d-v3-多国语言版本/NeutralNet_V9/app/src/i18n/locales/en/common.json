@@ -1,0 +1,50 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "Cross-Sovereign AI Infrastructure Protocol"
+  },
+  "nav": {
+    "architecture": "Architecture",
+    "host": "Host",
+    "tokenomics": "Tokenomics",
+    "security": "Security",
+    "docs": "Docs",
+    "console": "Console"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "explore": "Explore",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "apply": "Apply",
+    "connect": "Connect"
+  },
+  "status": {
+    "ok": "OK",
+    "warning": "Warning",
+    "critical": "Critical",
+    "unknown": "Unknown",
+    "processing": "Processing",
+    "pending": "Pending",
+    "completed": "Completed",
+    "failed": "Failed",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "units": {
+    "ms": "ms",
+    "mbps": "Mbps",
+    "gbps": "Gbps",
+    "usd": "USD",
+    "neut": "NEUT",
+    "nc": "NC"
+  }
+}

@@ -1,0 +1,18 @@
+[2026-03-03 17:43:59.21] Compiling `contracts/echidna/BridgeCoreEchidna.sol`... Done! (0.243288s)
+echidna: Couldn't compile given file
+stdout:
+stderr:
+INFO:CryticCompile:'solc --version' running
+INFO:CryticCompile:'solc contracts/echidna/BridgeCoreEchidna.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/Users/cnyirui/git/projects/coin-vpn/智能合约/evm/contracts/echidna' running
+ERROR:CryticCompile:Invalid solc compilation Error: Source file requires different compiler version (current compiler is 0.8.34+commit.80d5c536.Darwin.appleclang) - note that nightly builds are considered to be strictly less than the released version
+ --> contracts/echidna/BridgeCoreEchidna.sol:2:1:
+  |
+2 | pragma solidity 0.8.19;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+HasCallStack backtrace:
+  bracket, called at lib/System/IO/Utf8.hs:154:24 in with-utf8-1.1.0.0-8Li4G7fHD0tGS2V01dfxs6:System.IO.Utf8
+
+

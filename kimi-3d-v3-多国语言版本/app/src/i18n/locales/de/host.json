@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "Host Werden",
+    "title": "Verdienen Sie NEUT durch Ressourcenfreigabe",
+    "subtitle": "Verwandeln Sie Ihre ungenutzte Bandbreite und lokalen AI-Konten in passives Einkommen. Host-Knoten versorgen die NeutralNet-Infrastruktur und verdienen Belohnungen.",
+    "cta_primary": "Jetzt Bewerben",
+    "cta_secondary": "Anforderungen Ansehen"
+  },
+  "stats": {
+    "earnings": "Monatliche Einnahmen",
+    "hosts": "Aktive Hosts",
+    "uptime": "Durchschnittliche Verfügbarkeit",
+    "countries": "Abgedeckte Länder"
+  },
+  "howItWorks": {
+    "title": "Wie Es Funktioniert",
+    "subtitle": "Drei einfache Schritte zum Verdienen",
+    "steps": {
+      "install": {
+        "title": "Installieren",
+        "desc": "Laden Sie die NeutralNet Host-Software herunter und installieren Sie sie auf Ihrem Gerät"
+      },
+      "configure": {
+        "title": "Konfigurieren",
+        "desc": "Richten Sie Ihre Knotenparameter ein und verbinden Sie Ihre Konten"
+      },
+      "earn": {
+        "title": "Verdienen",
+        "desc": "Beginnen Sie mit dem Verdienen von NEUT-Token, wenn Ihr Knoten Anfragen verarbeitet"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "Einnahmenrechner",
+    "title": "Schätzen Sie Ihre Einnahmen",
+    "description": "Passen Sie die Schieberegler an, um Ihre potenziellen monatlichen Einnahmen basierend auf Ihrer Bandbreite und Verfügbarkeitszusage zu sehen.",
+    "bandwidth": "Upload-Bandbreite",
+    "uptime": "Verfügbarkeitszusage",
+    "estimated": "Geschätzte Monatseinnahmen",
+    "bonus": "+ NEUT-Belohnungen",
+    "breakdown": {
+      "bandwidth": "Bandbreite",
+      "hosting": "Konten-Hosting",
+      "appeals": "Beschwerdedienst"
+    }
+  },
+  "requirements": {
+    "title": "Host-Anforderungen",
+    "subtitle": "Mindestspezifikationen für den Betrieb eines NeutralNet-Knotens",
+    "items": {
+      "upload": {
+        "label": "Upload-Geschwindigkeit",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "Download-Geschwindigkeit",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "Verfügbarkeit",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "Statische IP",
+        "value": "Bevorzugt"
+      }
+    }
+  },
+  "protection": {
+    "badge": "Risikoschutz",
+    "title": "Geschützt durch Iron Dome 2.0",
+    "description": "Ihr Knoten wird durch unser mehrschichtiges Verteidigungssystem geschützt. Wir filtern bösartigen Datenverkehr, verwalten IP-Reputation und bieten Versicherungsschutz über den Risk Pool.",
+    "features": [
+      "Automatische Bedrohungserkennung und -blockierung",
+      "IP-Reputationsmanagement",
+      "Rechtliche Haftungsabsicherung",
+      "Risk Pool Versicherungsabdeckung"
+    ]
+  },
+  "cta": {
+    "title": "Bereit, Host zu Werden?",
+    "description": "Schließen Sie sich über 1.247 Hosts an, die NEUT verdienen, indem sie die grenzüberschreitende AI-Infrastruktur versorgen.",
+    "button": "Als Host Bewerben"
+  }
+}

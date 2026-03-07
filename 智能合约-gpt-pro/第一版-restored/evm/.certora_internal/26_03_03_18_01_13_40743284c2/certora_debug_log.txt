@@ -1,0 +1,20 @@
+Saving last configuration file to .certora_internal/26_03_03_18_01_13_40743284c2/run.conf
+contract name BridgeCoreFacet is the same as the file name and can be omitted from src/facets/BridgeCoreFacet.sol:BridgeCoreFacet
+There is no TAC file. Going to script CertoraProver/certoraBuild.py to main_with_args()
+main build cache key computed based on {'files': ['src/facets/BridgeCoreFacet.sol:BridgeCoreFacet'], 'package_version_for_build_cache': 'certora-cli 8.8.1', 'packages': ['forge-std/=lib/forge-std/src', 'forge-std/src/=lib/forge-std/src'], 'packages_path': 'node_modules', 'solc': '/tmp/solc-0.8.19-bin/solc', 'solc_allow_path': '.', 'solc_via_ir': True, 'test_condition': 'True'}
+Creating dir /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/.certora_internal/26_03_03_18_01_13_40743284c2/.certora_config
+In /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/spec/BondRules.spec, found the imports: []
+copying spec file /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/spec/BondRules.spec to /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/.certora_internal/26_03_03_18_01_13_40743284c2/.certora_sources/.0_BondRules.spec.spec
+writing /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/.certora_internal/26_03_03_18_01_13_40743284c2/.certora_verify.json
+
+building file src/facets/BridgeCoreFacet.sol
+Running cmd /tmp/solc-0.8.19-bin/solc --version
+stdout, stderr = .certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/version_check_solc.stdout, .certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/version_check_solc.stderr
+Exitcode 0
+Solc run /tmp/solc-0.8.19-bin/solc --version time: 0.0261
+Running cmd /tmp/solc-0.8.19-bin/solc -o ".certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/BridgeCoreFacet.sol_0/" --overwrite --allow-paths ".",.,"lib/forge-std/src/","lib/forge-std/src/" --standard-json
+stdout, stderr = .certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/BridgeCoreFacet.sol_0.standard.stdout.json, .certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/BridgeCoreFacet.sol_0.standard.stderr.json
+Exitcode 0
+Solc run /tmp/solc-0.8.19-bin/solc -o ".certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/BridgeCoreFacet.sol_0/" --overwrite --allow-paths ".",.,"lib/forge-std/src/","lib/forge-std/src/" --standard-json time: 0.2972
+reading standard json data from .certora_internal/26_03_03_18_01_13_40743284c2/.certora_config/BridgeCoreFacet.sol_0.standard.stdout.json
+build failed

@@ -1,0 +1,20 @@
+Saving last configuration file to .certora_internal/26_03_03_17_56_24_2124850ec6/run.conf
+contract name BridgeCoreFacet is the same as the file name and can be omitted from src/facets/BridgeCoreFacet.sol:BridgeCoreFacet
+There is no TAC file. Going to script CertoraProver/certoraBuild.py to main_with_args()
+main build cache key computed based on {'files': ['src/facets/BridgeCoreFacet.sol:BridgeCoreFacet'], 'package_version_for_build_cache': 'certora-cli 8.8.1', 'packages': ['bls-signatures/=lib/bls-signatures/src', 'bls-signatures/src/=lib/bls-signatures/src', 'openzeppelin-contracts/=lib/openzeppelin-contracts/contracts', 'solmate/=lib/solmate/src', 'solmate/src/=lib/solmate/src'], 'packages_path': 'node_modules', 'solc': '/tmp/solc-0.8.19-bin/solc', 'solc_allow_path': '.', 'test_condition': 'True'}
+Creating dir /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config
+In /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/spec/BondRules.spec, found the imports: []
+copying spec file /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/spec/BondRules.spec to /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_56_24_2124850ec6/.certora_sources/.0_BondRules.spec.spec
+writing /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/.certora_internal/26_03_03_17_56_24_2124850ec6/.certora_verify.json
+
+building file src/facets/BridgeCoreFacet.sol
+Running cmd /tmp/solc-0.8.19-bin/solc --version
+stdout, stderr = .certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/version_check_solc.stdout, .certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/version_check_solc.stderr
+Exitcode 0
+Solc run /tmp/solc-0.8.19-bin/solc --version time: 0.0188
+Running cmd /tmp/solc-0.8.19-bin/solc -o ".certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/BridgeCoreFacet.sol_0/" --overwrite --allow-paths ".",.,"lib/bls-signatures/src/","lib/bls-signatures/src/","lib/openzeppelin-contracts/contracts/","lib/solmate/src/","lib/solmate/src/" --standard-json
+stdout, stderr = .certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/BridgeCoreFacet.sol_0.standard.stdout.json, .certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/BridgeCoreFacet.sol_0.standard.stderr.json
+Exitcode 0
+Solc run /tmp/solc-0.8.19-bin/solc -o ".certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/BridgeCoreFacet.sol_0/" --overwrite --allow-paths ".",.,"lib/bls-signatures/src/","lib/bls-signatures/src/","lib/openzeppelin-contracts/contracts/","lib/solmate/src/","lib/solmate/src/" --standard-json time: 0.2481
+reading standard json data from .certora_internal/26_03_03_17_56_24_2124850ec6/.certora_config/BridgeCoreFacet.sol_0.standard.stdout.json
+build failed

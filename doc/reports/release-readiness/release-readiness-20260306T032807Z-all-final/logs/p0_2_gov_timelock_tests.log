@@ -1,0 +1,29 @@
+No files changed, compilation skipped
+2026-03-06T03:28:12.597780Z  WARN evm::traces::external: etherscan config not found
+
+Ran 6 tests for test/attacks/GovernanceConfigTimelock.t.sol:GovernanceConfigTimelockTest
+[PASS] test_attack_admin_direct_setPeerChain_reverts() (gas: 21281)
+[PASS] test_attack_admin_direct_setVerifiers_reverts() (gas: 21633)
+[PASS] test_attack_random_direct_setVaults_reverts() (gas: 23503)
+[PASS] test_defense_timelock_can_setPeerChain() (gas: 45391)
+[PASS] test_defense_timelock_can_setVaults() (gas: 1189428)
+[PASS] test_defense_timelock_can_setVerifiers_and_effective() (gas: 91095)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 5.05ms (699.63µs CPU time)
+
+Ran 4 tests for test/attacks/GovernanceRoleTimelock.t.sol:GovernanceRoleTimelockTest
+[PASS] test_attack_admin_direct_grant_control_role_reverts() (gas: 21482)
+[PASS] test_attack_admin_direct_revoke_control_role_reverts() (gas: 23896)
+[PASS] test_defense_admin_can_manage_non_control_role() (gas: 42829)
+[PASS] test_defense_timelock_can_grant_and_revoke_control_role() (gas: 40536)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.04ms (891.29µs CPU time)
+
+Ran 6 tests for test/attacks/GovernanceParamsTimelock.t.sol:GovernanceParamsTimelockTest
+[PASS] test_attack_admin_direct_setParams_reverts() (gas: 21741)
+[PASS] test_attack_admin_direct_setRelayers_reverts() (gas: 27033)
+[PASS] test_attack_random_setParams_reverts() (gas: 19453)
+[PASS] test_attack_random_setRelayers_reverts() (gas: 24805)
+[PASS] test_defense_timelock_can_setParams() (gas: 38068)
+[PASS] test_defense_timelock_can_setRelayers() (gas: 239443)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 5.06ms (1.44ms CPU time)
+
+Ran 3 test suites in 112.42ms (15.15ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)

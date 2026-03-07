@@ -1,0 +1,457 @@
+# NeutralNet Production Environment
+# 生产环境配置 - 多副本高可用
+version: "3.9"
+
+services:
+  # PostgreSQL Primary
+  postgres-primary:
+    image: postgres:16-alpine
+    container_name: nn-postgres-primary
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_primary_data:/var/lib/postgresql/data
+      - ./deployments/init-scripts/postgres:/docker-entrypoint-initdb.d
+    command: |
+      postgres
+      -c wal_level=replica
+      -c hot_standby=on
+      -c max_wal_senders=10
+      -c max_replication_slots=10
+      -c hot_standby_feedback=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    restart: unless-stopped
+
+  # PostgreSQL Replica
+  postgres-replica:
+    image: postgres:16-alpine
+    container_name: nn-postgres-replica
+    environment:
+      PGUSER: ${DB_USER}
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_replica_data:/var/lib/postgresql/data
+    command: |
+      bash -c "
+      if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
+        pg_basebackup -h postgres-primary -D /var/lib/postgresql/data -U ${DB_USER} -v -P -W;
+        echo \"standby_mode = 'on'\" >> /var/lib/postgresql/data/recovery.conf;
+        echo \"primary_conninfo = 'host=postgres-primary port=5432 user=${DB_USER} password=${DB_PASSWORD}'\" >> /var/lib/postgresql/data/recovery.conf;
+      fi
+      postgres
+      "
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+    restart: unless-stopped
+
+  # Redis Cluster - Node 1 (Master)
+  redis-master:
+    image: redis:7-alpine
+    container_name: nn-redis-master
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_master_data:/data
+    command: |
+      redis-server
+      --appendonly yes
+      --maxmemory 2gb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+    restart: unless-stopped
+
+  # Redis Cluster - Node 2 (Replica)
+  redis-replica:
+    image: redis:7-alpine
+    container_name: nn-redis-replica
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_replica_data:/data
+    command: |
+      redis-server
+      --appendonly yes
+      --maxmemory 2gb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD}
+      --replicaof redis-master 6379
+      --masterauth ${REDIS_PASSWORD}
+    depends_on:
+      - redis-master
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+    restart: unless-stopped
+
+  # Registry Service - Instance 1
+  registry-1:
+    image: ${REGISTRY_IMAGE}:${VERSION}
+    container_name: nn-registry-1
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_NODE_ID=registry-1
+      - NN_DB_HOST=postgres-primary
+      - NN_REDIS_HOST=redis-master
+      - NN_REDIS_PASSWORD=${REDIS_PASSWORD}
+    ports:
+      - "8081:8080"
+      - "9091:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+    networks:
+      - neutralnet-prod
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Registry Service - Instance 2
+  registry-2:
+    image: ${REGISTRY_IMAGE}:${VERSION}
+    container_name: nn-registry-2
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_NODE_ID=registry-2
+      - NN_DB_HOST=postgres-primary
+      - NN_REDIS_HOST=redis-master
+      - NN_REDIS_PASSWORD=${REDIS_PASSWORD}
+    ports:
+      - "8082:8080"
+      - "9092:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+    networks:
+      - neutralnet-prod
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Registry Service - Instance 3
+  registry-3:
+    image: ${REGISTRY_IMAGE}:${VERSION}
+    container_name: nn-registry-3
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_NODE_ID=registry-3
+      - NN_DB_HOST=postgres-primary
+      - NN_REDIS_HOST=redis-master
+      - NN_REDIS_PASSWORD=${REDIS_PASSWORD}
+    ports:
+      - "8083:8080"
+      - "9093:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+    networks:
+      - neutralnet-prod
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Nginx Load Balancer for Registry
+  registry-lb:
+    image: nginx:alpine
+    container_name: nn-registry-lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./deployments/nginx/registry.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - registry-1
+      - registry-2
+      - registry-3
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+  # Gateway Service
+  gateway:
+    image: ${GATEWAY_IMAGE}:${VERSION}
+    container_name: nn-gateway
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_REGISTRY_URL=http://registry-lb:80
+    ports:
+      - "80:8080"
+      - "9094:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Ledger Service - Primary
+  ledger-primary:
+    image: ${LEDGER_IMAGE}:${VERSION}
+    container_name: nn-ledger-primary
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_NODE_ID=ledger-primary
+      - NN_NODE_ROLE=primary
+      - NN_DB_HOST=postgres-primary
+      - NN_REDIS_HOST=redis-master
+      - NN_REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NN_WAL_DIR=/app/wal
+      - NN_SNAPSHOT_DIR=/app/snapshots
+    ports:
+      - "8085:8080"
+      - "9095:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+      - ledger_wal:/app/wal
+      - ledger_snapshots:/app/snapshots
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Ledger Service - Replica
+  ledger-replica:
+    image: ${LEDGER_IMAGE}:${VERSION}
+    container_name: nn-ledger-replica
+    environment:
+      - NN_ENV=production
+      - NN_CONFIG_PATH=/app/config/config.prod.yaml
+      - NN_NODE_ID=ledger-replica
+      - NN_NODE_ROLE=replica
+      - NN_DB_HOST=postgres-replica
+      - NN_REDIS_HOST=redis-master
+      - NN_REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NN_WAL_DIR=/app/wal
+      - NN_SNAPSHOT_DIR=/app/snapshots
+    ports:
+      - "8086:8080"
+      - "9096:9090"
+    volumes:
+      - ./config/config.prod.yaml:/app/config/config.prod.yaml:ro
+      - ledger_replica_wal:/app/wal
+      - ledger_replica_snapshots:/app/snapshots
+    networks:
+      - neutralnet-prod
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus:v2.50.0
+    container_name: nn-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./ops-plane/observability/prometheus.prod.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops-plane/observability/alerting-rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+      - '--alertmanager.url=http://alertmanager:9093'
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+  # AlertManager
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: nn-alertmanager
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./ops-plane/observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+  # Grafana
+  grafana:
+    image: grafana/grafana:10.3.0
+    container_name: nn-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL}
+    volumes:
+      - ./ops-plane/observability/grafana-dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./ops-plane/observability/grafana-datasources.prod.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - grafana_data:/var/lib/grafana
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+  # Node Exporter
+  node-exporter:
+    image: prom/node-exporter:v1.7.0
+    container_name: nn-node-exporter
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.rootfs=/rootfs'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+  # Cadvisor
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: nn-cadvisor
+    ports:
+      - "8088:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    privileged: true
+    networks:
+      - neutralnet-prod
+    restart: unless-stopped
+
+volumes:
+  postgres_primary_data:
+  postgres_replica_data:
+  redis_master_data:
+  redis_replica_data:
+  ledger_wal:
+  ledger_snapshots:
+  ledger_replica_wal:
+  ledger_replica_snapshots:
+  prometheus_data:
+  alertmanager_data:
+  grafana_data:
+
+networks:
+  neutralnet-prod:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

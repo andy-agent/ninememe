@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Security与合规 · NeutralNet</title>
+<link href="../../style.css" rel="stylesheet"/>
+<link href="../../mobile.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="topbar">
+<div class="container">
+<div class="nav">
+<a aria-label="NeutralNet" class="brand" href="/en/">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</a>
+<div aria-label="Primary" class="navlinks" role="navigation">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">Architecture</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">Console</a>
+<a href="components.html">Components</a>
+</div>
+<div class="nav-cta">
+<a class="btn ghost hamburger" href="javascript:void(0)" id="menuBtn">菜单</a>
+<a class="btn ghost" href="/en/docs/">文档</a>
+<a class="btn primary" href="/en/dashboard/">进入控制台</a>
+</div>
+</div>
+<div aria-label="Mobile menu" class="mobileMenu" id="mobileMenu">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">架构</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">控制台</a>
+<a href="components.html">组件库</a>
+<div class="hr"></div>
+<a href="/en/docs/">文档</a>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="pagehead reveal">
+<div class="badge"><i></i> Trust by Design · 可验证履约</div>
+<h1 style="margin-top:10px">安全与合规</h1>
+</div>
+</div>
+<div class="container section">
+<div class="grid two">
+<div class="card reveal">
+<div class="badge"><i></i> Threat Model</div>
+<h3 style="margin-top:10px">我们默认世界是不安全的</h3>
+<p>NeutralNet 把风险分为：网络风险、账号风险、欺诈风险、政策风险、供应链风险。每类风险都对应可执行的控制点与度量指标。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>风险</th><th>控制</th><th>可观测指标</th></tr>
+<tr><td>网络追踪</td><td>多跳 Relay、隧道加密</td><td>可用率 / 丢包率</td></tr>
+<tr><td>滥用/刷量</td><td>经济握手、速率限制</td><td>异常调用比率</td></tr>
+<tr><td>Host 欺诈</td><td>规则哈希承诺、抽检</td><td>违规率 / 罚没</td></tr>
+<tr><td>政策变动</td><td>多主权冗余、快速切换</td><td>切换成功率</td></tr>
+</table>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> Compliance</div>
+<h3 style="margin-top:10px">合规不是页面，是流程</h3>
+<p>你需要把“身份验证、用途限制、日志审计、资金来源”做成产品流程。该 Demo 展示了最小可用的合规页面结构。</p>
+<div class="hr"></div>
+<div class="grid two" style="gap:10px">
+<a class="btn" href="kyc.html">KYC 页面</a>
+<a class="btn ghost" href="legal.html">条款与隐私</a>
+</div>
+<div style="margin-top:12px"><small>提示：真实商用需对接合规供应商（KYC/AML）与风控引擎。</small></div>
+</div>
+</div>
+<div class="grid two" style="margin-top:18px">
+<div class="card reveal">
+<div class="badge"><i></i> Observability</div>
+<h3 style="margin-top:10px">把“服务质量”变成可解释的仪表盘</h3>
+<p>用 SLA 指标把黑箱变成可度量：Availability、P95 Latency、Ban Recovery、Appeal Success 等。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>指标</th><th>当前</th><th>目标</th><th>状态</th></tr>
+<tr><td>Availability</td><td>99.6%</td><td>≥99.5%</td><td><span class="pill ok"><span class="s"></span>On Track</span></td></tr>
+<tr><td>P95 Latency</td><td>780ms</td><td>≤800ms</td><td><span class="pill ok"><span class="s"></span>On Track</span></td></tr>
+<tr><td>Ban Recovery</td><td>36h</td><td>≤48h</td><td><span class="pill ok"><span class="s"></span>On Track</span></td></tr>
+<tr><td>Appeal Success</td><td>58%</td><td>≥60%</td><td><span class="pill warn"><span class="s"></span>Watch</span></td></tr>
+</table>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> Responsible Disclosure</div>
+<h3 style="margin-top:10px">安全需要社区</h3>
+<p>Bug Bounty 是“可持续安全”的关键机制之一：鼓励白帽报告、建立修复节奏与披露标准。</p>
+<div class="hr"></div>
+<div class="grid two" style="gap:10px">
+<a class="btn" href="bug_bounty.html">Bug Bounty</a>
+<a class="btn ghost" href="status.html">系统状态</a>
+</div>
+</div>
+</div>
+</div>
+<div class="container footer">
+<div class="hr"></div>
+<div class="cols">
+<div>
+<div class="brand" style="gap:10px; margin-bottom:10px">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</div>
+<p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+<div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+</div>
+<div>
+<h4>产品</h4>
+<p><a href="/en/architecture/">架构</a></p>
+<p><a href="/en/tokenomics/">经济模型</a></p>
+<p><a href="/en/security/">安全与合规</a></p>
+<p><a href="/en/dashboard/">控制台</a></p>
+</div>
+<div>
+<h4>开发者</h4>
+<p><a href="/en/docs/">文档</a></p>
+<p><a href="components.html">组件库</a></p>
+<p><a href="status.html">系统状态</a></p>
+</div>
+<div>
+<h4>公司</h4>
+<p><a href="about.html">关于</a></p>
+<p><a href="contact.html">联系</a></p>
+<p><a href="legal.html">条款与隐私</a></p>
+</div>
+</div>
+</div>
+<script src="../../app.js"></script>
+</body>
+</html>

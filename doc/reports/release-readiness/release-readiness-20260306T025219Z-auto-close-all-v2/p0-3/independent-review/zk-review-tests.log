@@ -1,0 +1,39 @@
+No files changed, compilation skipped
+2026-03-06T02:53:15.319256Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/ZKRecipientMismatch.t.sol:ZKRecipientMismatchTest
+[PASS] test_attack_zk_recipient_input_mismatch_reverts() (gas: 123016)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.26ms (244.50µs CPU time)
+
+Ran 1 test for test/attacks/ZKRootMismatch.t.sol:ZKRootMismatchTest
+[PASS] test_attack_zk_merkle_root_input_mismatch_reverts() (gas: 122926)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.13ms (140.17µs CPU time)
+
+Ran 1 test for test/attacks/ZKDigestMismatch.t.sol:ZKDigestMismatchTest
+[PASS] test_attack_zk_digest_input_mismatch_reverts() (gas: 122836)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.34ms (304.29µs CPU time)
+
+Ran 1 test for test/attacks/ZKBatchNonceMismatch.t.sol:ZKBatchNonceMismatchTest
+[PASS] test_attack_zk_batch_nonce_input_mismatch_reverts() (gas: 123319)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.52ms (241.96µs CPU time)
+
+Ran 2 tests for test/attacks/ZKBindingReplayAttack.t.sol:ZKBindingReplayAttackTest
+[PASS] test_attack_zk_domain_mismatch_reverts() (gas: 123094)
+[PASS] test_attack_zk_proof_replay_reverts() (gas: 387583)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.17ms (440.79µs CPU time)
+
+Ran 2 tests for test/attacks/ZKAmountTimestampMismatch.t.sol:ZKAmountTimestampMismatchTest
+[PASS] test_attack_zk_amount_input_mismatch_reverts() (gas: 123698)
+[PASS] test_attack_zk_timestamp_input_mismatch_reverts() (gas: 123839)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.73ms (591.67µs CPU time)
+
+Ran 1 test for test/attacks/ZKDomainMismatch.t.sol:ZKDomainMismatchTest
+[PASS] test_attack_zk_domain_input_mismatch_reverts() (gas: 122755)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.59ms (95.25µs CPU time)
+
+Ran 2 tests for test/attacks/ZKChainMismatch.t.sol:ZKChainMismatchTest
+[PASS] test_attack_zk_dest_chain_input_mismatch_reverts() (gas: 123520)
+[PASS] test_attack_zk_source_chain_input_mismatch_reverts() (gas: 123367)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.57ms (368.04µs CPU time)
+
+Ran 8 test suites in 107.13ms (17.32ms CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)

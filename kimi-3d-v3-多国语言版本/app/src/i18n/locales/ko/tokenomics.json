@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "토크노믹스",
+    "title": "듀얼 토큰 경제",
+    "subtitle": "NEUT은 거버넌스와 스테이킹에, NC는 결제와 지불에. NeutralNet 프로토콜을 지탱하는 지속 가능한 경제 모델."
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "거버넌스 및 스테이킹",
+      "features": [
+        "호스트 자격 스테이킹",
+        "거버넌스 투표권",
+        "QoS 우선순위 및 수수료 할인",
+        "프로토콜 성장 가치 포착"
+      ],
+      "price": "가격",
+      "staked": "스테이킹률"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Neutral 크레딧",
+      "features": [
+        "USD 페그 결제 토큰",
+        "양도 불가 크레딧",
+        "오프체인 고빈도 회계",
+        "정기적 네팅 결제"
+      ],
+      "peg": "페그",
+      "circulating": "유통량"
+    }
+  },
+  "flow": {
+    "badge": "경제적 핸드셰이크",
+    "title": "토큰 흐름",
+    "subtitle": "사용자 지불에서 호스트 수익까지의 완전한 경제 사이클",
+    "steps": {
+      "userPayment": {
+        "from": "사용자",
+        "to": "네트워크",
+        "desc": "서비스 지불"
+      },
+      "hostEarnings": {
+        "from": "네트워크",
+        "to": "호스트",
+        "desc": "호스트 수익"
+      },
+      "riskPool": {
+        "from": "네트워크",
+        "to": "리스크 풀",
+        "desc": "보험 기금"
+      },
+      "treasury": {
+        "from": "네트워크",
+        "to": "트레저리",
+        "desc": "프로토콜 수수료"
+      },
+      "burn": {
+        "from": "트레저리",
+        "to": "소각",
+        "desc": "환매 및 소각"
+      }
+    }
+  },
+  "allocation": {
+    "title": "NEUT 배분",
+    "subtitle": "총 공급량: 1억 NEUT 토큰. 장기 베스팅 일정을 가진 이해관계자 간 배분.",
+    "categories": {
+      "mining": "노드 마이닝",
+      "ecosystem": "생태계 기금",
+      "team": "팀",
+      "investors": "투자자",
+      "liquidity": "유동성"
+    },
+    "totalSupply": "총 공급량"
+  },
+  "deflation": {
+    "badge": "디플레이션 메커니즘",
+    "title": "지속 가능한 토큰 경제",
+    "description": "프로토콜 수수료의 30%가 NEUT 토큰 환매 및 소각에 사용되어 네트워크 사용 증가에 따른 디플레이션 압력을 생성합니다.",
+    "burned": "NEUT 소각(24시간)",
+    "features": [
+      "30% 수수료 → 환매 및 소각",
+      "네트워크 활동 기반 동적 공급",
+      "장기 보유자 스테이킹 인센티브",
+      "데스 스파이럴 방지 트레저리 정책"
+    ]
+  }
+}

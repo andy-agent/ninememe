@@ -1,0 +1,336 @@
+{
+  "generatedAt": "2026-03-04T06:32:10.264Z",
+  "cases": [
+    {
+      "id": "C1",
+      "name": "single closure path",
+      "passed": true,
+      "evidence": {
+        "name": "free-user-baseline",
+        "status": "passed",
+        "evidence": {
+          "txHash": "0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043",
+          "blockNumber": 10380773,
+          "selector": "0x197d71e6",
+          "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+          "digestLinked": true,
+          "explorerUrl": "https://sepolia.etherscan.io/tx/0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043"
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "name": "4-round user regression",
+      "passed": true,
+      "evidence": [
+        {
+          "name": "free-user-baseline",
+          "status": "passed",
+          "evidence": {
+            "txHash": "0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043",
+            "blockNumber": 10380773,
+            "selector": "0x197d71e6",
+            "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+            "digestLinked": true,
+            "explorerUrl": "https://sepolia.etherscan.io/tx/0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043"
+          }
+        },
+        {
+          "name": "residential-user",
+          "status": "passed",
+          "evidence": {
+            "txHash": "0x9155bbfcadd2334300c88cd2d884a71b683dad812095ad7e57b55a5b4cd23b33",
+            "blockNumber": 10380774,
+            "selector": "0x197d71e6",
+            "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+            "digestLinked": true,
+            "explorerUrl": "https://sepolia.etherscan.io/tx/0x9155bbfcadd2334300c88cd2d884a71b683dad812095ad7e57b55a5b4cd23b33"
+          }
+        },
+        {
+          "name": "sha-user-fallback-region",
+          "status": "passed",
+          "evidence": {
+            "txHash": "0xe641fca998620786f750ccbe7dccdda9f76e9bd8db14f158709fb84266dfeeee",
+            "blockNumber": 10380775,
+            "selector": "0x197d71e6",
+            "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+            "digestLinked": true,
+            "explorerUrl": "https://sepolia.etherscan.io/tx/0xe641fca998620786f750ccbe7dccdda9f76e9bd8db14f158709fb84266dfeeee"
+          }
+        },
+        {
+          "name": "compat-alias-user",
+          "status": "passed",
+          "evidence": {
+            "txHash": "0x1fce93b87507a90fa4247e22a23dc4060c5c1af54b1d86bcc1e21f94154b11e9",
+            "blockNumber": 10380776,
+            "selector": "0x197d71e6",
+            "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+            "digestLinked": true,
+            "explorerUrl": "https://sepolia.etherscan.io/tx/0x1fce93b87507a90fa4247e22a23dc4060c5c1af54b1d86bcc1e21f94154b11e9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "9-role commercial closure",
+      "passed": true,
+      "evidence": {
+        "roles": [
+          {
+            "role": "Architect",
+            "status": "passed",
+            "evidence": {
+              "healthz": 200,
+              "project": "NeutralNet",
+              "chainEnabled": true,
+              "chainId": 11155111,
+              "frontendRoutesCovered": 17,
+              "fr002DiscoverAlias": true,
+              "fr007EvidenceApis": 7
+            }
+          },
+          {
+            "role": "Security",
+            "status": "passed",
+            "evidence": {
+              "invalidPolicyStatus": 400
+            }
+          },
+          {
+            "role": "Operator",
+            "status": "passed",
+            "evidence": {
+              "policyPatched": true,
+              "policyRestored": true
+            }
+          },
+          {
+            "role": "Developer",
+            "status": "passed",
+            "evidence": {
+              "personaCount": 3,
+              "confirmedAnchors": 3
+            }
+          },
+          {
+            "role": "Support",
+            "status": "passed",
+            "evidence": {
+              "appealId": "8f0d291a-2cfa-4cd0-a4ad-aee298197e3b",
+              "payoutNc": 2
+            }
+          },
+          {
+            "role": "Finance",
+            "status": "passed",
+            "evidence": {
+              "usageNc": 1860,
+              "settledNc": 1860,
+              "riskPoolNc": 76,
+              "beforeRiskPoolNc": 78
+            }
+          },
+          {
+            "role": "Ecosystem",
+            "status": "passed",
+            "evidence": {
+              "protocol": "A2A",
+              "phase": "phase-1-reserved"
+            }
+          },
+          {
+            "role": "Compliance",
+            "status": "passed",
+            "evidence": {
+              "sessionsVerified": 3,
+              "requireChainAnchor": true
+            }
+          },
+          {
+            "role": "Reviewer",
+            "status": "passed",
+            "evidence": {
+              "allRolesCovered": true
+            }
+          }
+        ],
+        "personas": [
+          {
+            "persona": "free-user",
+            "sessionId": "c8dbffa3-5a6d-4961-8bf8-e1e5925c73eb",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x4ebbd9c9bc3695de0744c45a9e9d5ccb3397bd3def88e1149ea1c93b09421074",
+              "blockNumber": 10380778,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x4ebbd9c9bc3695de0744c45a9e9d5ccb3397bd3def88e1149ea1c93b09421074"
+            }
+          },
+          {
+            "persona": "residential-user",
+            "sessionId": "c112c946-0d42-4ae9-8563-6ff515e3d504",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x3e0603595a161baa180ca4b9881a2b91d3d594669f621ffb2fafc55bcadab89b",
+              "blockNumber": 10380779,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x3e0603595a161baa180ca4b9881a2b91d3d594669f621ffb2fafc55bcadab89b"
+            }
+          },
+          {
+            "persona": "sha-user",
+            "sessionId": "a28b14dc-58a2-4040-bf04-c50e358cd3e3",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x0a9b6df25583b391e78c49f798bddd08df7fc20f92bb23d1fb9c888a31e290ad",
+              "blockNumber": 10380780,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x0a9b6df25583b391e78c49f798bddd08df7fc20f92bb23d1fb9c888a31e290ad"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "C4",
+      "name": "ABI consistency (to/selector/topic/digest)",
+      "passed": true,
+      "evidence": {
+        "fourRounds": [
+          {
+            "name": "free-user-baseline",
+            "status": "passed",
+            "evidence": {
+              "txHash": "0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043",
+              "blockNumber": 10380773,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x84f65089d1f99db58d43a274b5c22b92006a2ee3100707058c5f25a06f960043"
+            }
+          },
+          {
+            "name": "residential-user",
+            "status": "passed",
+            "evidence": {
+              "txHash": "0x9155bbfcadd2334300c88cd2d884a71b683dad812095ad7e57b55a5b4cd23b33",
+              "blockNumber": 10380774,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x9155bbfcadd2334300c88cd2d884a71b683dad812095ad7e57b55a5b4cd23b33"
+            }
+          },
+          {
+            "name": "sha-user-fallback-region",
+            "status": "passed",
+            "evidence": {
+              "txHash": "0xe641fca998620786f750ccbe7dccdda9f76e9bd8db14f158709fb84266dfeeee",
+              "blockNumber": 10380775,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0xe641fca998620786f750ccbe7dccdda9f76e9bd8db14f158709fb84266dfeeee"
+            }
+          },
+          {
+            "name": "compat-alias-user",
+            "status": "passed",
+            "evidence": {
+              "txHash": "0x1fce93b87507a90fa4247e22a23dc4060c5c1af54b1d86bcc1e21f94154b11e9",
+              "blockNumber": 10380776,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x1fce93b87507a90fa4247e22a23dc4060c5c1af54b1d86bcc1e21f94154b11e9"
+            }
+          }
+        ],
+        "personas": [
+          {
+            "persona": "free-user",
+            "sessionId": "c8dbffa3-5a6d-4961-8bf8-e1e5925c73eb",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x4ebbd9c9bc3695de0744c45a9e9d5ccb3397bd3def88e1149ea1c93b09421074",
+              "blockNumber": 10380778,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x4ebbd9c9bc3695de0744c45a9e9d5ccb3397bd3def88e1149ea1c93b09421074"
+            }
+          },
+          {
+            "persona": "residential-user",
+            "sessionId": "c112c946-0d42-4ae9-8563-6ff515e3d504",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x3e0603595a161baa180ca4b9881a2b91d3d594669f621ffb2fafc55bcadab89b",
+              "blockNumber": 10380779,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x3e0603595a161baa180ca4b9881a2b91d3d594669f621ffb2fafc55bcadab89b"
+            }
+          },
+          {
+            "persona": "sha-user",
+            "sessionId": "a28b14dc-58a2-4040-bf04-c50e358cd3e3",
+            "anchorStatus": "confirmed",
+            "evidence": {
+              "txHash": "0x0a9b6df25583b391e78c49f798bddd08df7fc20f92bb23d1fb9c888a31e290ad",
+              "blockNumber": 10380780,
+              "selector": "0x197d71e6",
+              "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+              "digestLinked": true,
+              "explorerUrl": "https://sepolia.etherscan.io/tx/0x0a9b6df25583b391e78c49f798bddd08df7fc20f92bb23d1fb9c888a31e290ad"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "C5",
+      "name": "financial reconciliation",
+      "passed": true,
+      "evidence": {
+        "usageNc": 1860,
+        "settledNc": 1860,
+        "riskPoolNc": 76
+      }
+    },
+    {
+      "id": "C6",
+      "name": "failure injection degrade path",
+      "passed": true,
+      "evidence": {
+        "generatedAt": "2026-03-04T06:32:10.136Z",
+        "stage": "failure-injection",
+        "closeChainAnchor": {
+          "status": "failed",
+          "error": "connect ECONNREFUSED 127.0.0.1:9",
+          "txHash": null
+        },
+        "anchorQuery": {
+          "status": "failed",
+          "error": "connect ECONNREFUSED 127.0.0.1:9",
+          "txHash": null
+        }
+      }
+    }
+  ],
+  "sourceReports": {
+    "round4Path": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260304T063028-verify-20260304T063017Z.json",
+    "closurePath": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260304T063118-verify-20260304T063017Z.json",
+    "t7Path": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/verify/20260304T063017Z/t7-failure-injection.json"
+  }
+}

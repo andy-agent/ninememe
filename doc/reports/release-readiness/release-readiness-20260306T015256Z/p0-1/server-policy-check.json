@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-03-06T01:53:00.542Z",
+  "stage": "testing",
+  "checks": {
+    "privateKeyPresent": true,
+    "signerCmdPresent": true,
+    "signerUrlPresent": false,
+    "signerTokenPresent": false,
+    "stageReady": false
+  },
+  "pass": false
+}

@@ -1,0 +1,44 @@
+# NeutralNet Database Configuration
+
+database:
+  # PostgreSQL Configuration
+  postgres:
+    host: ${DB_HOST:-localhost}
+    port: ${DB_PORT:-5432}
+    database: ${DB_NAME:-neutralnet}
+    username: ${DB_USER:-neutralnet}
+    password: ${DB_PASSWORD:-}
+    
+    # Connection Pool Settings
+    pool_size: ${DB_POOL_SIZE:-20}
+    max_overflow: ${DB_MAX_OVERFLOW:-30}
+    pool_pre_ping: true
+    pool_recycle: 3600
+    
+    # SSL Configuration
+    ssl_mode: ${DB_SSL_MODE:-prefer}
+    ssl_cert: ${DB_SSL_CERT:-}
+    ssl_key: ${DB_SSL_KEY:-}
+    ssl_root_cert: ${DB_SSL_ROOT_CERT:-}
+
+  # Redis Configuration
+  redis:
+    host: ${REDIS_HOST:-localhost}
+    port: ${REDIS_PORT:-6379}
+    database: ${REDIS_DB:-0}
+    password: ${REDIS_PASSWORD:-}
+    
+    # Connection Pool Settings
+    max_connections: ${REDIS_MAX_CONNECTIONS:-100}
+    socket_timeout: ${REDIS_SOCKET_TIMEOUT:-5}
+    socket_connect_timeout: ${REDIS_SOCKET_CONNECT_TIMEOUT:-5}
+    
+    # Cluster Configuration (for production)
+    cluster:
+      enabled: ${REDIS_CLUSTER_ENABLED:-false}
+      startup_nodes: ${REDIS_CLUSTER_NODES:-}
+      skip_full_coverage_check: true
+
+  # Connection Strings (for reference)
+  # PostgreSQL: postgresql://user:password@host:port/database
+  # Redis: redis://:password@host:port/database

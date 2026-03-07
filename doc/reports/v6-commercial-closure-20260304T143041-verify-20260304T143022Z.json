@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-03-04T14:30:41.857Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "apiPrefix": "/api",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[configured]",
+  "roleModel": [
+    "Architect",
+    "Developer",
+    "Operator",
+    "Finance",
+    "Support",
+    "Security",
+    "Compliance",
+    "Ecosystem",
+    "Reviewer"
+  ],
+  "results": {
+    "roleChecks": [],
+    "frontendCoverage": [],
+    "backendCoverage": [],
+    "requirementContext": null,
+    "personas": [],
+    "policy": {
+      "original": null,
+      "patched": null,
+      "restored": null
+    },
+    "support": {
+      "appealId": null,
+      "approvedPayoutNc": null
+    },
+    "finance": {
+      "beforeAppeal": null,
+      "summary": null
+    },
+    "ops": {
+      "dashboard": null,
+      "alertsCount": null,
+      "topHosts": []
+    },
+    "ecosystem": {
+      "handshake": null
+    },
+    "security": {
+      "validation400": null
+    }
+  },
+  "error": "f7ec204e-eabc-4b19-b312-54d9e88be3ec: anchor failed: BLOCKCHAIN_DIAMOND_SIGNER_CMD failed: DIAMOND_SIGNER_URL is required"
+}

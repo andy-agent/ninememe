@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "开发文档",
+    "title": "NeutralNet 文档",
+    "subtitle": "将NeutralNet集成到您的应用中所需的一切。SDK、API参考和实践示例。"
+  },
+  "sidebar": {
+    "gettingStarted": "快速开始",
+    "apiReference": "API参考",
+    "sections": {
+      "quickstart": "快速开始",
+      "installation": "安装",
+      "authentication": "认证",
+      "sessions": "会话",
+      "routing": "路由",
+      "errors": "错误处理"
+    },
+    "apiEndpoints": {
+      "sessions": "会话",
+      "endpoints": "端点",
+      "settlements": "结算",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "快速开始",
+    "description": "几分钟内上手NeutralNet。本指南将引导您创建第一个会话并发起第一个API调用。"
+  },
+  "installation": {
+    "title": "安装",
+    "description": "使用您喜欢的包管理器安装NeutralNet SDK：",
+    "terminal": "终端"
+  },
+  "codeExample": {
+    "title": "发起您的第一次调用",
+    "description": "创建会话并发起第一次API调用：",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "nextSteps": {
+    "title": "下一步",
+    "items": [
+      "了解会话生命周期和管理",
+      "探索路由选项和层级选择",
+      "设置Webhooks获取实时更新",
+      "实现错误处理和重试逻辑"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "API端点",
+    "methods": {
+      "createSession": "创建新会话",
+      "getSession": "获取会话详情",
+      "handshake": "完成握手",
+      "call": "发起API调用",
+      "close": "关闭会话"
+    }
+  },
+  "support": {
+    "title": "需要帮助？",
+    "description": "加入我们的开发者社区或联系支持团队。",
+    "discord": "加入Discord",
+    "contact": "联系支持"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-03-03T14:47:07.370Z",
+    "category": "e2e",
+    "action": "4round",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260303T144617-verify-20260303T144607Z.json"
+  },
+  {
+    "at": "2026-03-03T14:47:58.781Z",
+    "category": "e2e",
+    "action": "commercial",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260303T144707-verify-20260303T144607Z.json"
+  },
+  {
+    "at": "2026-03-03T14:48:00.074Z",
+    "category": "e2e",
+    "action": "failure-injection",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/verify/20260303T144607Z/t7-failure-injection.json"
+  },
+  {
+    "at": "2026-03-03T14:48:00.211Z",
+    "category": "e2e",
+    "action": "run",
+    "result": "passed",
+    "detail": "attempt=0"
+  }
+]

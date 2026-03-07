@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Architecture可视化 · NeutralNet</title>
+<link href="../../style.css" rel="stylesheet"/>
+<link href="../../mobile.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="topbar">
+<div class="container">
+<div class="nav">
+<a aria-label="NeutralNet" class="brand" href="/en/">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</a>
+<div aria-label="Primary" class="navlinks" role="navigation">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">Architecture</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">Console</a>
+<a href="components.html">Components</a>
+</div>
+<div class="nav-cta">
+<a class="btn ghost hamburger" href="javascript:void(0)" id="menuBtn">菜单</a>
+<a class="btn ghost" href="/en/docs/">文档</a>
+<a class="btn primary" href="/en/dashboard/">进入控制台</a>
+</div>
+</div>
+<div aria-label="Mobile menu" class="mobileMenu" id="mobileMenu">
+<a href="/en/">首页</a>
+<a href="/en/architecture/">架构</a>
+<a href="/en/tokenomics/">经济模型</a>
+<a href="/en/security/">安全与合规</a>
+<a href="/en/dashboard/">控制台</a>
+<a href="components.html">组件库</a>
+<div class="hr"></div>
+<a href="/en/docs/">文档</a>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="pagehead reveal">
+<div class="badge"><i></i> Relay‑Exit · SHA · 可验证结算</div>
+<h1 style="margin-top:10px">架构可视化</h1>
+</div>
+</div>
+<div class="container section">
+<div class="grid two">
+<div class="card reveal">
+<div class="badge"><i></i> 分层网络</div>
+<h3 style="margin-top:10px">Relay‑Exit 结构：把“网络语义”做成可交换资源</h3>
+<p>Relay 层提供匿名、聚合与弹性路由；Exit 层提供地区化的网络语义（住宅 IP、稳定指纹、行为一致性）。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>层级</th><th>能力</th><th>典型用途</th></tr>
+<tr><td>L0 Relay</td><td>匿名传输、加密隧道、速率限制</td><td>基础访问、无地理强约束场景</td></tr>
+<tr><td>L1 Shared Exit</td><td>共享住宅出口、行为规范化</td><td>轻度地理/风控要求</td></tr>
+<tr><td>L2 Dedicated + SHA</td><td>专属出口 + 真实账号托管</td><td>强地理限制、账号绑定调用</td></tr>
+</table>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> SHA 的边界</div>
+<h3 style="margin-top:10px">主权托管代理：把“账号能力”变成 SLA 资产</h3>
+<p>SHA 在本地主权内完成注册、支付、账号维护；通过规则哈希承诺与审计机制，向 NeutralNet 输出可验证能力。</p>
+<div class="hr"></div>
+<div class="grid two">
+<div>
+<div class="pill ok"><span class="s"></span> 账号可用性</div><br/>
+<div class="pill ok"><span class="s"></span> 申诉闭环</div><br/>
+<div class="pill warn"><span class="s"></span> 风控波动</div>
+</div>
+<div>
+<div class="pill ok"><span class="s"></span> 本地支付</div><br/>
+<div class="pill warn"><span class="s"></span> 政策变化</div><br/>
+<div class="pill bad"><span class="s"></span> 永久封禁</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid two" style="margin-top:18px">
+<div class="card reveal">
+<div class="badge"><i></i> 可视化：一次调用的链路</div>
+<h3 style="margin-top:10px">Discovery → Handshake → Call → Settle</h3>
+<p>把“连接与结算”做成一条可解释路径：先发现端点，再经济握手锁定预算与担保，调用后结算并生成审计记录。</p>
+<div class="hr"></div>
+<div class="code">
+<span class="dim">1)</span> GET /v1/discover?needs_sha=true&amp;sovereignty=US<br/>
+<span class="dim">2)</span> POST /v1/handshake  {"endpoint":"ep-gpt-01","budget":{"NC":20},"stake":{"NEUT":10}}<br/>
+<span class="dim">3)</span> POST /v1/call        {"session":"sess-a1b2","payload":{...}}<br/>
+<span class="dim">4)</span> POST /v1/settle      {"session":"sess-a1b2"}<br/>
+</div>
+</div>
+<div class="card reveal">
+<div class="badge"><i></i> 关键：为什么它可靠</div>
+<h3 style="margin-top:10px">把“不可控风险”拆成可定价、可治理的模块</h3>
+<p>通过预算锁定、担保、风险池、质押惩罚与 SLA 指标，把 Host 的行为与用户的结果对齐；把黑箱系统变成可度量系统。</p>
+<div class="hr"></div>
+<table class="table">
+<tr><th>风险</th><th>机制</th><th>产出</th></tr>
+<tr><td>DoS / 逃逸</td><td>经济握手预算锁定 + 速率限制</td><td>可控成本上限</td></tr>
+<tr><td>封禁</td><td>申诉流程 + 风险池赔付</td><td>恢复时间与赔付标准化</td></tr>
+<tr><td>作弊 Host</td><td>质押惩罚 + 规则哈希承诺</td><td>可验证履约</td></tr>
+</table>
+</div>
+</div>
+</div>
+<div class="container footer">
+<div class="hr"></div>
+<div class="cols">
+<div>
+<div class="brand" style="gap:10px; margin-bottom:10px">
+<span aria-hidden="true" class="logo"></span>
+<span>NeutralNet</span>
+</div>
+<p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+<div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+</div>
+<div>
+<h4>产品</h4>
+<p><a href="/en/architecture/">架构</a></p>
+<p><a href="/en/tokenomics/">经济模型</a></p>
+<p><a href="/en/security/">安全与合规</a></p>
+<p><a href="/en/dashboard/">控制台</a></p>
+</div>
+<div>
+<h4>开发者</h4>
+<p><a href="/en/docs/">文档</a></p>
+<p><a href="components.html">组件库</a></p>
+<p><a href="status.html">系统状态</a></p>
+</div>
+<div>
+<h4>公司</h4>
+<p><a href="about.html">关于</a></p>
+<p><a href="contact.html">联系</a></p>
+<p><a href="legal.html">条款与隐私</a></p>
+</div>
+</div>
+</div>
+<script src="../../app.js"></script>
+</body>
+</html>

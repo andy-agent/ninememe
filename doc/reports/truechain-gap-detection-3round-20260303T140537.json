@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-03-03T14:05:37.870Z",
+  "objective": "3轮缺失检测 + 条件补齐 + 全链路闭环确认",
+  "rounds": {
+    "round1": {
+      "phase": "initial gap detection",
+      "basedOn": [
+        "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260303T132607-abi-truechain-online-v6.json",
+        "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260303T132747-abi-online-commercial-fullscope.json"
+      ],
+      "missingConditionIds": [
+        "C06"
+      ],
+      "notes": [
+        "Round1已完成目标闭环，但缺少“digest链上绑定”与“首事件topic强校验”的结构化断言字段。"
+      ]
+    },
+    "round2": {
+      "phase": "gap fill + re-run",
+      "actions": [
+        "在T3/T9脚本新增 CHAIN_EXPECT_FIRST_TOPIC 校验",
+        "在T3/T9脚本新增 digestLinked 校验（tx.input包含receipt.digest）",
+        "复跑T3四轮与T9商业闭环"
+      ],
+      "basedOn": [
+        "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260303T140210-abi-gapcheck-r2.json",
+        "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260303T140316-abi-gapcheck-r2-commercial.json"
+      ],
+      "passed": true,
+      "evidence": {
+        "digestLinkedAll": true,
+        "firstTopicAll": true,
+        "t3Txs": [
+          "0xa101c38ece82b41a376bcbcf897ee85d337f38d5af69d2089186bcf18d32e777",
+          "0x688594172f2043708b3d52f00689bbcb2c0a9448d02dd594acbd7bf661c4bc9d",
+          "0x6c9bee32c1a56c022bd4e1d05ba4eeba19143cb6925fcc76590c77e6acd14638",
+          "0xb1bbea7fb04b32d89b3f4add487017c276dd55e7e4dd92269fff29bea7b488aa"
+        ],
+        "t9Txs": [
+          "0xe4232357e6f71cdeb2149e6e6315dd2c01c2791f2b4a59a7919b6b79a38fcfa9",
+          "0xa1ddefd802a32b819b0da48da009f5bdf2ff9725c9a7d9c97364931cbb36ed2a",
+          "0x5903b887bbc4da99f666116f57f4b8961a3565797ee66c7a486d9e46688b6c2a"
+        ]
+      }
+    },
+    "round3": {
+      "phase": "final closure detection",
+      "actions": [
+        "复核线上链路状态与合约字节码/selector facet",
+        "补跑T7失败注入验证降级路径"
+      ],
+      "basedOn": [
+        "/Users/cnyirui/git/projects/coin-vpn/doc/reports/t7-failure-injection-20260303T140442Z-gapcheck-r3.json"
+      ],
+      "online": {
+        "deployment": {
+          "chainEnabled": true,
+          "network": "ethereum-sepolia",
+          "contractAddress": "0xa9e445287dce9543221bd9c70a4b008502ed4364",
+          "stage": "testing",
+          "txPublisher": "configured",
+          "rpcReachable": true,
+          "chainId": 11155111,
+          "latestBlock": 10376002,
+          "publisherAddress": "0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F",
+          "lastError": null
+        },
+        "codeBytes": 526,
+        "facetSubmit": "0x114394d5Ab11054FF0f200C3f7C1c08d7ebC1Cf7"
+      },
+      "t7": {
+        "generatedAt": "2026-03-03T14:04:43.317Z",
+        "mode": "bad-rpc-failure-injection-r3",
+        "sessionId": "4a00a682-8ed8-4fdb-ae78-fe766df46c0c",
+        "closeChainAnchor": {
+          "status": "failed",
+          "error": "connect ECONNREFUSED 127.0.0.1:9",
+          "txHash": null
+        },
+        "anchorQuery": {
+          "status": "failed",
+          "error": "connect ECONNREFUSED 127.0.0.1:9",
+          "txHash": null
+        }
+      }
+    }
+  },
+  "maxConditions": [
+    {
+      "id": "C01",
+      "name": "线上链路可用(chainEnabled/rpcReachable/chainId=11155111)"
+    },
+    {
+      "id": "C02",
+      "name": "线上地址是合约地址(eth_getCode!=0x)"
+    },
+    {
+      "id": "C03",
+      "name": "后端使用ABI函数调用(selector=0x197d71e6)"
+    },
+    {
+      "id": "C04",
+      "name": "交易to固定为真实测试网Diamond地址"
+    },
+    {
+      "id": "C05",
+      "name": "receipt status=0x1且存在合约事件日志"
+    },
+    {
+      "id": "C06",
+      "name": "链上input包含audit receipt digest(强绑定)"
+    },
+    {
+      "id": "C07",
+      "name": "事件首topic固定为BatchSubmitted topic"
+    },
+    {
+      "id": "C08",
+      "name": "T3四轮用户回归全通过"
+    },
+    {
+      "id": "C09",
+      "name": "T9商业角色闭环(9角色)全通过"
+    },
+    {
+      "id": "C10",
+      "name": "财务对账usageNc=settledNc"
+    },
+    {
+      "id": "C11",
+      "name": "证据三方一致(records/anchors/receipts)"
+    },
+    {
+      "id": "C12",
+      "name": "异常路径T7失败注入可降级并留痕"
+    }
+  ],
+  "currentConditionsStatus": [
+    {
+      "id": "C01",
+      "name": "线上链路可用(chainEnabled/rpcReachable/chainId=11155111)",
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "name": "线上地址是合约地址(eth_getCode!=0x)",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "name": "后端使用ABI函数调用(selector=0x197d71e6)",
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "name": "交易to固定为真实测试网Diamond地址",
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "name": "receipt status=0x1且存在合约事件日志",
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "name": "链上input包含audit receipt digest(强绑定)",
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "name": "事件首topic固定为BatchSubmitted topic",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "name": "T3四轮用户回归全通过",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "name": "T9商业角色闭环(9角色)全通过",
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "name": "财务对账usageNc=settledNc",
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "name": "证据三方一致(records/anchors/receipts)",
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "name": "异常路径T7失败注入可降级并留痕",
+      "passed": true
+    }
+  ],
+  "missingAfterRound3": [],
+  "conclusion": "ALL_CONDITIONS_MET"
+}

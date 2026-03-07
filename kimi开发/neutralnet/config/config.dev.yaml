@@ -1,0 +1,37 @@
+app:
+  name: neutralnet
+  version: v23.0
+  debug: true
+
+server:
+  host: 0.0.0.0
+  port: 8080
+
+database:
+  url: postgresql+asyncpg://neutralnet:password@localhost:5432/neutralnet_dev
+  pool_size: 10
+  max_overflow: 20
+
+redis:
+  url: redis://localhost:6379/0
+
+economic:
+  min_budget_nc: 10.0
+  pow_difficulty: 4
+  stake_multiplier: 0.1
+  reputation_threshold: 0.5
+
+circuit_breaker:
+  error_rate_l1: 0.05
+  error_rate_l2: 0.15
+  error_rate_l3: 0.30
+  latency_p95_l1_ms: 500
+  latency_p95_l2_ms: 1000
+  latency_p95_l3_ms: 2000
+
+ledger:
+  wal_file: data/ledger_dev.wal
+  snapshot_interval_seconds: 300
+
+appeal:
+  sla_hours: 48

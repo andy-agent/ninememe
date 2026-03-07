@@ -1,0 +1,280 @@
+{
+  "generatedAt": "2026-03-01T04:25:18.686Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "regressionMode": "same-origin",
+  "apiPrefix": "/api",
+  "vpnRoot": "/Users/cnyirui/git/projects/vpn",
+  "nodeSourceFiles": {
+    "uriFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket_node_uri.txt",
+    "confFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket.conf",
+    "deployRecord": "/Users/cnyirui/git/projects/vpn/Direct_REALITY_XrayR_Deployment_Record_2026-02-22.md",
+    "statusPath": "/Users/cnyirui/git/projects/vpn/marzban/status-live.json",
+    "successPath": "/Users/cnyirui/git/projects/vpn/marzban/success_rate.json"
+  },
+  "simulatedHosts": [
+    {
+      "hostSimId": "sim-host-1",
+      "tag": "INS-US-REALITY",
+      "node": {
+        "host": "154.36.173.97",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-2",
+      "tag": "US-DIRECT-REALITY",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-3",
+      "tag": "direct2602280001",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    }
+  ],
+  "websiteChecks": [
+    {
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/dashboard",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/dashboard/projects",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/healthz",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "neutralnet-core status ok",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/project/intro",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "project.name=NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/blockchain/status",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "offchain-ledger-with-onchain-anchor",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/demo/page",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "name": "free-user-baseline",
+      "status": "passed",
+      "startedAt": "2026-03-01T04:25:12.735Z",
+      "endedAt": "2026-03-01T04:25:14.267Z",
+      "detail": {
+        "round": "free-user-baseline",
+        "clientId": "reg-user-free-20260301T042510",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-free-20260301T042510",
+          "walletId": "wallet-reg-user-free-20260301T042510",
+          "tier": "free",
+          "riskLevel": "low",
+          "regionPreference": "us-east",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000017,
+          "txHash": "0x0575d992acce01717a63900e138bd43c8532791b1b5760c5ba02feee283aab67",
+          "anchorTag": "sim-anchor-1"
+        },
+        "requestedNeeds": {
+          "residential": false,
+          "sha": false
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "9c81bbfc-b4c8-4522-9acd-fe0d78af090d",
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "residential-user",
+      "status": "passed",
+      "startedAt": "2026-03-01T04:25:14.268Z",
+      "endedAt": "2026-03-01T04:25:15.741Z",
+      "detail": {
+        "round": "residential-user",
+        "clientId": "reg-user-resi-20260301T042510",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-resi-20260301T042510",
+          "walletId": "wallet-reg-user-resi-20260301T042510",
+          "tier": "residential",
+          "riskLevel": "medium",
+          "regionPreference": "us-west",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000034,
+          "txHash": "0x19e054dacf95132449cb7e06bde308cd25464479dd1a25e9f9c9e8072352f922",
+          "anchorTag": "sim-anchor-2"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": false
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "cd8cfdff-275c-418d-a8b8-1bd4fef143a1",
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "sha-user-fallback-region",
+      "status": "passed",
+      "startedAt": "2026-03-01T04:25:15.741Z",
+      "endedAt": "2026-03-01T04:25:17.214Z",
+      "detail": {
+        "round": "sha-user-fallback-region",
+        "clientId": "reg-user-sha-20260301T042510",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-sha-20260301T042510",
+          "walletId": "wallet-reg-user-sha-20260301T042510",
+          "tier": "sha",
+          "riskLevel": "high",
+          "regionPreference": "ap-south",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000051,
+          "txHash": "0xf01c797b5de0ffe3e81bf350030154bafda7a3efa46a466db7d0263e7235db4d",
+          "anchorTag": "sim-anchor-3"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": true
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "46cabd5a-7bf3-4dc6-928d-d9b394e2cd05",
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "compat-alias-user",
+      "status": "passed",
+      "startedAt": "2026-03-01T04:25:17.214Z",
+      "endedAt": "2026-03-01T04:25:18.686Z",
+      "detail": {
+        "round": "compat-alias-user",
+        "clientId": "reg-user-alias-20260301T042510",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-alias-20260301T042510",
+          "walletId": "wallet-reg-user-alias-20260301T042510",
+          "tier": "enterprise",
+          "riskLevel": "medium",
+          "regionPreference": "eu-central",
+          "budgetPlanNc": 240
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000068,
+          "txHash": "0xeedb2390eaf931184fd892f51612b02bf4190434ef2bf65aa488280b144b4549",
+          "anchorTag": "sim-anchor-4"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": true
+        },
+        "handshakeQuota": 24,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "f48f722d-1d40-46c8-8fe1-658bbed78bfe",
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    }
+  ],
+  "summary": {
+    "totalRounds": 4,
+    "passedRounds": 4,
+    "failedRounds": 0,
+    "websiteChecksPassed": true
+  }
+}

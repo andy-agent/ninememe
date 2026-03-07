@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "ホストになる",
+    "title": "リソースを共有してNEUTを獲得",
+    "subtitle": "未使用の帯域幅とローカルAIアカウントを受動的な収入に変えましょう。ホストノードはNeutralNetインフラを支え、報酬を獲得します。",
+    "cta_primary": "今すぐ申請",
+    "cta_secondary": "要件を確認"
+  },
+  "stats": {
+    "earnings": "月間収益",
+    "hosts": "アクティブホスト",
+    "uptime": "平均稼働率",
+    "countries": "カバー国"
+  },
+  "howItWorks": {
+    "title": "仕組み",
+    "subtitle": "収益を始める3つの簡単なステップ",
+    "steps": {
+      "install": {
+        "title": "インストール",
+        "desc": "デバイスにNeutralNet Hostソフトウェアをダウンロードしてインストール"
+      },
+      "configure": {
+        "title": "設定",
+        "desc": "ノードパラメータを設定し、アカウントを接続"
+      },
+      "earn": {
+        "title": "獲得",
+        "desc": "ノードがリクエストを処理する際にNEUTトークンの獲得を開始"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "収益計算機",
+    "title": "収益を見積もる",
+    "description": "スライダーを調整して、帯域幅と稼働時間コミットメントに基づく潜在的な月間収益を確認。",
+    "bandwidth": "アップロード帯域",
+    "uptime": "稼働時間コミットメント",
+    "estimated": "推定月間収益",
+    "bonus": "+ NEUT報酬",
+    "breakdown": {
+      "bandwidth": "帯域幅",
+      "hosting": "アカウントホスティング",
+      "appeals": "アピールサービス"
+    }
+  },
+  "requirements": {
+    "title": "ホスト要件",
+    "subtitle": "NeutralNetノードを実行する最低スペック",
+    "items": {
+      "upload": {
+        "label": "アップロード速度",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "ダウンロード速度",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "稼働時間",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "固定IP",
+        "value": "推奨"
+      }
+    }
+  },
+  "protection": {
+    "badge": "リスク保護",
+    "title": "Iron Dome 2.0で保護",
+    "description": "あなたのノードは多層防御システムによって保護されています。悪意のあるトラフィックをフィルタリングし、IPレピュテーションを管理し、リスクプールを通じて保険カバレッジを提供します。",
+    "features": [
+      "自動脅威検出とブロック",
+      "IPレピュテーション管理",
+      "法的責任保護",
+      "リスクプール保険カバレッジ"
+    ]
+  },
+  "cta": {
+    "title": "ホストになる準備はできましたか？",
+    "description": "1,247人以上のホストに参加して、越境AIインフラを支えながらNEUTを獲得。",
+    "button": "ホストに申請"
+  }
+}

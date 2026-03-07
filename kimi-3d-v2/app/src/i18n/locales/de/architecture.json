@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "Systemdesign",
+    "title": "Geschichtete Netzwerkarchitektur",
+    "subtitle": "Dreischichtiges Routing-System für Skalierbarkeit, Sicherheit und Souveränität. Von Hochgeschwindigkeits-Backbone-Relays bis zu dedizierten Host-Agenten."
+  },
+  "layers": {
+    "title": "Netzwerkebenen",
+    "l0": {
+      "name": "Relay-Ebene (L0)",
+      "description": "Hochdurchsatz-Backbone-Infrastruktur",
+      "features": [
+        "Unternehmensgrade Rechenzentrums-Knoten",
+        "Verschlüsselte Transportprotokolle",
+        "Verbindungspooling und Multiplexing",
+        "DDoS-Abmilderung und Ratenbegrenzung"
+      ],
+      "specs": {
+        "nodes": "Knoten",
+        "latency": "Durchschnittliche Latenz",
+        "throughput": "Durchsatz"
+      }
+    },
+    "l1": {
+      "name": "Exit-Ebene (L1)",
+      "description": "Verteilte Exit-Punkte",
+      "features": [
+        "Residentielle IP-Adresspools",
+        "Geteilte Exit-Infrastruktur",
+        "Reputationsüberwachungssystem",
+        "Dynamische Kühlmechanismen"
+      ],
+      "specs": {
+        "nodes": "Knoten",
+        "latency": "Durchschnittliche Latenz",
+        "coverage": "Abdeckung"
+      }
+    },
+    "l2": {
+      "name": "SHA-Ebene (L2)",
+      "description": "Dedizierte souveräne Hosts",
+      "features": [
+        "Private Wohnverbindungen",
+        "Von Menschen verifizierte Host-Betreiber",
+        "Kontoverwaltungsdienste",
+        "Garantierte SLA-Verfügbarkeit"
+      ],
+      "specs": {
+        "nodes": "Knoten",
+        "latency": "Durchschnittliche Latenz",
+        "sla": "SLA-Verfügbarkeit"
+      }
+    }
+  },
+  "flow": {
+    "title": "Anforderungs-Lebenszyklus",
+    "subtitle": "Von der anfänglichen Entdeckung bis zur endgültigen Abwicklung—wie Anforderungen durch das Netzwerk fließen",
+    "steps": {
+      "discovery": {
+        "title": "Entdeckung",
+        "desc": "Verfügbare Endpunkte abfragen"
+      },
+      "handshake": {
+        "title": "Handshake",
+        "desc": "Budget und Stake sperren"
+      },
+      "routing": {
+        "title": "Routing",
+        "desc": "Optimalen Pfad auswählen"
+      },
+      "execution": {
+        "title": "Ausführung",
+        "desc": "Über SHA-Knoten verarbeiten"
+      },
+      "settlement": {
+        "title": "Abwicklung",
+        "desc": "NC und Quittung übertragen"
+      }
+    }
+  },
+  "sha": {
+    "badge": "Souveräner Host-Agent",
+    "title": "Von Menschen Gehostete AI-Ausführung",
+    "description": "SHA ist die zentrale Innovation von NeutralNet. Menschliche Hosts liefern die physischen Welt-Anmeldeinformationen, die AI-Agenten nicht haben—lokale Telefonnummern, Bankkonten und Wohn-IP-Adressen.",
+    "features": [
+      "Lokales AI-Service-Kontomanagement",
+      "Zahlungsabwicklung und Aufladung",
+      "Berufungs- und Wiederherstellungshilfe",
+      "Garantierte SLA-Verfügbarkeit"
+    ],
+    "nodeLabel": "Host-Knoten",
+    "nodeDesc": "Wohn-IP + Lokales Konto"
+  },
+  "routing": {
+    "title": "Explizite Ebenen-Routing",
+    "subtitle": "Vom SDK deklarierte Routing-Anforderungen—kein Sniffing, kein Raten. Vollständig auditierbar und datenschutzfreundlich.",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

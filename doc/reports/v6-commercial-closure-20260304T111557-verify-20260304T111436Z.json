@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-03-04T11:15:57.430Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "apiPrefix": "/api",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[configured]",
+  "roleModel": [
+    "Architect",
+    "Developer",
+    "Operator",
+    "Finance",
+    "Support",
+    "Security",
+    "Compliance",
+    "Ecosystem",
+    "Reviewer"
+  ],
+  "results": {
+    "roleChecks": [],
+    "frontendCoverage": [],
+    "backendCoverage": [],
+    "requirementContext": null,
+    "personas": [],
+    "policy": {
+      "original": null,
+      "patched": null,
+      "restored": null
+    },
+    "support": {
+      "appealId": null,
+      "approvedPayoutNc": null
+    },
+    "finance": {
+      "beforeAppeal": null,
+      "summary": null
+    },
+    "ops": {
+      "dashboard": null,
+      "alertsCount": null,
+      "topHosts": []
+    },
+    "ecosystem": {
+      "handshake": null
+    },
+    "security": {
+      "validation400": null
+    }
+  },
+  "error": "307f6201-4b88-45ac-bb8f-26e0c39196be: anchor failed: execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x8baa579f\", reason=null, transaction={ \"data\": \"0x197d71e60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000fd51900214c86dc2420000006400aa36a700000000000000000000000059d47a5058e95281947d3dcad7c83e6c11faac2f00000000000000000000000062f0ef822f886edee4f67f798aed0a4b2480209900000000000000000000000000000000000000000000000000000000000000006c574e0753aaa52618cc83193ce5d1f63a3abae342914cc8c858b35e0520c2880000000069a814734200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101000000000000000000000000000000000000000000000000000000000000000000000199000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"from\": \"0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F\", \"to\": \"0xA65bB1b4De17F1abafd67CADF298809f6c05fcb7\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)"
+}

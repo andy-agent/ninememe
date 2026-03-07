@@ -1,0 +1,346 @@
+{
+  "generatedAt": "2026-03-04T10:31:05.058Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "regressionMode": "same-origin",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[configured]",
+  "apiPrefix": "/api",
+  "vpnRoot": "/Users/cnyirui/git/projects/vpn",
+  "nodeSourceFiles": {
+    "uriFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket_node_uri.txt",
+    "confFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket.conf",
+    "deployRecord": "/Users/cnyirui/git/projects/vpn/Direct_REALITY_XrayR_Deployment_Record_2026-02-22.md",
+    "statusPath": "/Users/cnyirui/git/projects/vpn/marzban/status-live.json",
+    "successPath": "/Users/cnyirui/git/projects/vpn/marzban/success_rate.json"
+  },
+  "simulatedHosts": [
+    {
+      "hostSimId": "sim-host-1",
+      "tag": "INS-US-REALITY",
+      "node": {
+        "host": "154.36.173.97",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-2",
+      "tag": "US-DIRECT-REALITY",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-3",
+      "tag": "direct2602280001",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    }
+  ],
+  "websiteChecks": [
+    {
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/dashboard",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/dashboard/projects",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/healthz",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "neutralnet-core status ok",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/project/intro",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "project.name=NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/blockchain/status",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "offchain-ledger-with-onchain-anchor",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/demo/page",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "name": "free-user-baseline",
+      "status": "passed",
+      "startedAt": "2026-03-04T10:30:18.393Z",
+      "endedAt": "2026-03-04T10:30:32.046Z",
+      "detail": {
+        "round": "free-user-baseline",
+        "clientId": "reg-user-free-20260304T103015",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-free-20260304T103015",
+          "walletId": "wallet-reg-user-free-20260304T103015",
+          "tier": "free",
+          "riskLevel": "low",
+          "regionPreference": "us-east",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000017,
+          "txHash": "0x1935626ba3c9ddc9651e3a5c14a974ed927108fa73dfd6a1c7dba71899b0412d",
+          "anchorTag": "sim-anchor-1"
+        },
+        "requestedNeeds": {
+          "residential": false,
+          "sha": false
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "d658df2b-e290-4e76-bd80-bc53d196863c",
+        "chainAnchorStatus": "confirmed",
+        "chainAnchorTxHash": "0x1baa9cfc965c533a22bec78980cf2f03df34335b0b61558b0c7426bb0b34ec4e",
+        "chainAnchorBlockNumber": 10381932,
+        "chainAnchorChainId": 11155111,
+        "rpcReceipt": {
+          "statusHex": "0x1",
+          "blockNumberHex": "0x9e6a6c",
+          "transactionIndexHex": "0x98",
+          "to": "0xa9e445287dce9543221bd9c70a4b008502ed4364",
+          "inputSelector": "0x197d71e6",
+          "inputBytes": 484,
+          "logsCount": 2,
+          "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+          "digestLinked": true,
+          "toCodeHex": "0x60806040526004361015610015575b366100f057005b6000803560e01c6301ffc9a71461002c575061000e565b346100ed5760207ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3601126100ed57600435907fffffffff00000000000000000000000000000000000000000000000000000000821682036100ed57602060ff6100e1847fffffffff00000000000000000000000000000000000000000000000000000000166000527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131f602052604060002090565b54166040519015158152f35b80fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000081351681527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131c60205273ffffffffffffffffffffffffffffffffffffffff604082205416801561017a57818091368280378136915af43d82803e15610176573d90f35b3d90fd5b60646040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602060248201527f4469616d6f6e643a2046756e6374696f6e20646f6573206e6f742065786973746044820152fdfea26469706673582212202ee29ceb9e7973319b9e6820b6f0d7d891299c4f5064798dc90f24ec5c62531e64736f6c63430008130033"
+        },
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "residential-user",
+      "status": "passed",
+      "startedAt": "2026-03-04T10:30:32.047Z",
+      "endedAt": "2026-03-04T10:30:40.235Z",
+      "detail": {
+        "round": "residential-user",
+        "clientId": "reg-user-resi-20260304T103015",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-resi-20260304T103015",
+          "walletId": "wallet-reg-user-resi-20260304T103015",
+          "tier": "residential",
+          "riskLevel": "medium",
+          "regionPreference": "us-west",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000034,
+          "txHash": "0x5dd8d4dcad56a1016fea6a6dac89f9d01512ed8bd7052d04b8e5045f13e82168",
+          "anchorTag": "sim-anchor-2"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": false
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "92536117-067e-4eb9-9ca0-ec9e6195d0b6",
+        "chainAnchorStatus": "confirmed",
+        "chainAnchorTxHash": "0xa7ec55fa9bd73dd4499db3854a816c5818ac2ca7a7ecfb80f81d88717c571bc9",
+        "chainAnchorBlockNumber": 10381933,
+        "chainAnchorChainId": 11155111,
+        "rpcReceipt": {
+          "statusHex": "0x1",
+          "blockNumberHex": "0x9e6a6d",
+          "transactionIndexHex": "0x77",
+          "to": "0xa9e445287dce9543221bd9c70a4b008502ed4364",
+          "inputSelector": "0x197d71e6",
+          "inputBytes": 484,
+          "logsCount": 2,
+          "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+          "digestLinked": true,
+          "toCodeHex": "0x60806040526004361015610015575b366100f057005b6000803560e01c6301ffc9a71461002c575061000e565b346100ed5760207ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3601126100ed57600435907fffffffff00000000000000000000000000000000000000000000000000000000821682036100ed57602060ff6100e1847fffffffff00000000000000000000000000000000000000000000000000000000166000527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131f602052604060002090565b54166040519015158152f35b80fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000081351681527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131c60205273ffffffffffffffffffffffffffffffffffffffff604082205416801561017a57818091368280378136915af43d82803e15610176573d90f35b3d90fd5b60646040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602060248201527f4469616d6f6e643a2046756e6374696f6e20646f6573206e6f742065786973746044820152fdfea26469706673582212202ee29ceb9e7973319b9e6820b6f0d7d891299c4f5064798dc90f24ec5c62531e64736f6c63430008130033"
+        },
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "sha-user-fallback-region",
+      "status": "passed",
+      "startedAt": "2026-03-04T10:30:40.236Z",
+      "endedAt": "2026-03-04T10:30:52.822Z",
+      "detail": {
+        "round": "sha-user-fallback-region",
+        "clientId": "reg-user-sha-20260304T103015",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-sha-20260304T103015",
+          "walletId": "wallet-reg-user-sha-20260304T103015",
+          "tier": "sha",
+          "riskLevel": "high",
+          "regionPreference": "ap-south",
+          "budgetPlanNc": 120
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000051,
+          "txHash": "0x1821d4fbf2aaa9adb647f6b752033881c3195ea4247bd322a8c808bd6068f2dd",
+          "anchorTag": "sim-anchor-3"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": true
+        },
+        "handshakeQuota": 12,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "18dbe250-fe9f-4a14-af41-e7f62690d776",
+        "chainAnchorStatus": "confirmed",
+        "chainAnchorTxHash": "0x12c807e543f76e8ff4bbc5b4935ccfe9be22528dbc5673461e0243a6abb63551",
+        "chainAnchorBlockNumber": 10381934,
+        "chainAnchorChainId": 11155111,
+        "rpcReceipt": {
+          "statusHex": "0x1",
+          "blockNumberHex": "0x9e6a6e",
+          "transactionIndexHex": "0x43",
+          "to": "0xa9e445287dce9543221bd9c70a4b008502ed4364",
+          "inputSelector": "0x197d71e6",
+          "inputBytes": 484,
+          "logsCount": 2,
+          "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+          "digestLinked": true,
+          "toCodeHex": "0x60806040526004361015610015575b366100f057005b6000803560e01c6301ffc9a71461002c575061000e565b346100ed5760207ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3601126100ed57600435907fffffffff00000000000000000000000000000000000000000000000000000000821682036100ed57602060ff6100e1847fffffffff00000000000000000000000000000000000000000000000000000000166000527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131f602052604060002090565b54166040519015158152f35b80fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000081351681527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131c60205273ffffffffffffffffffffffffffffffffffffffff604082205416801561017a57818091368280378136915af43d82803e15610176573d90f35b3d90fd5b60646040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602060248201527f4469616d6f6e643a2046756e6374696f6e20646f6573206e6f742065786973746044820152fdfea26469706673582212202ee29ceb9e7973319b9e6820b6f0d7d891299c4f5064798dc90f24ec5c62531e64736f6c63430008130033"
+        },
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "compat-alias-user",
+      "status": "passed",
+      "startedAt": "2026-03-04T10:30:52.823Z",
+      "endedAt": "2026-03-04T10:31:05.058Z",
+      "detail": {
+        "round": "compat-alias-user",
+        "clientId": "reg-user-alias-20260304T103015",
+        "selectedHostId": "host-us-east-1",
+        "simulatedUser": {
+          "id": "reg-user-alias-20260304T103015",
+          "walletId": "wallet-reg-user-alias-20260304T103015",
+          "tier": "enterprise",
+          "riskLevel": "medium",
+          "regionPreference": "eu-central",
+          "budgetPlanNc": 240
+        },
+        "simulatedBlock": {
+          "chain": "neutralnet-offchain-anchor",
+          "blockHeight": 2000068,
+          "txHash": "0x8221e4d12104d8b64959764d11a70e2061a1bdc0ee63406128f8fa491778d1a1",
+          "anchorTag": "sim-anchor-4"
+        },
+        "requestedNeeds": {
+          "residential": true,
+          "sha": true
+        },
+        "handshakeQuota": 24,
+        "invokeUsedNc": 20,
+        "closeReceiptId": "cb890eab-5852-419f-ae44-f31bdd37238b",
+        "chainAnchorStatus": "confirmed",
+        "chainAnchorTxHash": "0xc20f376ce14da9b5fdf42e31f2bb868261bca162f0c5bfca4005d76a551fcbad",
+        "chainAnchorBlockNumber": 10381935,
+        "chainAnchorChainId": 11155111,
+        "rpcReceipt": {
+          "statusHex": "0x1",
+          "blockNumberHex": "0x9e6a6f",
+          "transactionIndexHex": "0x74",
+          "to": "0xa9e445287dce9543221bd9c70a4b008502ed4364",
+          "inputSelector": "0x197d71e6",
+          "inputBytes": 484,
+          "logsCount": 2,
+          "firstTopic": "0x1ee8bdf5e1f0b0883efd7b3aa8355b2d0ff9d3d17a9fe1da7f450388cbc4d826",
+          "digestLinked": true,
+          "toCodeHex": "0x60806040526004361015610015575b366100f057005b6000803560e01c6301ffc9a71461002c575061000e565b346100ed5760207ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3601126100ed57600435907fffffffff00000000000000000000000000000000000000000000000000000000821682036100ed57602060ff6100e1847fffffffff00000000000000000000000000000000000000000000000000000000166000527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131f602052604060002090565b54166040519015158152f35b80fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000081351681527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131c60205273ffffffffffffffffffffffffffffffffffffffff604082205416801561017a57818091368280378136915af43d82803e15610176573d90f35b3d90fd5b60646040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602060248201527f4469616d6f6e643a2046756e6374696f6e20646f6573206e6f742065786973746044820152fdfea26469706673582212202ee29ceb9e7973319b9e6820b6f0d7d891299c4f5064798dc90f24ec5c62531e64736f6c63430008130033"
+        },
+        "settledSessions": 1,
+        "ledgerEntries": 2,
+        "recordEntries": 2,
+        "receiptEntries": 1
+      }
+    }
+  ],
+  "summary": {
+    "totalRounds": 4,
+    "passedRounds": 4,
+    "failedRounds": 0,
+    "websiteChecksPassed": true
+  }
+}

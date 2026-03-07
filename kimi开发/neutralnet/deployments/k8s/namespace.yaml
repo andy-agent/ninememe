@@ -1,0 +1,9 @@
+# NeutralNet Kubernetes Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: neutralnet
+  labels:
+    name: neutralnet
+    environment: production
+    istio-injection: enabled

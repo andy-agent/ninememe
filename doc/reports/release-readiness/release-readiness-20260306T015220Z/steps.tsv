@@ -1,0 +1,5 @@
+p0_1_vitest	PASS	0	1	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/logs/p0_1_vitest.log
+p0_1_typecheck	PASS	0	0	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/logs/p0_1_typecheck.log
+p0_1_policy_static_check	PASS	0	0	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/logs/p0_1_policy_static_check.log
+p0_1_server_env_probe	PASS	0	2	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/logs/p0_1_server_env_probe.log
+p0_1_server_policy_check	FAIL	7	0	/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015220Z/logs/p0_1_server_policy_check.log

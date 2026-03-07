@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-03-04T06:29:44Z",
+  "contract": "0xced4c7f02c234f0f7e830fc2cd388be43ef55eb6",
+  "chainId": "11155111",
+  "latestBlock": 10380767,
+  "codePresent": true,
+  "selectorRouting": {
+    "submitBatchWithZk": {
+      "selector": "0x197d71e6",
+      "facet": "0x98C58D988bec006056616F0fc3810ad1f11a311c"
+    },
+    "submitBatch": {
+      "selector": "0xfe6d77ca",
+      "facet": "0x0000000000000000000000000000000000000000"
+    },
+    "diamondCut": {
+      "selector": "0x1f931c1c",
+      "facet": "0x474487a6A809E5bb11bd5f9F00A07805099eEE8d"
+    },
+    "emergencyPause": {
+      "selector": "0xb80f11d8",
+      "facet": "0x0000000000000000000000000000000000000000"
+    }
+  },
+  "governance": {
+    "ownerRaw": "0x56F7924e04C21ff2f076fA6513809B8979797a2D",
+    "upgradeControllerRaw": "0x3631bF095F1dc07e2f2C903E396e425434199C88",
+    "pausedRaw": "false"
+  },
+  "vaultsRaw": "0x91e008cC1A147Da90c164c0952AB5c3210Aa9F18\n0x72BbA9f57FB7df06585C9E7b3AC84c1a68360FFb",
+  "paramsRaw": "3\n60\n600\n0"
+}

@@ -1,0 +1,19 @@
+[2026-03-03 18:03:30.05] Compiling `contracts/echidna/BridgeCoreEchidna.sol`... WARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.
+Done! (0.402509s)
+Analyzing contract: /Users/cnyirui/git/projects/coin-vpn/智能合约/evm/contracts/echidna/BridgeCoreEchidna.sol:BridgeCoreEchidna
+[2026-03-03 18:03:30.60] [Worker 1] New coverage: 227 instr, 2 contracts, 1 seqs in corpus
+[2026-03-03 18:03:30.62] [Worker 3] New coverage: 227 instr, 2 contracts, 2 seqs in corpus
+[2026-03-03 18:03:30.77] [Worker 1] Test limit reached. Stopping.
+[2026-03-03 18:03:30.77] [Worker 2] Test limit reached. Stopping.
+[2026-03-03 18:03:30.79] [Worker 0] Test limit reached. Stopping.
+[2026-03-03 18:03:30.79] [Worker 3] Test limit reached. Stopping.
+[2026-03-03 18:03:30.79] [status] tests: 0/2, fuzzing: 2020/2000, values: [], cov: 227, corpus: 2, gas/s: 0
+echidna_nonce_unset_by_default: passing
+echidna_message_len_constant: passing
+
+Unique instructions: 227
+Unique codehashes: 2
+Corpus size: 2
+Seed: 3597954583749262327
+Total calls: 2020
+

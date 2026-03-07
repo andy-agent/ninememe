@@ -1,0 +1,7 @@
+[2026-03-03 17:42:13.46] Compiling `test/echidna/BondEchidna.sol`... Done! (3.647672s)
+Analyzing contract: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm/test/echidna/BondEchidna.sol:BondEchidna
+echidna: Test "echidna_bond_not_below_min" has arguments, aborting
+HasCallStack backtrace:
+  bracket, called at lib/System/IO/Utf8.hs:154:24 in with-utf8-1.1.0.0-8Li4G7fHD0tGS2V01dfxs6:System.IO.Utf8
+
+

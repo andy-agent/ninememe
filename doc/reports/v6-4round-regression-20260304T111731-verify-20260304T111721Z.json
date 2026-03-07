@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-03-04T11:17:38.257Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "regressionMode": "same-origin",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[configured]",
+  "apiPrefix": "/api",
+  "vpnRoot": "/Users/cnyirui/git/projects/vpn",
+  "nodeSourceFiles": {
+    "uriFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket_node_uri.txt",
+    "confFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket.conf",
+    "deployRecord": "/Users/cnyirui/git/projects/vpn/Direct_REALITY_XrayR_Deployment_Record_2026-02-22.md",
+    "statusPath": "/Users/cnyirui/git/projects/vpn/marzban/status-live.json",
+    "successPath": "/Users/cnyirui/git/projects/vpn/marzban/success_rate.json"
+  },
+  "simulatedHosts": [
+    {
+      "hostSimId": "sim-host-1",
+      "tag": "INS-US-REALITY",
+      "node": {
+        "host": "154.36.173.97",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-2",
+      "tag": "US-DIRECT-REALITY",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-3",
+      "tag": "direct2602280001",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    }
+  ],
+  "websiteChecks": [
+    {
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/dashboard",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/dashboard/projects",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/healthz",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "neutralnet-core status ok",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/project/intro",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "project.name=NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/blockchain/status",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "offchain-ledger-with-onchain-anchor",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/demo/page",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "name": "free-user-baseline",
+      "status": "failed",
+      "startedAt": "2026-03-04T11:17:33.712Z",
+      "endedAt": "2026-03-04T11:17:34.862Z",
+      "error": "fecc61e3-1c3f-47e4-b34f-f4ad8b7bcd3f: anchor failed: execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x8baa579f\", reason=null, transaction={ \"data\": \"0x197d71e60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000fd547287743a0b630a0000006400aa36a700000000000000000000000059d47a5058e95281947d3dcad7c83e6c11faac2f00000000000000000000000062f0ef822f886edee4f67f798aed0a4b248020990000000000000000000000000000000000000000000000000000000000000000b00a17f7a92c050aa8f774da54c80d7ca2178a6d46757f134b4f5c6acd3c98070000000069a814ce4200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101000000000000000000000000000000000000000000000000000000000000000000000199000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"from\": \"0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F\", \"to\": \"0xA65bB1b4De17F1abafd67CADF298809f6c05fcb7\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)"
+    },
+    {
+      "id": 2,
+      "name": "residential-user",
+      "status": "failed",
+      "startedAt": "2026-03-04T11:17:34.862Z",
+      "endedAt": "2026-03-04T11:17:36.018Z",
+      "error": "cab824ee-4c70-4ed5-af1b-d0e6cf4bf805: anchor failed: execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x8baa579f\", reason=null, transaction={ \"data\": \"0x197d71e60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000fd6a10345a33efa7ed0000006400aa36a700000000000000000000000059d47a5058e95281947d3dcad7c83e6c11faac2f00000000000000000000000062f0ef822f886edee4f67f798aed0a4b248020990000000000000000000000000000000000000000000000000000000000000000fba4e3f1624bc2e5a810002b686fed28db629b1f3f6b117e680943006f75b33b0000000069a814cf4200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101000000000000000000000000000000000000000000000000000000000000000000000199000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"from\": \"0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F\", \"to\": \"0xA65bB1b4De17F1abafd67CADF298809f6c05fcb7\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)"
+    },
+    {
+      "id": 3,
+      "name": "sha-user-fallback-region",
+      "status": "failed",
+      "startedAt": "2026-03-04T11:17:36.018Z",
+      "endedAt": "2026-03-04T11:17:37.134Z",
+      "error": "ed55fe36-b23f-4c62-a3bd-03fe814ce0f6: anchor failed: execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x8baa579f\", reason=null, transaction={ \"data\": \"0x197d71e60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000fd5d18a64b07ee3ccb0000006400aa36a700000000000000000000000059d47a5058e95281947d3dcad7c83e6c11faac2f00000000000000000000000062f0ef822f886edee4f67f798aed0a4b248020990000000000000000000000000000000000000000000000000000000000000000f290a61a678200a8329ed6b9df079f201734d6176387a6c05beb9d31f41c1d480000000069a814d04200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101000000000000000000000000000000000000000000000000000000000000000000000199000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"from\": \"0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F\", \"to\": \"0xA65bB1b4De17F1abafd67CADF298809f6c05fcb7\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)"
+    },
+    {
+      "id": 4,
+      "name": "compat-alias-user",
+      "status": "failed",
+      "startedAt": "2026-03-04T11:17:37.135Z",
+      "endedAt": "2026-03-04T11:17:38.257Z",
+      "error": "e3273adf-3c68-40da-b782-da2c702062a2: anchor failed: execution reverted (unknown custom error) (action=\"estimateGas\", data=\"0x8baa579f\", reason=null, transaction={ \"data\": \"0x197d71e60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000fd413f781f7e88dbc60000006400aa36a700000000000000000000000059d47a5058e95281947d3dcad7c83e6c11faac2f00000000000000000000000062f0ef822f886edee4f67f798aed0a4b2480209900000000000000000000000000000000000000000000000000000000000000007a0906ac82f657db0dbc090c8b3ff2f004c4bb61cea1adba8c5274337e56cb530000000069a814d14200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101000000000000000000000000000000000000000000000000000000000000000000000199000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"from\": \"0x59D47A5058e95281947d3DcaD7c83e6C11faAC2F\", \"to\": \"0xA65bB1b4De17F1abafd67CADF298809f6c05fcb7\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)"
+    }
+  ],
+  "summary": {
+    "totalRounds": 4,
+    "passedRounds": 0,
+    "failedRounds": 4,
+    "websiteChecksPassed": true
+  }
+}

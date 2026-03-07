@@ -1,0 +1,2881 @@
+{
+  "ast_meta": {
+    "standard": "solidity-0.8.x-heuristic-json-ast",
+    "corpus": "Contract_A",
+    "root": "/Users/cnyirui/git/projects/coin-vpn/智能合约",
+    "file_count": 13,
+    "generated_by": "ParserAgent"
+  },
+  "files": [
+    {
+      "path": "evm/contracts/Diamond.sol",
+      "imports": [
+        "./interfaces/IDiamondCut.sol",
+        "./libraries/LibDiamond.sol",
+        "./libraries/LibAppStorage.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "Diamond",
+          "inherits": [],
+          "line": 8
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "fallback",
+          "name": "fallback",
+          "contract": "Diamond",
+          "line": 31,
+          "signature": "fallback()",
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "receive",
+          "name": "receive",
+          "contract": "Diamond",
+          "line": 49,
+          "signature": "receive()",
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/facets/BridgeCoreFacet.sol",
+      "imports": [
+        "../libraries/LibAppStorage.sol",
+        "../libraries/LibBridgeMessage.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "BridgeCoreFacet",
+          "inherits": [],
+          "line": 7
+        }
+      ],
+      "custom_errors": [
+        "BridgePaused",
+        "BridgeSafeModeEnabled",
+        "ZeroRecipient",
+        "NonceAlreadyProcessed",
+        "PayloadHashMismatch",
+        "InsufficientSignatures",
+        "InvalidSignerBitmap",
+        "InvalidDestinationChain",
+        "TimestampOutOfRange",
+        "GasPriceTooHigh",
+        "ExternalCallFailed",
+        "ReentrancyDetected"
+      ],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "processMessage",
+          "contract": "BridgeCoreFacet",
+          "line": 32,
+          "signature": "processMessage(bytes calldata message, bytes calldata payload)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [
+            "bytes",
+            "returnData"
+          ],
+          "external_calls": [
+            {
+              "type": "call",
+              "snippet": ", bytes memory data) = recipient.call{ gas: 100_000 }(payload);"
+            }
+          ],
+          "external_call_count": 1,
+          "has_state_write": true,
+          "state_write_count": 10,
+          "checks_effects": true,
+          "has_reentrancy_guard": true,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "isNonceProcessed",
+          "contract": "BridgeCoreFacet",
+          "line": 114,
+          "signature": "isNonceProcessed(uint64 nonce)",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "messageLength",
+          "contract": "BridgeCoreFacet",
+          "line": 118,
+          "signature": "messageLength()",
+          "visibility": "external",
+          "mutability": "pure",
+          "modifiers": [
+            "uint256"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/facets/DiamondCutFacet.sol",
+      "imports": [
+        "../interfaces/IDiamondCut.sol",
+        "../libraries/LibDiamond.sol",
+        "../libraries/LibAppStorage.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "DiamondCutFacet",
+          "inherits": [
+            "IDiamondCut"
+          ],
+          "line": 8
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "diamondCut",
+          "contract": "DiamondCutFacet",
+          "line": 9,
+          "signature": "diamondCut(FacetCut[] calldata _diamondCut, address _init, bytes calldata _calldata)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/facets/EmergencyFacet.sol",
+      "imports": [
+        "../libraries/LibAppStorage.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "EmergencyFacet",
+          "inherits": [],
+          "line": 6
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "pauseBridge",
+          "contract": "EmergencyFacet",
+          "line": 11,
+          "signature": "pauseBridge()",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "resumeBridge",
+          "contract": "EmergencyFacet",
+          "line": 17,
+          "signature": "resumeBridge()",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setSafeMode",
+          "contract": "EmergencyFacet",
+          "line": 23,
+          "signature": "setSafeMode(bool enabled)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "isPaused",
+          "contract": "EmergencyFacet",
+          "line": 29,
+          "signature": "isPaused()",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "isSafeMode",
+          "contract": "EmergencyFacet",
+          "line": 33,
+          "signature": "isSafeMode()",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/facets/GovernanceFacet.sol",
+      "imports": [
+        "../libraries/LibAppStorage.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "GovernanceFacet",
+          "inherits": [],
+          "line": 6
+        }
+      ],
+      "custom_errors": [
+        "GovernanceAlreadyInitialized",
+        "InvalidRelayerCount",
+        "InvalidThreshold",
+        "ZeroAddress"
+      ],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "initializeGovernance",
+          "contract": "GovernanceFacet",
+          "line": 31,
+          "signature": "initializeGovernance(\n        address[] calldata relayers,\n        uint8 threshold,\n        uint64 challengeWindow,\n        uint64 forcedInclusionDelay,\n        uint256 baseChallengeBond,\n        uint256 minimumStake,\n        uint32 localChainId\n    )",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 13,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "grantGuardian",
+          "contract": "GovernanceFacet",
+          "line": 78,
+          "signature": "grantGuardian(address guardian)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "revokeGuardian",
+          "contract": "GovernanceFacet",
+          "line": 87,
+          "signature": "revokeGuardian(address guardian)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setThreshold",
+          "contract": "GovernanceFacet",
+          "line": 93,
+          "signature": "setThreshold(uint8 threshold)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setLocalChainId",
+          "contract": "GovernanceFacet",
+          "line": 102,
+          "signature": "setLocalChainId(uint32 localChainId)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 3,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setPeerChain",
+          "contract": "GovernanceFacet",
+          "line": 110,
+          "signature": "setPeerChain(uint32 chainId, bytes32 peerId)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 3,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setChallengeParams",
+          "contract": "GovernanceFacet",
+          "line": 118,
+          "signature": "setChallengeParams(\n        uint64 challengeWindow,\n        uint64 forcedInclusionDelay,\n        uint256 baseChallengeBond,\n        uint256 minimumStake,\n        uint256 maxChallengeBond\n    )",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 6,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setClockSkew",
+          "contract": "GovernanceFacet",
+          "line": 135,
+          "signature": "setClockSkew(uint64 maxPast, uint64 maxFuture)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 3,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setMaxExecutionGasPrice",
+          "contract": "GovernanceFacet",
+          "line": 143,
+          "signature": "setMaxExecutionGasPrice(uint256 maxGasPrice)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "quoteChallengeBond",
+          "contract": "GovernanceFacet",
+          "line": 149,
+          "signature": "quoteChallengeBond(uint256 batchValue)",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "uint256"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 3,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "hasRole",
+          "contract": "GovernanceFacet",
+          "line": 159,
+          "signature": "hasRole(bytes32 role, address account)",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "getRelayers",
+          "contract": "GovernanceFacet",
+          "line": 163,
+          "signature": "getRelayers()",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "address"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "getConfig",
+          "contract": "GovernanceFacet",
+          "line": 167,
+          "signature": "getConfig()",
+          "visibility": "external",
+          "mutability": "view",
+          "modifiers": [
+            "uint8",
+            "threshold",
+            "uint64",
+            "challengeWindow",
+            "uint64",
+            "forcedInclusionDelay",
+            "uint256",
+            "baseChallengeBond",
+            "uint256",
+            "minimumStake",
+            "uint32",
+            "localChainId",
+            "uint256",
+            "maxExecutionGasPrice",
+            "bytes32",
+            "domainSeparator"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_computeDomainSeparator",
+          "contract": "GovernanceFacet",
+          "line": 194,
+          "signature": "_computeDomainSeparator(uint32 localChainId, bytes32 peerId)",
+          "visibility": "private",
+          "mutability": "view",
+          "modifiers": [
+            "bytes32"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/interfaces/IDiamondCut.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "interface",
+          "name": "IDiamondCut",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": []
+    },
+    {
+      "path": "evm/contracts/libraries/LibAppStorage.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "library",
+          "name": "LibAppStorage",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [
+        "AccessDenied"
+      ],
+      "state_variables": [
+        {
+          "type": "bytes32",
+          "name": "APP_STORAGE_POSITION",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "bytes32 internal constant APP_STORAGE_POSITION = keccak256(\"coinvpn.crossgover.app.storage\")",
+          "contract": "LibAppStorage",
+          "slot": "slot_0"
+        },
+        {
+          "type": "bytes32",
+          "name": "ADMIN_ROLE",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "bytes32 internal constant ADMIN_ROLE = keccak256(\"ADMIN_ROLE\")",
+          "contract": "LibAppStorage",
+          "slot": "slot_1"
+        },
+        {
+          "type": "bytes32",
+          "name": "RELAYER_ROLE",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "bytes32 internal constant RELAYER_ROLE = keccak256(\"RELAYER_ROLE\")",
+          "contract": "LibAppStorage",
+          "slot": "slot_2"
+        },
+        {
+          "type": "bytes32",
+          "name": "GUARDIAN_ROLE",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "bytes32 internal constant GUARDIAN_ROLE = keccak256(\"GUARDIAN_ROLE\")",
+          "contract": "LibAppStorage",
+          "slot": "slot_3"
+        },
+        {
+          "type": "uint256",
+          "name": "REENTRANCY_NOT_ENTERED",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "uint256 internal constant REENTRANCY_NOT_ENTERED = 1",
+          "contract": "LibAppStorage",
+          "slot": "slot_4"
+        },
+        {
+          "type": "uint256",
+          "name": "REENTRANCY_ENTERED",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "uint256 internal constant REENTRANCY_ENTERED = 2",
+          "contract": "LibAppStorage",
+          "slot": "slot_5"
+        }
+      ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "appStorage",
+          "contract": "LibAppStorage",
+          "line": 41,
+          "signature": "appStorage()",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "AppStorage",
+            "s"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "hasRole",
+          "contract": "LibAppStorage",
+          "line": 48,
+          "signature": "hasRole(bytes32 role, address account)",
+          "visibility": "internal",
+          "mutability": "view",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "enforceRole",
+          "contract": "LibAppStorage",
+          "line": 52,
+          "signature": "enforceRole(bytes32 role)",
+          "visibility": "internal",
+          "mutability": "view",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_grantRole",
+          "contract": "LibAppStorage",
+          "line": 58,
+          "signature": "_grantRole(bytes32 role, address account)",
+          "visibility": "internal",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [
+            "rbac"
+          ],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_revokeRole",
+          "contract": "LibAppStorage",
+          "line": 66,
+          "signature": "_revokeRole(bytes32 role, address account)",
+          "visibility": "internal",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/libraries/LibBridgeMessage.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "library",
+          "name": "LibBridgeMessage",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [
+        "InvalidMessageLength",
+        "RecipientNotEvmCompatible"
+      ],
+      "state_variables": [
+        {
+          "type": "uint256",
+          "name": "MESSAGE_LENGTH",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "uint256 internal constant MESSAGE_LENGTH = 253",
+          "contract": "LibBridgeMessage",
+          "slot": "slot_6"
+        }
+      ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "decode",
+          "contract": "LibBridgeMessage",
+          "line": 22,
+          "signature": "decode(bytes calldata message)",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "DecodedMessage",
+            "m"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 10,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "toEvmAddress",
+          "contract": "LibBridgeMessage",
+          "line": 45,
+          "signature": "toEvmAddress(bytes32 recipient)",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "address"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "bitCount",
+          "contract": "LibBridgeMessage",
+          "line": 52,
+          "signature": "bitCount(bytes5 bitmap)",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "uint8",
+            "count"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "bitSet",
+          "contract": "LibBridgeMessage",
+          "line": 60,
+          "signature": "bitSet(bytes5 bitmap, uint8 index)",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "bool"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_readUint64",
+          "contract": "LibBridgeMessage",
+          "line": 64,
+          "signature": "_readUint64(bytes calldata data, uint256 start)",
+          "visibility": "private",
+          "mutability": "pure",
+          "modifiers": [
+            "uint64",
+            "value"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_readUint32",
+          "contract": "LibBridgeMessage",
+          "line": 70,
+          "signature": "_readUint32(bytes calldata data, uint256 start)",
+          "visibility": "private",
+          "mutability": "pure",
+          "modifiers": [
+            "uint32",
+            "value"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_readBytes32",
+          "contract": "LibBridgeMessage",
+          "line": 76,
+          "signature": "_readBytes32(bytes calldata data, uint256 start)",
+          "visibility": "private",
+          "mutability": "pure",
+          "modifiers": [
+            "bytes32",
+            "value"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/libraries/LibDiamond.sol",
+      "imports": [
+        "../interfaces/IDiamondCut.sol"
+      ],
+      "contracts": [
+        {
+          "kind": "library",
+          "name": "LibDiamond",
+          "inherits": [],
+          "line": 6
+        }
+      ],
+      "custom_errors": [
+        "NotContractOwner",
+        "InvalidFacetAddress",
+        "FunctionAlreadyExists",
+        "FunctionDoesNotExist",
+        "InvalidFacetCutAction",
+        "InitializationFunctionReverted"
+      ],
+      "state_variables": [
+        {
+          "type": "bytes32",
+          "name": "DIAMOND_STORAGE_POSITION",
+          "visibility": "internal",
+          "mutability": "constant",
+          "declaration": "bytes32 internal constant DIAMOND_STORAGE_POSITION = keccak256(\"diamond.standard.coinvpn.storage\")",
+          "contract": "LibDiamond",
+          "slot": "slot_7"
+        }
+      ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "diamondStorage",
+          "contract": "LibDiamond",
+          "line": 29,
+          "signature": "diamondStorage()",
+          "visibility": "internal",
+          "mutability": "pure",
+          "modifiers": [
+            "DiamondStorage",
+            "ds"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "setContractOwner",
+          "contract": "LibDiamond",
+          "line": 36,
+          "signature": "setContractOwner(address newOwner)",
+          "visibility": "internal",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "contractOwner",
+          "contract": "LibDiamond",
+          "line": 40,
+          "signature": "contractOwner()",
+          "visibility": "internal",
+          "mutability": "view",
+          "modifiers": [
+            "address"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "enforceIsContractOwner",
+          "contract": "LibDiamond",
+          "line": 44,
+          "signature": "enforceIsContractOwner()",
+          "visibility": "internal",
+          "mutability": "view",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "diamondCut",
+          "contract": "LibDiamond",
+          "line": 51,
+          "signature": "diamondCut(IDiamondCut.FacetCut[] memory diamondCut_, address init, bytes memory calldata_)",
+          "visibility": "internal",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "facetAddress",
+          "contract": "LibDiamond",
+          "line": 69,
+          "signature": "facetAddress(bytes4 selector)",
+          "visibility": "internal",
+          "mutability": "view",
+          "modifiers": [
+            "address"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_addFunctions",
+          "contract": "LibDiamond",
+          "line": 73,
+          "signature": "_addFunctions(address facetAddress_, bytes4[] memory selectors)",
+          "visibility": "private",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 4,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_replaceFunctions",
+          "contract": "LibDiamond",
+          "line": 92,
+          "signature": "_replaceFunctions(address facetAddress_, bytes4[] memory selectors)",
+          "visibility": "private",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 5,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_removeFunctions",
+          "contract": "LibDiamond",
+          "line": 108,
+          "signature": "_removeFunctions(bytes4[] memory selectors)",
+          "visibility": "private",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 9,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "function",
+          "name": "_initializeDiamondCut",
+          "contract": "LibDiamond",
+          "line": 130,
+          "signature": "_initializeDiamondCut(address init, bytes memory calldata_)",
+          "visibility": "private",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [
+            {
+              "type": "delegatecall",
+              "snippet": "cess, bytes memory error) = init.delegatecall(calldata_);         if (!succes"
+            }
+          ],
+          "external_call_count": 1,
+          "has_state_write": true,
+          "state_write_count": 1,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/mocks/BridgeCoreFacetV2.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "BridgeCoreFacetV2",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "bridgeVersion",
+          "contract": "BridgeCoreFacetV2",
+          "line": 5,
+          "signature": "bridgeVersion()",
+          "visibility": "external",
+          "mutability": "pure",
+          "modifiers": [
+            "uint256"
+          ],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": false,
+          "state_write_count": 0,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/mocks/GasGriefingReceiver.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "GasGriefingReceiver",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [],
+      "functions": [
+        {
+          "kind": "fallback",
+          "name": "fallback",
+          "contract": "GasGriefingReceiver",
+          "line": 5,
+          "signature": "fallback()",
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": true,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/mocks/PayloadReceiver.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "contract",
+          "name": "PayloadReceiver",
+          "inherits": [],
+          "line": 4
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [
+        {
+          "type": "bytes",
+          "name": "lastPayload",
+          "visibility": "public",
+          "mutability": "mutable",
+          "declaration": "bytes public lastPayload",
+          "contract": "PayloadReceiver",
+          "slot": "slot_8"
+        },
+        {
+          "type": "uint256",
+          "name": "calls",
+          "visibility": "public",
+          "mutability": "mutable",
+          "declaration": "uint256 public calls",
+          "contract": "PayloadReceiver",
+          "slot": "slot_9"
+        }
+      ],
+      "functions": [
+        {
+          "kind": "fallback",
+          "name": "fallback",
+          "contract": "PayloadReceiver",
+          "line": 10,
+          "signature": "fallback()",
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    },
+    {
+      "path": "evm/contracts/mocks/ReentrancyAttacker.sol",
+      "imports": [],
+      "contracts": [
+        {
+          "kind": "interface",
+          "name": "IBridgeCore",
+          "inherits": [],
+          "line": 4
+        },
+        {
+          "kind": "contract",
+          "name": "ReentrancyAttacker",
+          "inherits": [],
+          "line": 8
+        }
+      ],
+      "custom_errors": [],
+      "state_variables": [
+        {
+          "type": "address",
+          "name": "bridge",
+          "visibility": "public",
+          "mutability": "immutable",
+          "declaration": "address public immutable bridge",
+          "contract": "ReentrancyAttacker",
+          "slot": "slot_10"
+        },
+        {
+          "type": "bytes",
+          "name": "attackMessage",
+          "visibility": "public",
+          "mutability": "mutable",
+          "declaration": "bytes public attackMessage",
+          "contract": "ReentrancyAttacker",
+          "slot": "slot_11"
+        },
+        {
+          "type": "bytes",
+          "name": "attackPayload",
+          "visibility": "public",
+          "mutability": "mutable",
+          "declaration": "bytes public attackPayload",
+          "contract": "ReentrancyAttacker",
+          "slot": "slot_12"
+        },
+        {
+          "type": "uint256",
+          "name": "reentryAttempts",
+          "visibility": "public",
+          "mutability": "mutable",
+          "declaration": "uint256 public reentryAttempts",
+          "contract": "ReentrancyAttacker",
+          "slot": "slot_13"
+        }
+      ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "arm",
+          "contract": "ReentrancyAttacker",
+          "line": 18,
+          "signature": "arm(bytes calldata message, bytes calldata payload)",
+          "visibility": "external",
+          "mutability": "nonpayable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        },
+        {
+          "kind": "fallback",
+          "name": "fallback",
+          "contract": "ReentrancyAttacker",
+          "line": 23,
+          "signature": "fallback()",
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "external_calls": [],
+          "external_call_count": 0,
+          "has_state_write": true,
+          "state_write_count": 2,
+          "checks_effects": true,
+          "has_reentrancy_guard": false,
+          "auth_patterns": [],
+          "loops_dynamic": false,
+          "unchecked_math": false,
+          "uses_tx_origin": false
+        }
+      ]
+    }
+  ],
+  "imports": [
+    "../interfaces/IDiamondCut.sol",
+    "../libraries/LibAppStorage.sol",
+    "../libraries/LibBridgeMessage.sol",
+    "../libraries/LibDiamond.sol",
+    "./interfaces/IDiamondCut.sol",
+    "./libraries/LibAppStorage.sol",
+    "./libraries/LibDiamond.sol"
+  ],
+  "state_variables": [
+    {
+      "type": "bytes32",
+      "name": "APP_STORAGE_POSITION",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "bytes32 internal constant APP_STORAGE_POSITION = keccak256(\"coinvpn.crossgover.app.storage\")",
+      "contract": "LibAppStorage",
+      "slot": "slot_0"
+    },
+    {
+      "type": "bytes32",
+      "name": "ADMIN_ROLE",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "bytes32 internal constant ADMIN_ROLE = keccak256(\"ADMIN_ROLE\")",
+      "contract": "LibAppStorage",
+      "slot": "slot_1"
+    },
+    {
+      "type": "bytes32",
+      "name": "RELAYER_ROLE",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "bytes32 internal constant RELAYER_ROLE = keccak256(\"RELAYER_ROLE\")",
+      "contract": "LibAppStorage",
+      "slot": "slot_2"
+    },
+    {
+      "type": "bytes32",
+      "name": "GUARDIAN_ROLE",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "bytes32 internal constant GUARDIAN_ROLE = keccak256(\"GUARDIAN_ROLE\")",
+      "contract": "LibAppStorage",
+      "slot": "slot_3"
+    },
+    {
+      "type": "uint256",
+      "name": "REENTRANCY_NOT_ENTERED",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "uint256 internal constant REENTRANCY_NOT_ENTERED = 1",
+      "contract": "LibAppStorage",
+      "slot": "slot_4"
+    },
+    {
+      "type": "uint256",
+      "name": "REENTRANCY_ENTERED",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "uint256 internal constant REENTRANCY_ENTERED = 2",
+      "contract": "LibAppStorage",
+      "slot": "slot_5"
+    },
+    {
+      "type": "uint256",
+      "name": "MESSAGE_LENGTH",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "uint256 internal constant MESSAGE_LENGTH = 253",
+      "contract": "LibBridgeMessage",
+      "slot": "slot_6"
+    },
+    {
+      "type": "bytes32",
+      "name": "DIAMOND_STORAGE_POSITION",
+      "visibility": "internal",
+      "mutability": "constant",
+      "declaration": "bytes32 internal constant DIAMOND_STORAGE_POSITION = keccak256(\"diamond.standard.coinvpn.storage\")",
+      "contract": "LibDiamond",
+      "slot": "slot_7"
+    },
+    {
+      "type": "bytes",
+      "name": "lastPayload",
+      "visibility": "public",
+      "mutability": "mutable",
+      "declaration": "bytes public lastPayload",
+      "contract": "PayloadReceiver",
+      "slot": "slot_8"
+    },
+    {
+      "type": "uint256",
+      "name": "calls",
+      "visibility": "public",
+      "mutability": "mutable",
+      "declaration": "uint256 public calls",
+      "contract": "PayloadReceiver",
+      "slot": "slot_9"
+    },
+    {
+      "type": "address",
+      "name": "bridge",
+      "visibility": "public",
+      "mutability": "immutable",
+      "declaration": "address public immutable bridge",
+      "contract": "ReentrancyAttacker",
+      "slot": "slot_10"
+    },
+    {
+      "type": "bytes",
+      "name": "attackMessage",
+      "visibility": "public",
+      "mutability": "mutable",
+      "declaration": "bytes public attackMessage",
+      "contract": "ReentrancyAttacker",
+      "slot": "slot_11"
+    },
+    {
+      "type": "bytes",
+      "name": "attackPayload",
+      "visibility": "public",
+      "mutability": "mutable",
+      "declaration": "bytes public attackPayload",
+      "contract": "ReentrancyAttacker",
+      "slot": "slot_12"
+    },
+    {
+      "type": "uint256",
+      "name": "reentryAttempts",
+      "visibility": "public",
+      "mutability": "mutable",
+      "declaration": "uint256 public reentryAttempts",
+      "contract": "ReentrancyAttacker",
+      "slot": "slot_13"
+    }
+  ],
+  "functions": [
+    {
+      "kind": "fallback",
+      "name": "fallback",
+      "contract": "Diamond",
+      "line": 31,
+      "signature": "fallback()",
+      "visibility": "external",
+      "mutability": "payable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "receive",
+      "name": "receive",
+      "contract": "Diamond",
+      "line": 49,
+      "signature": "receive()",
+      "visibility": "external",
+      "mutability": "payable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "processMessage",
+      "contract": "BridgeCoreFacet",
+      "line": 32,
+      "signature": "processMessage(bytes calldata message, bytes calldata payload)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [
+        "bytes",
+        "returnData"
+      ],
+      "external_calls": [
+        {
+          "type": "call",
+          "snippet": ", bytes memory data) = recipient.call{ gas: 100_000 }(payload);"
+        }
+      ],
+      "external_call_count": 1,
+      "has_state_write": true,
+      "state_write_count": 10,
+      "checks_effects": true,
+      "has_reentrancy_guard": true,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "isNonceProcessed",
+      "contract": "BridgeCoreFacet",
+      "line": 114,
+      "signature": "isNonceProcessed(uint64 nonce)",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "messageLength",
+      "contract": "BridgeCoreFacet",
+      "line": 118,
+      "signature": "messageLength()",
+      "visibility": "external",
+      "mutability": "pure",
+      "modifiers": [
+        "uint256"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "diamondCut",
+      "contract": "DiamondCutFacet",
+      "line": 9,
+      "signature": "diamondCut(FacetCut[] calldata _diamondCut, address _init, bytes calldata _calldata)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "pauseBridge",
+      "contract": "EmergencyFacet",
+      "line": 11,
+      "signature": "pauseBridge()",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "resumeBridge",
+      "contract": "EmergencyFacet",
+      "line": 17,
+      "signature": "resumeBridge()",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setSafeMode",
+      "contract": "EmergencyFacet",
+      "line": 23,
+      "signature": "setSafeMode(bool enabled)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "isPaused",
+      "contract": "EmergencyFacet",
+      "line": 29,
+      "signature": "isPaused()",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "isSafeMode",
+      "contract": "EmergencyFacet",
+      "line": 33,
+      "signature": "isSafeMode()",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "initializeGovernance",
+      "contract": "GovernanceFacet",
+      "line": 31,
+      "signature": "initializeGovernance(\n        address[] calldata relayers,\n        uint8 threshold,\n        uint64 challengeWindow,\n        uint64 forcedInclusionDelay,\n        uint256 baseChallengeBond,\n        uint256 minimumStake,\n        uint32 localChainId\n    )",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 13,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "grantGuardian",
+      "contract": "GovernanceFacet",
+      "line": 78,
+      "signature": "grantGuardian(address guardian)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "revokeGuardian",
+      "contract": "GovernanceFacet",
+      "line": 87,
+      "signature": "revokeGuardian(address guardian)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setThreshold",
+      "contract": "GovernanceFacet",
+      "line": 93,
+      "signature": "setThreshold(uint8 threshold)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setLocalChainId",
+      "contract": "GovernanceFacet",
+      "line": 102,
+      "signature": "setLocalChainId(uint32 localChainId)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 3,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setPeerChain",
+      "contract": "GovernanceFacet",
+      "line": 110,
+      "signature": "setPeerChain(uint32 chainId, bytes32 peerId)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 3,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setChallengeParams",
+      "contract": "GovernanceFacet",
+      "line": 118,
+      "signature": "setChallengeParams(\n        uint64 challengeWindow,\n        uint64 forcedInclusionDelay,\n        uint256 baseChallengeBond,\n        uint256 minimumStake,\n        uint256 maxChallengeBond\n    )",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 6,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setClockSkew",
+      "contract": "GovernanceFacet",
+      "line": 135,
+      "signature": "setClockSkew(uint64 maxPast, uint64 maxFuture)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 3,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setMaxExecutionGasPrice",
+      "contract": "GovernanceFacet",
+      "line": 143,
+      "signature": "setMaxExecutionGasPrice(uint256 maxGasPrice)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "quoteChallengeBond",
+      "contract": "GovernanceFacet",
+      "line": 149,
+      "signature": "quoteChallengeBond(uint256 batchValue)",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "uint256"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 3,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "hasRole",
+      "contract": "GovernanceFacet",
+      "line": 159,
+      "signature": "hasRole(bytes32 role, address account)",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "getRelayers",
+      "contract": "GovernanceFacet",
+      "line": 163,
+      "signature": "getRelayers()",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "address"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "getConfig",
+      "contract": "GovernanceFacet",
+      "line": 167,
+      "signature": "getConfig()",
+      "visibility": "external",
+      "mutability": "view",
+      "modifiers": [
+        "uint8",
+        "threshold",
+        "uint64",
+        "challengeWindow",
+        "uint64",
+        "forcedInclusionDelay",
+        "uint256",
+        "baseChallengeBond",
+        "uint256",
+        "minimumStake",
+        "uint32",
+        "localChainId",
+        "uint256",
+        "maxExecutionGasPrice",
+        "bytes32",
+        "domainSeparator"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_computeDomainSeparator",
+      "contract": "GovernanceFacet",
+      "line": 194,
+      "signature": "_computeDomainSeparator(uint32 localChainId, bytes32 peerId)",
+      "visibility": "private",
+      "mutability": "view",
+      "modifiers": [
+        "bytes32"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "appStorage",
+      "contract": "LibAppStorage",
+      "line": 41,
+      "signature": "appStorage()",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "AppStorage",
+        "s"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "hasRole",
+      "contract": "LibAppStorage",
+      "line": 48,
+      "signature": "hasRole(bytes32 role, address account)",
+      "visibility": "internal",
+      "mutability": "view",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "enforceRole",
+      "contract": "LibAppStorage",
+      "line": 52,
+      "signature": "enforceRole(bytes32 role)",
+      "visibility": "internal",
+      "mutability": "view",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_grantRole",
+      "contract": "LibAppStorage",
+      "line": 58,
+      "signature": "_grantRole(bytes32 role, address account)",
+      "visibility": "internal",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [
+        "rbac"
+      ],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_revokeRole",
+      "contract": "LibAppStorage",
+      "line": 66,
+      "signature": "_revokeRole(bytes32 role, address account)",
+      "visibility": "internal",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "decode",
+      "contract": "LibBridgeMessage",
+      "line": 22,
+      "signature": "decode(bytes calldata message)",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "DecodedMessage",
+        "m"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 10,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "toEvmAddress",
+      "contract": "LibBridgeMessage",
+      "line": 45,
+      "signature": "toEvmAddress(bytes32 recipient)",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "address"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "bitCount",
+      "contract": "LibBridgeMessage",
+      "line": 52,
+      "signature": "bitCount(bytes5 bitmap)",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "uint8",
+        "count"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "bitSet",
+      "contract": "LibBridgeMessage",
+      "line": 60,
+      "signature": "bitSet(bytes5 bitmap, uint8 index)",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "bool"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_readUint64",
+      "contract": "LibBridgeMessage",
+      "line": 64,
+      "signature": "_readUint64(bytes calldata data, uint256 start)",
+      "visibility": "private",
+      "mutability": "pure",
+      "modifiers": [
+        "uint64",
+        "value"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_readUint32",
+      "contract": "LibBridgeMessage",
+      "line": 70,
+      "signature": "_readUint32(bytes calldata data, uint256 start)",
+      "visibility": "private",
+      "mutability": "pure",
+      "modifiers": [
+        "uint32",
+        "value"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_readBytes32",
+      "contract": "LibBridgeMessage",
+      "line": 76,
+      "signature": "_readBytes32(bytes calldata data, uint256 start)",
+      "visibility": "private",
+      "mutability": "pure",
+      "modifiers": [
+        "bytes32",
+        "value"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "diamondStorage",
+      "contract": "LibDiamond",
+      "line": 29,
+      "signature": "diamondStorage()",
+      "visibility": "internal",
+      "mutability": "pure",
+      "modifiers": [
+        "DiamondStorage",
+        "ds"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "setContractOwner",
+      "contract": "LibDiamond",
+      "line": 36,
+      "signature": "setContractOwner(address newOwner)",
+      "visibility": "internal",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "contractOwner",
+      "contract": "LibDiamond",
+      "line": 40,
+      "signature": "contractOwner()",
+      "visibility": "internal",
+      "mutability": "view",
+      "modifiers": [
+        "address"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "enforceIsContractOwner",
+      "contract": "LibDiamond",
+      "line": 44,
+      "signature": "enforceIsContractOwner()",
+      "visibility": "internal",
+      "mutability": "view",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "diamondCut",
+      "contract": "LibDiamond",
+      "line": 51,
+      "signature": "diamondCut(IDiamondCut.FacetCut[] memory diamondCut_, address init, bytes memory calldata_)",
+      "visibility": "internal",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "facetAddress",
+      "contract": "LibDiamond",
+      "line": 69,
+      "signature": "facetAddress(bytes4 selector)",
+      "visibility": "internal",
+      "mutability": "view",
+      "modifiers": [
+        "address"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_addFunctions",
+      "contract": "LibDiamond",
+      "line": 73,
+      "signature": "_addFunctions(address facetAddress_, bytes4[] memory selectors)",
+      "visibility": "private",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 4,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_replaceFunctions",
+      "contract": "LibDiamond",
+      "line": 92,
+      "signature": "_replaceFunctions(address facetAddress_, bytes4[] memory selectors)",
+      "visibility": "private",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 5,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_removeFunctions",
+      "contract": "LibDiamond",
+      "line": 108,
+      "signature": "_removeFunctions(bytes4[] memory selectors)",
+      "visibility": "private",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 9,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "_initializeDiamondCut",
+      "contract": "LibDiamond",
+      "line": 130,
+      "signature": "_initializeDiamondCut(address init, bytes memory calldata_)",
+      "visibility": "private",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [
+        {
+          "type": "delegatecall",
+          "snippet": "cess, bytes memory error) = init.delegatecall(calldata_);         if (!succes"
+        }
+      ],
+      "external_call_count": 1,
+      "has_state_write": true,
+      "state_write_count": 1,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "bridgeVersion",
+      "contract": "BridgeCoreFacetV2",
+      "line": 5,
+      "signature": "bridgeVersion()",
+      "visibility": "external",
+      "mutability": "pure",
+      "modifiers": [
+        "uint256"
+      ],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": false,
+      "state_write_count": 0,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "fallback",
+      "name": "fallback",
+      "contract": "GasGriefingReceiver",
+      "line": 5,
+      "signature": "fallback()",
+      "visibility": "external",
+      "mutability": "payable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": true,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "fallback",
+      "name": "fallback",
+      "contract": "PayloadReceiver",
+      "line": 10,
+      "signature": "fallback()",
+      "visibility": "external",
+      "mutability": "payable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "function",
+      "name": "arm",
+      "contract": "ReentrancyAttacker",
+      "line": 18,
+      "signature": "arm(bytes calldata message, bytes calldata payload)",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    },
+    {
+      "kind": "fallback",
+      "name": "fallback",
+      "contract": "ReentrancyAttacker",
+      "line": 23,
+      "signature": "fallback()",
+      "visibility": "external",
+      "mutability": "payable",
+      "modifiers": [],
+      "external_calls": [],
+      "external_call_count": 0,
+      "has_state_write": true,
+      "state_write_count": 2,
+      "checks_effects": true,
+      "has_reentrancy_guard": false,
+      "auth_patterns": [],
+      "loops_dynamic": false,
+      "unchecked_math": false,
+      "uses_tx_origin": false
+    }
+  ],
+  "summary": {
+    "contracts": 14,
+    "functions": 52,
+    "state_variables": 14,
+    "external_call_sites": 2,
+    "loc": 807,
+    "custom_errors": 25
+  },
+  "semantic_tags": {
+    "reentrancy_guard": "mutex+checks-effects",
+    "access_control": "rbac",
+    "has_circuit_breaker": true,
+    "funds_flow": {
+      "receive_or_fallback": true,
+      "value_transfer_calls": 1
+    },
+    "cross_contract_dependencies": [
+      "../interfaces/IDiamondCut.sol",
+      "../libraries/LibAppStorage.sol",
+      "../libraries/LibBridgeMessage.sol",
+      "../libraries/LibDiamond.sol",
+      "./interfaces/IDiamondCut.sol",
+      "./libraries/LibAppStorage.sol",
+      "./libraries/LibDiamond.sol",
+      "IDiamondCut"
+    ],
+    "upgrade_pattern": "diamond"
+  }
+}

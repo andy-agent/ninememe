@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "نظرة عامة",
+    "projects": "المشاريع",
+    "endpoints": "نقاط النهاية",
+    "sessions": "الجلسات",
+    "policy": "استوديو السياسات",
+    "evidence": "خزنة الأدلة",
+    "incidents": "الحوادث",
+    "risk_pool": "مجمع المخاطر",
+    "settlements": "التسويات",
+    "billing": "الفوترة",
+    "agents": "الوكلاء",
+    "hosts": "المضيفون",
+    "rbac": "التحكم في الوصول",
+    "audit": "سجلات التدقيق",
+    "api_keys": "مفاتيح API",
+    "integrations": "التكاملات"
+  }
+}

@@ -1,0 +1,11 @@
+jq: error: OPEN/0 is not defined at <top-level>, line 4:
+          kycAmlSanctions: OPEN,                           
+jq: error: OPEN/0 is not defined at <top-level>, line 5:
+          legalAndDisclosure: OPEN,                              
+jq: error: OPEN/0 is not defined at <top-level>, line 6:
+          retentionPolicy: OPEN,                           
+jq: error: PASS/0 is not defined at <top-level>, line 7:
+          accessControlEvidence: PASS,                                 
+jq: error: PASS/0 is not defined at <top-level>, line 8:
+          evidenceRetention: PASS                             
+jq: 5 compile errors

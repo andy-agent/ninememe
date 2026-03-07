@@ -1,0 +1,314 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+
+// Audit and compliance service
+
+// Audit receipt - verifiable execution proof
+message AuditReceipt {
+  string receipt_id = 1;
+  string session_id = 2;
+  
+  // Execution context
+  google.protobuf.Timestamp executed_at = 3;
+  string executor_id = 4;  // Node that executed
+  
+  // Rule version
+  string rule_version = 5;
+  bytes rule_hash = 6;  // Hash of the rules applied
+  
+  // Configuration signature
+  string config_version = 7;
+  bytes config_hash = 8;
+  Signature config_signature = 9;
+  
+  // Session data
+  ServiceTier tier = 10;
+  RouteSummary route = 11;
+  UsageMetrics usage = 12;
+  
+  // Economic data
+  double budget_nc = 13;
+  double consumed_nc = 14;
+  repeated string ledger_entry_ids = 15;
+  
+  // Policy decisions
+  repeated PolicyDecision decisions = 16;
+  
+  // Evidence
+  bytes execution_proof = 17;
+  map<string, string> evidence = 18;
+  
+  // Receipt signature
+  Signature receipt_signature = 19;
+  
+  // Verification
+  bool verified = 20;
+  google.protobuf.Timestamp verified_at = 21;
+}
+
+// Policy decision record
+message PolicyDecision {
+  string decision_id = 1;
+  string policy_type = 2;  // "routing", "economic", "risk", "circuit_breaker"
+  string decision = 3;
+  string reason = 4;
+  map<string, string> inputs = 5;
+  map<string, string> outputs = 6;
+  google.protobuf.Timestamp decided_at = 7;
+}
+
+// Rule registry entry
+message RuleRegistryEntry {
+  string rule_id = 1;
+  string rule_name = 2;
+  string rule_type = 3;
+  bytes rule_hash = 4;
+  string rule_content_ref = 5;  // Reference to rule storage
+  string version = 6;
+  google.protobuf.Timestamp registered_at = 7;
+  string registered_by = 8;
+  Signature signature = 9;
+  bool active = 10;
+}
+
+// Configuration version
+message ConfigVersion {
+  string config_id = 1;
+  string config_type = 2;  // "routing", "economic", "risk", "circuit_breaker"
+  string version = 3;
+  bytes config_hash = 4;
+  string config_content_ref = 5;
+  google.protobuf.Timestamp created_at = 6;
+  string created_by = 7;
+  Signature signature = 8;
+  bool active = 9;
+  google.protobuf.Timestamp activated_at = 10;
+}
+
+// Probe record for sampling
+message ProbeRecord {
+  string probe_id = 1;
+  string session_id = 2;
+  string probe_type = 3;  // "request", "response", "decision"
+  
+  // Sampled data (may be truncated)
+  bytes sampled_data = 4;
+  string data_hash = 5;
+  
+  // Sampling context
+  double sampling_rate = 6;
+  string sampling_reason = 7;
+  
+  // Timestamp
+  google.protobuf.Timestamp probed_at = 8;
+  string probed_by = 9;
+}
+
+// Circuit breaker event
+message CircuitBreakerEvent {
+  string event_id = 1;
+  string circuit_id = 2;  // e.g., "endpoint:xxx", "region:yyy"
+  
+  enum CircuitLevel {
+    LEVEL_UNSPECIFIED = 0;
+    LEVEL_1_THROTTLE = 1;    // Level 1: Throttle + Notify
+    LEVEL_2_RESET = 2;       // Level 2: Reset + Freeze
+    LEVEL_3_ISOLATE = 3;     // Level 3: Isolate + Ban
+  }
+  CircuitLevel level = 3;
+  
+  string trigger_reason = 4;
+  map<string, double> metrics = 5;
+  
+  google.protobuf.Timestamp triggered_at = 6;
+  string triggered_by = 7;
+  
+  // Resolution
+  bool resolved = 8;
+  google.protobuf.Timestamp resolved_at = 9;
+  string resolution = 10;
+}
+
+// Create audit receipt request
+message CreateReceiptRequest {
+  string session_id = 1;
+  string executor_id = 2;
+  string rule_version = 3;
+  string config_version = 4;
+  RouteSummary route = 5;
+  UsageMetrics usage = 6;
+  double budget_nc = 7;
+  double consumed_nc = 8;
+  repeated string ledger_entry_ids = 9;
+  repeated PolicyDecision decisions = 10;
+  map<string, string> evidence = 11;
+}
+
+// Create audit receipt response
+message CreateReceiptResponse {
+  string receipt_id = 1;
+  Signature receipt_signature = 2;
+  GenericResponse status = 3;
+}
+
+// Get audit receipt request
+message GetReceiptRequest {
+  string receipt_id = 1;
+  string session_id = 2;  // Alternative lookup
+}
+
+// Get audit receipt response
+message GetReceiptResponse {
+  AuditReceipt receipt = 1;
+  GenericResponse status = 2;
+}
+
+// Verify receipt request
+message VerifyReceiptRequest {
+  string receipt_id = 1;
+  AuditReceipt receipt = 2;  // Optional: provide receipt to verify
+}
+
+// Verify receipt response
+message VerifyReceiptResponse {
+  bool valid = 1;
+  repeated string verification_details = 2;
+  map<string, bool> checks = 3;
+  GenericResponse status = 4;
+}
+
+// Register rule request
+message RegisterRuleRequest {
+  string rule_name = 1;
+  string rule_type = 2;
+  bytes rule_content = 3;
+  string version = 4;
+  Signature signature = 5;
+}
+
+// Register rule response
+message RegisterRuleResponse {
+  string rule_id = 1;
+  bytes rule_hash = 2;
+  GenericResponse status = 3;
+}
+
+// Record configuration request
+message RecordConfigRequest {
+  string config_type = 1;
+  bytes config_content = 2;
+  string version = 3;
+  Signature signature = 4;
+}
+
+// Record configuration response
+message RecordConfigResponse {
+  string config_id = 1;
+  bytes config_hash = 2;
+  GenericResponse status = 3;
+}
+
+// Record probe request
+message RecordProbeRequest {
+  string session_id = 1;
+  string probe_type = 2;
+  bytes sampled_data = 3;
+  double sampling_rate = 4;
+  string sampling_reason = 5;
+}
+
+// Record probe response
+message RecordProbeResponse {
+  string probe_id = 1;
+  GenericResponse status = 2;
+}
+
+// Record circuit breaker event request
+message RecordCircuitBreakerRequest {
+  string circuit_id = 1;
+  CircuitBreakerEvent.CircuitLevel level = 2;
+  string trigger_reason = 3;
+  map<string, double> metrics = 4;
+}
+
+// Record circuit breaker event response
+message RecordCircuitBreakerResponse {
+  string event_id = 1;
+  GenericResponse status = 2;
+}
+
+// Query audit logs request
+message QueryAuditLogsRequest {
+  string session_id = 1;
+  string client_id = 2;
+  string executor_id = 3;
+  google.protobuf.Timestamp from = 4;
+  google.protobuf.Timestamp to = 5;
+  repeated string event_types = 6;
+  Pagination pagination = 7;
+}
+
+// Query audit logs response
+message QueryAuditLogsResponse {
+  repeated AuditReceipt receipts = 1;
+  repeated CircuitBreakerEvent circuit_events = 2;
+  repeated ProbeRecord probes = 3;
+  Pagination pagination = 4;
+  GenericResponse status = 5;
+}
+
+// Get rule registry request
+message GetRuleRegistryRequest {
+  string rule_type = 1;
+  bool active_only = 2;
+}
+
+// Get rule registry response
+message GetRuleRegistryResponse {
+  repeated RuleRegistryEntry rules = 1;
+  GenericResponse status = 2;
+}
+
+// Get configuration history request
+message GetConfigHistoryRequest {
+  string config_type = 1;
+  int32 limit = 2;
+}
+
+// Get configuration history response
+message GetConfigHistoryResponse {
+  repeated ConfigVersion configs = 1;
+  GenericResponse status = 2;
+}
+
+// Audit service definition
+service AuditService {
+  // Receipt operations
+  rpc CreateReceipt(CreateReceiptRequest) returns (CreateReceiptResponse);
+  rpc GetReceipt(GetReceiptRequest) returns (GetReceiptResponse);
+  rpc VerifyReceipt(VerifyReceiptRequest) returns (VerifyReceiptResponse);
+  
+  // Rule registry
+  rpc RegisterRule(RegisterRuleRequest) returns (RegisterRuleResponse);
+  rpc GetRuleRegistry(GetRuleRegistryRequest) returns (GetRuleRegistryResponse);
+  
+  // Configuration tracking
+  rpc RecordConfig(RecordConfigRequest) returns (RecordConfigResponse);
+  rpc GetConfigHistory(GetConfigHistoryRequest) returns (GetConfigHistoryResponse);
+  
+  // Probes
+  rpc RecordProbe(RecordProbeRequest) returns (RecordProbeResponse);
+  
+  // Circuit breaker events
+  rpc RecordCircuitBreaker(RecordCircuitBreakerRequest) returns (RecordCircuitBreakerResponse);
+  
+  // Audit log queries
+  rpc QueryAuditLogs(QueryAuditLogsRequest) returns (QueryAuditLogsResponse);
+}

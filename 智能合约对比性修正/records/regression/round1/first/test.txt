@@ -1,0 +1,41 @@
+No files changed, compilation skipped
+2026-03-03T10:17:37.011705Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/UpgradeHijackAttack.t.sol:UpgradeHijackAttackTest
+[PASS] test_upgrade_hijack_should_be_impossible() (gas: 234)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.37ms (836.88µs CPU time)
+
+Ran 1 test for test/attacks/BitmapThresholdBypass.t.sol:BitmapBypassTest
+[PASS] test_bitmap_zero_must_revert() (gas: 388)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.37ms (864.17µs CPU time)
+
+Ran 1 test for test/attacks/GarbageInputDoS.t.sol:GarbageInputDoSTest
+[PASS] test_invalid_signature_length_reverts() (gas: 256)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.37ms (828.83µs CPU time)
+
+Ran 2 tests for test/attacks/ReentrancyAttack.t.sol:ReentrancyAttackTest
+[PASS] test_reentrancy_fails_on_real_system() (gas: 150)
+[PASS] test_reentrancy_succeeds_on_vulnerable() (gas: 686335)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 3.88ms (1.84ms CPU time)
+
+Ran 2 tests for test/attacks/ReplayAttack.t.sol:ReplayAttackTest
+[PASS] test_replay_blocked_on_real_system() (gas: 309)
+[PASS] test_replay_succeeds_on_vulnerable() (gas: 178508)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.85ms (1.97ms CPU time)
+
+Ran 1 test for test/happy/HappyPath.t.sol:HappyPathTest
+[PASS] test_happy_propose_finalize_claim() (gas: 325185)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.29ms (158.50µs CPU time)
+
+Ran 1 test for test/invariants/BridgeInvariants.t.sol:BridgeInvariants
+[PASS] invariant_value_is_uint256() (runs: 256, calls: 128000, reverts: 0)
+
+╭-----------------+----------+--------+---------+----------╮
+| Contract        | Selector | Calls  | Reverts | Discards |
++==========================================================+
+| InvariantTarget | setValue | 128000 | 0       | 0        |
+╰-----------------+----------+--------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.68s (1.68s CPU time)
+
+Ran 7 test suites in 1.69s (1.71s CPU time): 9 tests passed, 0 failed, 0 skipped (9 total tests)

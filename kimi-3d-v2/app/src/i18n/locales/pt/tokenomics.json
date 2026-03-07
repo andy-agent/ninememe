@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "Tokenomia",
+    "title": "Economia de Token Duplo",
+    "subtitle": "NEUT para governança e staking, NC para liquidações e pagamentos. Um modelo econômico sustentável impulsionando o protocolo NeutralNet."
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "Governança e Staking",
+      "features": [
+        "Staking para elegibilidade de host",
+        "Direitos de voto em governança",
+        "Prioridade QoS e descontos em taxas",
+        "Captura de valor do crescimento do protocolo"
+      ],
+      "price": "Preço",
+      "staked": "Staked"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Créditos Neutros",
+      "features": [
+        "Token de liquidação vinculado ao USD",
+        "Créditos não transferíveis",
+        "Contabilidade de alta frequência off-chain",
+        "Compensação e liquidação periódicas"
+      ],
+      "peg": "Vínculo",
+      "circulating": "Em Circulação"
+    }
+  },
+  "flow": {
+    "badge": "Aperto de Mão Econômico",
+    "title": "Fluxo de Tokens",
+    "subtitle": "Ciclo econômico completo do pagamento do usuário aos ganhos do host",
+    "steps": {
+      "userPayment": {
+        "from": "Usuário",
+        "to": "Rede",
+        "desc": "Pagamento por serviços"
+      },
+      "hostEarnings": {
+        "from": "Rede",
+        "to": "Host",
+        "desc": "Ganhos do host"
+      },
+      "riskPool": {
+        "from": "Rede",
+        "to": "Risk Pool",
+        "desc": "Fundo de seguro"
+      },
+      "treasury": {
+        "from": "Rede",
+        "to": "Tesouraria",
+        "desc": "Taxas de protocolo"
+      },
+      "burn": {
+        "from": "Tesouraria",
+        "to": "Queima",
+        "desc": "Recompra e queima"
+      }
+    }
+  },
+  "allocation": {
+    "title": "Alocação de NEUT",
+    "subtitle": "Oferta total: 100 milhões de tokens NEUT, distribuídos entre stakeholders com cronogramas de vesting de longo prazo.",
+    "categories": {
+      "mining": "Mineração de Nós",
+      "ecosystem": "Fundo de Ecossistema",
+      "team": "Equipe",
+      "investors": "Investidores",
+      "liquidity": "Liquidez"
+    },
+    "totalSupply": "Oferta Total"
+  },
+  "deflation": {
+    "badge": "Mecanismo Deflacionário",
+    "title": "Economia de Token Sustentável",
+    "description": "30% das taxas de protocolo são usadas para recomprar e queimar tokens NEUT, criando pressão deflacionária à medida que o uso da rede cresce.",
+    "burned": "NEUT Queimados (24h)",
+    "features": [
+      "30% das taxas → Recompra e Queima",
+      "Oferta dinâmica baseada na atividade da rede",
+      "Incentivos de staking para detentores de longo prazo",
+      "Política de tesouraria anti-espiral da morte"
+    ]
+  }
+}

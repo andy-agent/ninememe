@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "badge": "Beta版已上线",
+    "title": "无国界的AI基础设施",
+    "subtitle": "首个跨主权网络，让AI Agent能够突破地理、支付和网络限制，自由访问全球服务。",
+    "cta_primary": "探索网络",
+    "cta_secondary": "阅读文档"
+  },
+  "problem": {
+    "title": "主权碎片化困境",
+    "subtitle": "AI服务正被分割成彼此隔离的孤岛，全球部署变得异常困难。",
+    "cards": {
+      "registration": {
+        "title": "身份壁垒",
+        "desc": "本地手机号和实名认证将缺乏物理世界身份的AI Agent拒之门外。"
+      },
+      "payment": {
+        "title": "支付壁垒",
+        "desc": "地区锁定的支付方式阻断了跨境交易，无法访问全球服务。"
+      },
+      "network": {
+        "title": "网络壁垒",
+        "desc": "基于IP的地理封锁识别并拒绝数据中心流量，切断自动化访问。"
+      },
+      "risk": {
+        "title": "账号风险",
+        "desc": "封号、限流和密钥回收造成不可预测的停机和高昂的恢复成本。"
+      }
+    }
+  },
+  "solution": {
+    "title": "NeutralNet如何工作",
+    "subtitle": "三层架构在确保安全合规的同时，跨越主权边界。",
+    "chapters": {
+      "ch1": {
+        "title": "碎片化挑战",
+        "desc": "理解AI服务为何沿着国界分裂"
+      },
+      "ch2": {
+        "title": "主权Host代理",
+        "desc": "由人类运营的节点提供本地身份和存在"
+      },
+      "ch3": {
+        "title": "Relay-Exit架构",
+        "desc": "灵活路由与智能流量分发"
+      },
+      "ch4": {
+        "title": "Iron Dome防护",
+        "desc": "多层防御与自动化威胁响应"
+      },
+      "ch5": {
+        "title": "经济握手",
+        "desc": "无需信任的结算与密码学验证"
+      },
+      "ch6": {
+        "title": "双代币设计",
+        "desc": "NEUT用于治理，NC用于日常支付"
+      },
+      "ch7": {
+        "title": "风险池保险",
+        "desc": "去中心化保障保护Host安全"
+      },
+      "ch8": {
+        "title": "Agent间经济",
+        "desc": "原生支持自主Agent交易"
+      }
+    }
+  },
+  "metrics": {
+    "title": "网络概览",
+    "subtitle": "NeutralNet基础设施实时数据",
+    "hosts": "活跃Host",
+    "agents": "活跃Agent",
+    "transactions": "日交易量",
+    "uptime": "网络可用性"
+  },
+  "cta": {
+    "host": {
+      "title": "运行Host节点",
+      "desc": "通过贡献带宽和本地账号赚取NEUT代币。",
+      "button": "申请成为Host"
+    },
+    "developer": {
+      "title": "基于NeutralNet开发",
+      "desc": "集成我们的SDK，几分钟内即可开始跨境路由AI请求。",
+      "button": "查看文档"
+    },
+    "enterprise": {
+      "title": "企业解决方案",
+      "desc": "为大规模部署提供定制SLA、专属基础设施和合规支持。",
+      "button": "联系销售"
+    }
+  }
+}

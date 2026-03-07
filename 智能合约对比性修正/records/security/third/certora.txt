@@ -1,0 +1,15 @@
+Compiling contracts/facets/BridgeCoreFacet.sol...
+
+/opt/homebrew/bin/solc had an error:
+ParserError: Source file requires different compiler version (current compiler 
+is 0.8.34+commit.80d5c536.Darwin.appleclang) - note that nightly builds are 
+considered to be strictly less than the released version
+ --> 
+/Users/cnyirui/git/projects/coin-vpn/智能合约/evm/contracts/facets/BridgeCoreFac
+et.sol:2:1:
+  |
+2 | pragma solidity 0.8.19;
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+

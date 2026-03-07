@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "Sicherheit",
+    "title": "Iron Dome 2.0",
+    "subtitle": "Mehrschichtige Verteidigung schützt das Netzwerk vor Missbrauch, mit automatisierter Bedrohungserkennung und dezentraler Versicherungsabdeckung."
+  },
+  "defense": {
+    "title": "Fünf-Schichten-Verteidigung",
+    "subtitle": "Mehrere Schutzschichten arbeiten zusammen",
+    "layers": {
+      "portBlocking": {
+        "name": "Port-Blockierung",
+        "desc": "Blockiert gefährliche Ports (SMTP, SSH)"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "Filtert bösartige Domains"
+      },
+      "snort": {
+        "name": "Snort-Erkennung",
+        "desc": "Echtzeit-Verkehrsanalyse"
+      },
+      "passiveSniff": {
+        "name": "Passive Erkennung",
+        "desc": "Verhaltensmuster-Überwachung"
+      },
+      "rateLimit": {
+        "name": "Ratenbegrenzung",
+        "desc": "Drosselung pro Verbindung"
+      }
+    },
+    "status": "Aktiv"
+  },
+  "circuitBreaker": {
+    "title": "Dreistufiger Leistungsschalter",
+    "subtitle": "Eskalierende Reaktion auf erkannte Bedrohungen",
+    "levels": {
+      "l1": {
+        "name": "Drosselung",
+        "trigger": "Rate übersteigt 5Mbps",
+        "action": "Auf 128Kbps begrenzen + Alarm"
+      },
+      "l2": {
+        "name": "Zurücksetzen",
+        "trigger": "Bestätigte bösartige Aktivität",
+        "action": "TCP RST + Stake einfrieren"
+      },
+      "l3": {
+        "name": "Isolierung",
+        "trigger": "Schwerwiegender Verstoß",
+        "action": "Vollständige Isolierung + Blacklist"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "Überprüfbare Ausführung",
+    "title": "Überprüfbare Beweiskette",
+    "description": "Jede Aktion wird protokolliert, kryptographisch signiert und überprüfbar. Unsere Beweiskette liefert manipulationssichere Netzwerkereignisnachweise für die Streitbeilegung.",
+    "features": [
+      "Regelsatz-Hash-Verpflichtung",
+      "Konfigurationssignaturen",
+      "Zufällige Sondenüberprüfung",
+      "Manipulationssichere Audit-Logs"
+    ],
+    "types": {
+      "config": "Konfig-Hash",
+      "signature": "Signatur",
+      "probe": "Sondenergebnis",
+      "event": "Ereignis-Log"
+    }
+  },
+  "riskPool": {
+    "badge": "Risk Pool",
+    "title": "Versicherungsabdeckung",
+    "subtitle": "Dezentrale Versicherung schützt Hosts vor irreversiblen Verlusten",
+    "calculator": {
+      "title": "Abdeckungsrechner",
+      "deductible": "Selbstbeteiligung",
+      "payoutCap": "Auszahlungsobergrenze",
+      "lossAmount": "Verlustbetrag (Simulation)",
+      "estimatedPayout": "Geschätzte Auszahlung",
+      "finalPayout": "Endgültige Auszahlung"
+    },
+    "stats": {
+      "balance": "Pool-Guthaben",
+      "capacity": "Kapazität",
+      "utilization": "Auslastung",
+      "claims": "Ansprüche (30T)"
+    }
+  }
+}

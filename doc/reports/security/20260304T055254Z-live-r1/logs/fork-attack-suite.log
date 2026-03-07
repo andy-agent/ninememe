@@ -1,0 +1,4 @@
+Compiling 20 files with Solc 0.8.19
+Solc 0.8.19 finished in 4.98s
+Compiler run successful!
+No tests found in project! Forge looks for functions that start with `test`

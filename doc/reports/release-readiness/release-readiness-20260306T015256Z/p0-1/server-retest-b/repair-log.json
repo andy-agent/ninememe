@@ -1,0 +1,37 @@
+[
+  {
+    "at": "2026-03-06T01:58:51.936Z",
+    "category": "e2e",
+    "action": "4round",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-4round-regression-20260306T015719-verify-20260306T015710Z.json"
+  },
+  {
+    "at": "2026-03-06T02:00:22.144Z",
+    "category": "e2e",
+    "action": "commercial",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/v6-commercial-closure-20260306T015851-verify-20260306T015710Z.json"
+  },
+  {
+    "at": "2026-03-06T02:00:23.408Z",
+    "category": "e2e",
+    "action": "failure-injection",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T015256Z/p0-1/server-retest-b/t7-failure-injection.json"
+  },
+  {
+    "at": "2026-03-06T02:00:23.512Z",
+    "category": "e2e",
+    "action": "run",
+    "result": "passed",
+    "detail": "attempt=0"
+  },
+  {
+    "at": "2026-03-06T02:00:52.429Z",
+    "category": "metadata",
+    "action": "sync-project-info",
+    "result": "passed",
+    "detail": "/Users/cnyirui/git/projects/coin-vpn/智能合约/项目信息测试基础信息.md"
+  }
+]

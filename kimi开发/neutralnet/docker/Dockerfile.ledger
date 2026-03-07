@@ -1,0 +1,37 @@
+# NeutralNet Ledger Service
+FROM neutralnet/base:latest AS builder
+
+USER root
+WORKDIR /build
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY services/ledger/ ./services/ledger/
+COPY pkg/ ./pkg/
+COPY proto/ ./proto/
+
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /build/ledger ./services/ledger/cmd/
+
+FROM alpine:3.19
+
+WORKDIR /app
+RUN apk add --no-cache ca-certificates curl
+RUN adduser -D -u 1000 ledger
+
+# 创建WAL目录
+RUN mkdir -p /app/wal /app/snapshots && chown -R ledger:ledger /app
+
+COPY --from=builder /build/ledger /app/ledger
+COPY --chown=ledger:ledger config/config.yaml /app/config/
+
+USER ledger
+
+EXPOSE 8080 9090
+
+VOLUME ["/app/wal", "/app/snapshots"]
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["/app/ledger"]

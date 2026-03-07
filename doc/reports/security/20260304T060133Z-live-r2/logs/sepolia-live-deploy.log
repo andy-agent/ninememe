@@ -1,0 +1,33 @@
+Compiling 1 files with Solc 0.8.19
+Solc 0.8.19 finished in 15.51s
+Compiler run successful!
+2026-03-04T06:04:45.985400Z  WARN foundry_evm_traces::debug::sources: failed to parse contract definitions for test/invariants/BondFuzz.t.sol
+2026-03-04T06:04:45.986043Z  WARN foundry_evm_traces::debug::sources: failed to parse contract definitions for test/utils/TestBase.sol
+2026-03-04T06:04:45.999441Z  WARN foundry_evm_traces::debug::sources: failed to parse contract definitions for test/echidna/BondEchidna.sol
+2026-03-04T06:04:48.240563Z  WARN foundry_fork_db::cache: Failed to read cache file err=Os { code: 2, kind: NotFound, message: "No such file or directory" } path="/Users/cnyirui/.foundry/cache/rpc/sepolia/10380645"
+2026-03-04T06:04:52.192973Z  WARN evm::traces::external: etherscan config not found
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 0.001000024 gwei
+
+Estimated total gas used for script: 17733876
+
+Estimated amount required: 0.000017734301613024 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/cnyirui/git/projects/coin-vpn/智能合约/new/broadcast/DeployAndNestedSmoke.s.sol/11155111/run-latest.json
+
+Sensitive values saved to: /Users/cnyirui/git/projects/coin-vpn/智能合约/new/cache/DeployAndNestedSmoke.s.sol/11155111/run-latest.json
+

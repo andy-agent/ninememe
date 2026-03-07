@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "개요",
+    "projects": "프로젝트",
+    "endpoints": "엔드포인트",
+    "sessions": "세션",
+    "policy": "정책 스튜디오",
+    "evidence": "증거 보관소",
+    "incidents": "사고",
+    "risk_pool": "리스크 풀",
+    "settlements": "결제",
+    "billing": "청구",
+    "agents": "에이전트",
+    "hosts": "호스트",
+    "rbac": "RBAC",
+    "audit": "감사 로그",
+    "api_keys": "API 키",
+    "integrations": "통합"
+  }
+}

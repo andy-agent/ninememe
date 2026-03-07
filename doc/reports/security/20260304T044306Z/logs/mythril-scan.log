@@ -1,0 +1,15 @@
+mythril.interfaces.cli [ERROR]: Traceback (most recent call last):
+  File "/Users/cnyirui/.local/pipx/venvs/mythril/lib/python3.11/site-packages/mythril/interfaces/cli.py", line 975, in parse_args_and_execute
+    address = load_code(disassembler, args)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnyirui/.local/pipx/venvs/mythril/lib/python3.11/site-packages/mythril/interfaces/cli.py", line 726, in load_code
+    address, _ = disassembler.load_from_solidity(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnyirui/.local/pipx/venvs/mythril/lib/python3.11/site-packages/mythril/mythril/mythril_disassembler.py", line 277, in load_from_solidity
+    solc_binary, self.solc_version = util.extract_binary(file)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cnyirui/.local/pipx/venvs/mythril/lib/python3.11/site-packages/mythril/ethereum/util.py", line 222, in extract_binary
+    with open(file) as f:
+         ^^^^^^^^^^
+OSError: [Errno 63] File name too long: '0x60806040526004361015610015575b366100f057005b6000803560e01c6301ffc9a71461002c575061000e565b346100ed5760207ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3601126100ed57600435907fffffffff00000000000000000000000000000000000000000000000000000000821682036100ed57602060ff6100e1847fffffffff00000000000000000000000000000000000000000000000000000000166000527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131f602052604060002090565b54166040519015158152f35b80fd5b60007fffffffff0000000000000000000000000000000000000000000000000000000081351681527fc8fcad8db84d3cc18b4c41d551ea0ee66dd599cde068d998e57d5e09332c131c60205273ffffffffffffffffffffffffffffffffffffffff604082205416801561017a57818091368280378136915af43d82803e15610176573d90f35b3d90fd5b60646040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602060248201527f4469616d6f6e643a2046756e6374696f6e20646f6573206e6f742065786973746044820152fdfea26469706673582212202ee29ceb9e7973319b9e6820b6f0d7d891299c4f5064798dc90f24ec5c62531e64736f6c63430008130033'
+

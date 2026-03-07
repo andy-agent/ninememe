@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "بنية تحتية للذكاء الاصطناعي عبر الحدود"
+  },
+  "nav": {
+    "architecture": "البنية",
+    "docs": "التوثيق",
+    "security": "الأمان",
+    "host": "كن مضيفاً",
+    "pricing": "الأسعار",
+    "tokenomics": "التوكنوميكس",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "console": "وحدة التحكم",
+    "dashboard": "لوحة التحكم",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج"
+  },
+  "footer": {
+    "product": "المنتج",
+    "resources": "الموارد",
+    "company": "الشركة",
+    "legal": "قانوني",
+    "copyright": "© 2025 NeutralNet. جميع الحقوق محفوظة.",
+    "terms": "شروط الخدمة",
+    "privacy": "سياسة الخصوصية",
+    "cookies": "سياسة ملفات تعريف الارتباط"
+  },
+  "actions": {
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "contactSales": "تواصل مع المبيعات",
+    "viewDocs": "عرض التوثيق",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "continue": "متابعة",
+    "apply": "تقديم"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "pending": "قيد الانتظار",
+    "completed": "مكتمل",
+    "failed": "فشل",
+    "loading": "جاري التحميل...",
+    "online": "متصل",
+    "offline": "غير متصل"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما",
+    "notFound": "الصفحة غير موجودة",
+    "unauthorized": "وصول غير مصرح به",
+    "networkError": "خطأ في الشبكة. يرجى المحاولة مرة أخرى."
+  }
+}

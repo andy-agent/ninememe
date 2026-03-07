@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "अवलोकन",
+    "projects": "परियोजनाएं",
+    "endpoints": "एंडपॉइंट",
+    "sessions": "सत्र",
+    "policy": "नीति स्टूडियो",
+    "evidence": "सबूत तिजोरी",
+    "incidents": "घटनाएं",
+    "risk_pool": "जोखिम पूल",
+    "settlements": "सेटलमेंट",
+    "billing": "बिलिंग",
+    "agents": "एजेंट",
+    "hosts": "होस्ट",
+    "rbac": "RBAC",
+    "audit": "ऑडिट लॉग",
+    "api_keys": "API कुंजी",
+    "integrations": "एकीकरण"
+  }
+}

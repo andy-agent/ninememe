@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>端点详情 · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body data-auth="1">
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span><span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">叙事首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/host/">Host 经济</a>
+          <a href="/tokenomics/">NEUT + NC</a>
+          <a href="/security/">Iron Dome 2.0</a>
+          <a href="/dashboard/">控制台</a>
+        </div>
+        <div class="nav-cta">
+          <span class="chip">已登录：<b id="userPill">—</b></span>
+          <a class="btn ghost" id="logoutBtn" href="javascript:void(0)">退出</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container section">
+    <div class="console appShell">
+      <aside class="sidebar reveal">
+<div class="badge"><i></i> Workspace</div>
+<div class="groupTitle">Operate</div>
+<a class="sideitem" href="/dashboard/">概览</a>
+<a class="sideitem active" href="endpoints.html">端点</a>
+<a class="sideitem" href="sessions.html">会话</a>
+<a class="sideitem" href="billing.html">账单</a>
+<a class="sideitem" href="events.html">事件中心</a>
+<div class="groupTitle">Build</div>
+<a class="sideitem" href="api_keys.html">API Keys</a>
+<a class="sideitem" href="/docs/">开发者文档</a>
+<div class="groupTitle">Risk & Compliance</div>
+<a class="sideitem" href="reports.html">报告</a>
+<a class="sideitem" href="offchain.html">链下账本</a>
+<a class="sideitem" href="kyc.html">KYC</a>
+<a class="sideitem" href="rbac.html">RBAC</a>
+<a class="sideitem" href="audit_logs.html">审计日志</a>
+        <div class="groupTitle">Protocol Ops</div>
+        <a class="sideitem" href="host_portal.html">Host Portal</a>
+        <a class="sideitem" href="risk_pool.html">风险池 / 赔付</a>
+        <a class="sideitem" href="netting_batches.html">清算批次</a>
+        <a class="sideitem" href="treasury.html">Treasury</a>
+        <a class="sideitem" href="policy_studio.html">Policy Studio</a>
+        <a class="sideitem" href="evidence_vault.html">Evidence Vault</a>
+        <a class="sideitem" href="disputes.html">争议仲裁</a>
+        <a class="sideitem" href="agents.html">Agents / A2A</a>
+        <a class="sideitem" href="integrations.html">Integrations</a>
+        <a class="sideitem" href="webhooks.html">Webhooks</a>
+        <a class="sideitem" href="notifications.html">通知中心</a>
+        <a class="sideitem" href="projects.html">Projects & Env</a>
+
+<div class="hr"></div><small>静态 Demo：展示“叙事驱动的协议控制台”信息结构。</small></aside>
+      <main class="grid" style="gap:18px">
+        
+<div class="card reveal tilt">
+  <div class="badge"><i></i> Endpoint Detail</div>
+  <h3 style="margin-top:10px">ep-gpt-01 · US · L2 Dedicated + SHA</h3>
+  <p>这里展示“端点作为协议资产”的叙事：主权、SLA、风控策略、成本结构、可用性与事件历史。</p>
+  <div class="hr"></div>
+  <div class="kpiRow">
+    <div class="kpiCard"><div class="v">99.6%</div><div class="k">近 30 天可用率</div><div class="spark"><img alt="" src="assets/placeholder.svg" style="width:100%;height:100%;object-fit:cover;opacity:.62"/></div></div>
+    <div class="kpiCard"><div class="v">760ms</div><div class="k">P95 延迟</div><div class="spark"><img alt="" src="assets/placeholder.svg" style="width:100%;height:100%;object-fit:cover;opacity:.62"/></div></div>
+    <div class="kpiCard"><div class="v">36h</div><div class="k">Ban Recovery</div><div class="spark"><img alt="" src="assets/placeholder.svg" style="width:100%;height:100%;object-fit:cover;opacity:.62"/></div></div>
+    <div class="kpiCard"><div class="v">0.015</div><div class="k">NC / call</div><div class="spark"><img alt="" src="assets/placeholder.svg" style="width:100%;height:100%;object-fit:cover;opacity:.62"/></div></div>
+  </div>
+  <div class="hr"></div>
+  <div class="grid two">
+    <div class="card" style="padding:14px; background:rgba(5,7,12,.25)">
+      <h3 style="margin:0 0 8px">Policy Profile</h3>
+      <div class="code"><span class="dim">hash</span> = keccak(policy + geo + rate + allowlist)</div>
+      <div style="margin-top:10px"><small>生产建议：可视化展示策略差异带来的风险与价格变化。</small></div>
+    </div>
+    <div class="card" style="padding:14px; background:rgba(5,7,12,.25)">
+      <h3 style="margin:0 0 8px">Handshake</h3>
+      <p style="margin:0; color:var(--muted)">创建 Session：冻结 NC 预算 + NEUT 质押，并生成可审计的结算路径。</p>
+      <div class="hr"></div>
+      <a class="btn primary demoToast" href="javascript:void(0)">创建握手（Demo）</a>
+      <a class="btn ghost" href="sessions.html">查看会话</a>
+    </div>
+  </div>
+</div>
+<div class="card reveal">
+  <div class="badge"><i></i> Incidents</div>
+  <h3 style="margin-top:10px">事件与证据链</h3>
+  <table class="table" style="margin-top:12px">
+    <tr><th>时间</th><th>类型</th><th>说明</th><th>级别</th><th></th></tr>
+    <tr><td>02-27</td><td>Degraded</td><td>Exit 拥塞导致延迟上升</td><td><span class="pill warn"><span class="s"></span>Medium</span></td><td><a class="btn ghost" href="event_rca.html">RCA</a></td></tr>
+    <tr><td>02-20</td><td>Ban</td><td>第三方风控触发封禁</td><td><span class="pill warn"><span class="s"></span>Medium</span></td><td><a class="btn ghost" href="event_rca.html">RCA</a></td></tr>
+  </table>
+</div>
+
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"><div class="title">—</div><div class="msg">—</div></div>
+  <script src="app.js"></script>
+</body>
+</html>

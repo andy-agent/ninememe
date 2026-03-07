@@ -1,0 +1,133 @@
+# AlertManager Configuration
+# 告警管理器配置
+
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'alerts@neutralnet.io'
+  smtp_auth_username: '${SMTP_USERNAME}'
+  smtp_auth_password: '${SMTP_PASSWORD}'
+  slack_api_url: '${SLACK_WEBHOOK_URL}'
+  pagerduty_url: 'https://events.pagerduty.com/v2/enqueue'
+  resolve_timeout: 5m
+
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
+
+route:
+  receiver: 'default'
+  group_by: ['alertname', 'severity', 'job']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  
+  routes:
+    # P0 alerts - immediate escalation
+    - match:
+        severity: p0
+      receiver: 'p0-escalation'
+      group_wait: 0s
+      repeat_interval: 5m
+      continue: true
+    
+    # P1 alerts - team notification
+    - match:
+        severity: p1
+      receiver: 'p1-notification'
+      group_wait: 30s
+      repeat_interval: 30m
+      continue: true
+    
+    # P2 alerts - informational
+    - match:
+        severity: p2
+      receiver: 'p2-notification'
+      group_wait: 1m
+      repeat_interval: 2h
+      continue: true
+    
+    # Database alerts to DBA team
+    - match_re:
+        team: dba
+      receiver: 'dba-team'
+      continue: true
+
+inhibit_rules:
+  - source_match:
+      severity: 'p0'
+    target_match:
+      severity: 'p1'
+    equal: ['alertname', 'job']
+  - source_match:
+      severity: 'p1'
+    target_match:
+      severity: 'p2'
+    equal: ['alertname', 'job']
+
+receivers:
+  - name: 'default'
+    slack_configs:
+      - channel: '#neutralnet-alerts'
+        title: '{{ .GroupLabels.alertname }}'
+        text: '{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}'
+
+  - name: 'p0-escalation'
+    pagerduty_configs:
+      - service_key: '${PAGERDUTY_SERVICE_KEY}'
+        severity: critical
+        description: '{{ .GroupLabels.alertname }}'
+        details:
+          summary: '{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}'
+          runbook: '{{ range .Alerts }}{{ .Annotations.runbook_url }}{{ end }}'
+    slack_configs:
+      - channel: '#neutralnet-p0'
+        title: ':rotating_light: P0 ALERT: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Summary:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Runbook:* {{ .Annotations.runbook_url }}
+          {{ end }}
+        send_resolved: true
+    webhook_configs:
+      - url: '${OPS_GENIE_WEBHOOK_URL}'
+        send_resolved: true
+
+  - name: 'p1-notification'
+    slack_configs:
+      - channel: '#neutralnet-p1'
+        title: ':warning: P1 Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Summary:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          {{ end }}
+        send_resolved: true
+
+  - name: 'p2-notification'
+    slack_configs:
+      - channel: '#neutralnet-info'
+        title: ':information_source: P2 Info: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Summary:* {{ .Annotations.summary }}
+          {{ end }}
+        send_resolved: true
+
+  - name: 'dba-team'
+    slack_configs:
+      - channel: '#dba-alerts'
+        title: 'DB Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Summary:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          {{ end }}
+        send_resolved: true
+    email_configs:
+      - to: 'dba@neutralnet.io'
+        subject: 'NeutralNet DB Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          {{ range .Alerts }}
+          Summary: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          {{ end }}

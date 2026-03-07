@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "Infraestrutura AI Transfronteiriça"
+  },
+  "nav": {
+    "architecture": "Arquitetura",
+    "docs": "Documentação",
+    "security": "Segurança",
+    "host": "Tornar-se Host",
+    "pricing": "Preços",
+    "tokenomics": "Tokenomia",
+    "login": "Entrar",
+    "signup": "Cadastrar",
+    "console": "Console",
+    "dashboard": "Painel",
+    "settings": "Configurações",
+    "logout": "Sair"
+  },
+  "footer": {
+    "product": "Produto",
+    "resources": "Recursos",
+    "company": "Empresa",
+    "legal": "Legal",
+    "copyright": "© 2025 NeutralNet. Todos os direitos reservados.",
+    "terms": "Termos de Serviço",
+    "privacy": "Política de Privacidade",
+    "cookies": "Política de Cookies"
+  },
+  "actions": {
+    "getStarted": "Começar",
+    "learnMore": "Saiba Mais",
+    "contactSales": "Contatar Vendas",
+    "viewDocs": "Ver Documentação",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "continue": "Continuar",
+    "apply": "Aplicar"
+  },
+  "status": {
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "pending": "Pendente",
+    "completed": "Concluído",
+    "failed": "Falhou",
+    "loading": "Carregando...",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "errors": {
+    "generic": "Algo deu errado",
+    "notFound": "Página não encontrada",
+    "unauthorized": "Acesso não autorizado",
+    "networkError": "Erro de rede. Por favor, tente novamente."
+  }
+}

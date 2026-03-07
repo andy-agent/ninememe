@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "概览",
+    "projects": "项目",
+    "endpoints": "端点",
+    "sessions": "会话",
+    "policy": "策略工作室",
+    "evidence": "证据库",
+    "incidents": "事件",
+    "risk_pool": "风险池",
+    "settlements": "结算",
+    "billing": "账单",
+    "agents": "代理",
+    "hosts": "主机",
+    "rbac": "权限管理",
+    "audit": "审计日志",
+    "api_keys": "API密钥",
+    "integrations": "集成"
+  }
+}

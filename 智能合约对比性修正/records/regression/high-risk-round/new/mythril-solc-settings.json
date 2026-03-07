@@ -1,0 +1,5 @@
+{
+  "optimizer": {"enabled": true, "runs": 20000},
+  "viaIR": true,
+  "remappings": ["bls-signatures/=lib/bls-signatures/src/"]
+}

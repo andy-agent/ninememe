@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "badge": "Now in Beta",
+    "title": "AI Infrastructure Without Borders",
+    "subtitle": "The first cross-sovereign network that lets AI agents access services globally—regardless of geography, payment systems, or network restrictions.",
+    "cta_primary": "Explore the Network",
+    "cta_secondary": "Read the Docs"
+  },
+  "problem": {
+    "title": "The Sovereignty Problem",
+    "subtitle": "AI services are being fragmented into isolated islands, making global deployment nearly impossible.",
+    "cards": {
+      "registration": {
+        "title": "Identity Barriers",
+        "desc": "Local phone numbers and identity verification lock out AI agents that lack physical-world credentials."
+      },
+      "payment": {
+        "title": "Payment Walls",
+        "desc": "Region-locked payment methods prevent cross-border transactions, blocking access to global services."
+      },
+      "network": {
+        "title": "Network Blocks",
+        "desc": "IP-based geo-blocking identifies and rejects data center traffic, cutting off automated access."
+      },
+      "risk": {
+        "title": "Account Risk",
+        "desc": "Bans, rate limits, and key revocations create unpredictable downtime and recovery costs."
+      }
+    }
+  },
+  "solution": {
+    "title": "How NeutralNet Works",
+    "subtitle": "A three-layer architecture that bridges sovereign boundaries while maintaining security and compliance.",
+    "chapters": {
+      "ch1": {
+        "title": "The Fragmentation Challenge",
+        "desc": "Understanding why AI services are splitting along national borders"
+      },
+      "ch2": {
+        "title": "Sovereign Host Agents",
+        "desc": "Human-operated nodes that provide local identity and presence"
+      },
+      "ch3": {
+        "title": "Relay-Exit Architecture",
+        "desc": "Flexible routing with intelligent traffic distribution"
+      },
+      "ch4": {
+        "title": "Iron Dome Protection",
+        "desc": "Multi-layer defense with automated threat response"
+      },
+      "ch5": {
+        "title": "Economic Handshake",
+        "desc": "Trustless settlement with cryptographic verification"
+      },
+      "ch6": {
+        "title": "Dual-Token Design",
+        "desc": "NEUT for governance, NC for everyday payments"
+      },
+      "ch7": {
+        "title": "Risk Pool Insurance",
+        "desc": "Decentralized coverage for Host protection"
+      },
+      "ch8": {
+        "title": "Agent-to-Agent Economy",
+        "desc": "Native support for autonomous agent transactions"
+      }
+    }
+  },
+  "metrics": {
+    "title": "Network at a Glance",
+    "subtitle": "Real-time statistics from the NeutralNet infrastructure",
+    "hosts": "Active Hosts",
+    "agents": "Active Agents",
+    "transactions": "Daily Transactions",
+    "uptime": "Network Uptime"
+  },
+  "cta": {
+    "host": {
+      "title": "Run a Host Node",
+      "desc": "Earn NEUT tokens by contributing bandwidth and local accounts to the network.",
+      "button": "Apply to Host"
+    },
+    "developer": {
+      "title": "Build with NeutralNet",
+      "desc": "Integrate our SDK and start routing AI requests across borders in minutes.",
+      "button": "View Documentation"
+    },
+    "enterprise": {
+      "title": "Enterprise Solutions",
+      "desc": "Custom SLAs, dedicated infrastructure, and compliance support for large deployments.",
+      "button": "Talk to Sales"
+    }
+  }
+}

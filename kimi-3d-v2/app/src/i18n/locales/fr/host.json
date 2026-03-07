@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "Devenir Hôte",
+    "title": "Gagnez des NEUT en Partageant des Ressources",
+    "subtitle": "Transformez votre bande passante inutilisée et vos comptes AI locaux en revenus passifs. Les nœuds hôtes alimentent l'infrastructure NeutralNet et gagnent des récompenses.",
+    "cta_primary": "Postuler Maintenant",
+    "cta_secondary": "Voir les Exigences"
+  },
+  "stats": {
+    "earnings": "Gains Mensuels",
+    "hosts": "Hôtes Actifs",
+    "uptime": "Disponibilité Moyenne",
+    "countries": "Pays Couverts"
+  },
+  "howItWorks": {
+    "title": "Comment Ça Marche",
+    "subtitle": "Trois étapes simples pour commencer à gagner",
+    "steps": {
+      "install": {
+        "title": "Installer",
+        "desc": "Téléchargez et installez le logiciel NeutralNet Host sur votre appareil"
+      },
+      "configure": {
+        "title": "Configurer",
+        "desc": "Configurez les paramètres de votre nœud et connectez vos comptes"
+      },
+      "earn": {
+        "title": "Gagner",
+        "desc": "Commencez à gagner des jetons NEUT lorsque votre nœud traite des requêtes"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "Calculateur de Gains",
+    "title": "Estimez Vos Gains",
+    "description": "Ajustez les curseurs pour voir vos gains mensuels potentiels en fonction de votre bande passante et de votre engagement de disponibilité.",
+    "bandwidth": "Bande Passante de Téléchargement",
+    "uptime": "Engagement de Disponibilité",
+    "estimated": "Gains Mensuels Estimés",
+    "bonus": "+ Récompenses NEUT",
+    "breakdown": {
+      "bandwidth": "Bande Passante",
+      "hosting": "Hébergement de Compte",
+      "appeals": "Service d'Appel"
+    }
+  },
+  "requirements": {
+    "title": "Exigences Hôte",
+    "subtitle": "Spécifications minimales pour exécuter un nœud NeutralNet",
+    "items": {
+      "upload": {
+        "label": "Vitesse de Téléchargement",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "Vitesse de Téléchargement",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "Disponibilité",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "IP Statique",
+        "value": "Préféré"
+      }
+    }
+  },
+  "protection": {
+    "badge": "Protection des Risques",
+    "title": "Protégé par Iron Dome 2.0",
+    "description": "Votre nœud est protégé par notre système de défense multicouche. Nous filtrons le trafic malveillant, gérons la réputation IP et fournissons une couverture d'assurance via le risk pool.",
+    "features": [
+      "Détection et blocage automatiques des menaces",
+      "Gestion de la réputation IP",
+      "Protection contre la responsabilité légale",
+      "Couverture d'assurance risk pool"
+    ]
+  },
+  "cta": {
+    "title": "Prêt à Devenir Hôte?",
+    "description": "Rejoignez plus de 1 247 hôtes gagnant des NEUT en alimentant l'infrastructure AI transfrontalière.",
+    "button": "Postuler pour Devenir Hôte"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "at": "2026-03-06T02:24:18.030Z",
+    "category": "connect",
+    "action": "initial-check",
+    "result": "failed",
+    "detail": "connect mismatch detected"
+  }
+]

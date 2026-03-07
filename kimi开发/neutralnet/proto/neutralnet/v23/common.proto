@@ -1,0 +1,159 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+
+// Common message types for NeutralNet V23
+
+// Service tier definitions
+enum ServiceTier {
+  TIER_UNSPECIFIED = 0;
+  TIER_L0 = 1;  // Relay-only
+  TIER_L1 = 2;  // Shared Exit
+  TIER_L2 = 3;  // Dedicated Exit + SHA
+}
+
+// Node types in the network
+enum NodeType {
+  NODE_TYPE_UNSPECIFIED = 0;
+  NODE_TYPE_RELAY = 1;
+  NODE_TYPE_EXIT = 2;
+  NODE_TYPE_SHA_API = 3;
+}
+
+// Geographic region codes
+enum Region {
+  REGION_UNSPECIFIED = 0;
+  REGION_US = 1;
+  REGION_EU = 2;
+  REGION_APAC = 3;
+  REGION_CN = 4;
+}
+
+// Model family supported by endpoints
+enum ModelFamily {
+  MODEL_FAMILY_UNSPECIFIED = 0;
+  MODEL_FAMILY_GPT = 1;
+  MODEL_FAMILY_CLAUDE = 2;
+  MODEL_FAMILY_GEMINI = 3;
+  MODEL_FAMILY_KIMI = 4;
+  MODEL_FAMILY_DEEPSEEK = 5;
+  MODEL_FAMILY_DOUBAO = 6;
+}
+
+// Health status of a node
+enum HealthStatus {
+  HEALTH_UNSPECIFIED = 0;
+  HEALTH_HEALTHY = 1;
+  HEALTH_DEGRADED = 2;
+  HEALTH_UNHEALTHY = 3;
+  HEALTH_OFFLINE = 4;
+}
+
+// Generic response wrapper
+message GenericResponse {
+  bool success = 1;
+  string error_code = 2;
+  string error_message = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+// Pagination parameters
+message Pagination {
+  int32 page = 1;
+  int32 page_size = 2;
+  int32 total = 3;
+}
+
+// Pricing structure for endpoints
+message Pricing {
+  double seat_fee_nc = 1;     // Fixed seat fee in NC
+  double per_call_nc = 2;     // Per-call fee in NC
+  double per_token_nc = 3;    // Per-token fee in NC
+  double per_kb_nc = 4;       // Per-KB data fee in NC
+}
+
+// SLA metrics for endpoints
+message SLAMetrics {
+  double availability = 1;           // Availability percentage (0-100)
+  int32 p95_latency_ms = 2;          // P95 latency in milliseconds
+  double appeal_success_rate = 3;    // Appeal success rate (0-1)
+  int32 recovery_time_s = 4;         // Recovery time in seconds
+  double dispute_rate = 5;           // Dispute rate (0-1)
+}
+
+// Reputation score components
+message Reputation {
+  double overall_score = 1;          // Overall reputation (0-100)
+  int32 total_sessions = 2;          // Total completed sessions
+  int32 successful_sessions = 3;     // Successful sessions
+  int32 failed_sessions = 4;         // Failed sessions
+  int32 appeal_cases = 5;            // Total appeal cases
+  int32 successful_appeals = 6;      // Successful appeals
+  google.protobuf.Timestamp last_updated = 7;
+}
+
+// Stake information
+message StakeInfo {
+  string staker_id = 1;
+  double amount_neut = 2;
+  double locked_neut = 3;
+  google.protobuf.Timestamp staked_at = 4;
+  int32 lock_period_days = 5;
+}
+
+// Signature for verification
+message Signature {
+  string algorithm = 1;              // Signature algorithm (e.g., "ed25519", "secp256k1")
+  bytes public_key = 2;
+  bytes signature = 3;
+  google.protobuf.Timestamp timestamp = 4;
+  string nonce = 5;
+}
+
+// Budget information for economic handshake
+message Budget {
+  double amount_nc = 1;
+  Signature signature = 2;
+  google.protobuf.Timestamp valid_until = 3;
+  string purpose = 4;
+}
+
+// Challenge for high-risk requests
+message Challenge {
+  string challenge_id = 1;
+  string challenge_type = 2;         // "pow", "stake", "rate_limit"
+  bytes challenge_data = 3;
+  int32 difficulty = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+// Challenge response
+message ChallengeResponse {
+  string challenge_id = 1;
+  bytes response_data = 2;
+  Signature signature = 3;
+}
+
+// Route summary for audit receipts
+message RouteSummary {
+  string relay_id = 1;
+  string exit_id = 2;
+  string sha_id = 3;
+  ServiceTier tier = 4;
+  Region region = 5;
+  repeated string hops = 6;
+}
+
+// Usage metrics for a session
+message UsageMetrics {
+  int64 input_tokens = 1;
+  int64 output_tokens = 2;
+  int64 total_bytes = 3;
+  int32 duration_ms = 4;
+  double cost_nc = 5;
+}

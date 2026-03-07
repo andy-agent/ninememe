@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "contract_a_files": 13,
+    "contract_b_files": 66
+  },
+  "outputs": [
+    "final/Final_Contract.sol",
+    "final/Audit_Report.md",
+    "final/Test_Suite.t.sol",
+    "final/Deployment_Script.s.sol",
+    "formal/FusionRules.spec"
+  ],
+  "stats": {
+    "semantic_unique_a": 44,
+    "semantic_unique_b": 63,
+    "high_risk_a": 1,
+    "high_risk_b": 2,
+    "avg_gas_a": 32788,
+    "avg_gas_b": 38647,
+    "avg_gas_c": 31431
+  },
+  "formal": {
+    "covered_invariants": [
+      "totalAssetsCorrectness",
+      "onlyAdminCanUpdateRelayers",
+      "stateTransitionValidity",
+      "noReentrancy"
+    ],
+    "functions_with_direct_obligations": [
+      "processMessage",
+      "withdrawProtocolBalance",
+      "proposeRoot",
+      "finalizeRoot",
+      "resolveChallenge",
+      "updateRelayers"
+    ],
+    "potential_violations_detected_by_static_heuristics": [
+      "resolveChallenge uses caller-provided proofValid; must be replaced by cryptographic proof verifier in production",
+      "sum(protocolBalance) requires ghost state for full formal proof"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-03-03T12:33:28.490Z",
+  "baseUrl": "https://v6.residential-agent.com",
+  "apiBaseUrl": "https://v6.residential-agent.com",
+  "regressionMode": "same-origin",
+  "requireChainAnchor": true,
+  "chainVerifyRpcUrl": "[disabled]",
+  "apiPrefix": "/api",
+  "vpnRoot": "/Users/cnyirui/git/projects/vpn",
+  "nodeSourceFiles": {
+    "uriFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket_node_uri.txt",
+    "confFile": "/Users/cnyirui/git/projects/vpn/ins_shadowrocket.conf",
+    "deployRecord": "/Users/cnyirui/git/projects/vpn/Direct_REALITY_XrayR_Deployment_Record_2026-02-22.md",
+    "statusPath": "/Users/cnyirui/git/projects/vpn/marzban/status-live.json",
+    "successPath": "/Users/cnyirui/git/projects/vpn/marzban/success_rate.json"
+  },
+  "simulatedHosts": [
+    {
+      "hostSimId": "sim-host-1",
+      "tag": "INS-US-REALITY",
+      "node": {
+        "host": "154.36.173.97",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-2",
+      "tag": "US-DIRECT-REALITY",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    },
+    {
+      "hostSimId": "sim-host-3",
+      "tag": "direct2602280001",
+      "node": {
+        "host": "75.40.140.25",
+        "port": 443,
+        "protocol": "vless"
+      },
+      "region": "US",
+      "p95LatencyMs": 112,
+      "successRate": 0.992,
+      "status": "正常",
+      "source": "vpn-node"
+    }
+  ],
+  "websiteChecks": [
+    {
+      "path": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/dashboard",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/dashboard/projects",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet V9",
+      "matched": true
+    },
+    {
+      "path": "/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/healthz",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "neutralnet-core status ok",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/project/intro",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "project.name=NeutralNet",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/blockchain/status",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "offchain-ledger-with-onchain-anchor",
+      "matched": true
+    },
+    {
+      "path": "/api/v1/demo/page",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "mustInclude": "NeutralNet",
+      "matched": true
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "name": "free-user-baseline",
+      "status": "failed",
+      "startedAt": "2026-03-03T12:33:24.860Z",
+      "endedAt": "2026-03-03T12:33:25.778Z",
+      "error": "HTTP 404 on /api/v1/blockchain/anchors?sessionId=e9ff3963-466c-4359-b468-ddf36dc7fa31&limit=20: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/blockchain/anchors</pre>\n</body>\n</html>\n"
+    },
+    {
+      "id": 2,
+      "name": "residential-user",
+      "status": "failed",
+      "startedAt": "2026-03-03T12:33:25.781Z",
+      "endedAt": "2026-03-03T12:33:26.682Z",
+      "error": "HTTP 404 on /api/v1/blockchain/anchors?sessionId=144a4b9e-cf69-4ff5-ae0f-8f5cfb7158c4&limit=20: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/blockchain/anchors</pre>\n</body>\n</html>\n"
+    },
+    {
+      "id": 3,
+      "name": "sha-user-fallback-region",
+      "status": "failed",
+      "startedAt": "2026-03-03T12:33:26.682Z",
+      "endedAt": "2026-03-03T12:33:27.597Z",
+      "error": "HTTP 404 on /api/v1/blockchain/anchors?sessionId=80c72fdb-6a68-4641-bdd0-b3eca6d6ab0a&limit=20: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/blockchain/anchors</pre>\n</body>\n</html>\n"
+    },
+    {
+      "id": 4,
+      "name": "compat-alias-user",
+      "status": "failed",
+      "startedAt": "2026-03-03T12:33:27.597Z",
+      "endedAt": "2026-03-03T12:33:28.490Z",
+      "error": "HTTP 404 on /api/v1/blockchain/anchors?sessionId=21e4e06f-236d-4ccf-a952-04bfb446621d&limit=20: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/blockchain/anchors</pre>\n</body>\n</html>\n"
+    }
+  ],
+  "summary": {
+    "totalRounds": 4,
+    "passedRounds": 0,
+    "failedRounds": 4,
+    "websiteChecksPassed": true
+  }
+}

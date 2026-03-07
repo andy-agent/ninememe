@@ -1,0 +1,4 @@
+jq: error: syntax error, unexpected INVALID_CHARACTER (Unix shell quoting issues?) at <top-level>, line 1:
+.transactions[] | select(.transactionType==\"CREATE\" and .contractName==\"Diamond\") | .contractAddress                                           
+jq: 1 compile error
+/Users/cnyirui/git/projects/coin-vpn/doc/reports/security/20260304T055254Z-live-r1/sepolia-live-readonly-postdeploy.json

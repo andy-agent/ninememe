@@ -1,0 +1,19 @@
+[package]
+name = "settlement-layer"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "settlement_layer"
+
+[features]
+default = []
+no-entrypoint = []
+
+[dependencies]
+anchor-lang = "0.29.0"
+anchor-spl = "0.29.0"
+solana-program = "1.16"
+blake3 = "1.5"
+groth16-solana = "0.0.3"

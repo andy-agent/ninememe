@@ -1,0 +1,50 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "跨主权AI基础设施协议"
+  },
+  "nav": {
+    "architecture": "架构",
+    "host": "Host",
+    "tokenomics": "代币经济",
+    "security": "安全",
+    "docs": "文档",
+    "console": "控制台"
+  },
+  "actions": {
+    "confirm": "确认",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "search": "搜索",
+    "filter": "筛选",
+    "export": "导出",
+    "explore": "探索",
+    "getStarted": "开始使用",
+    "learnMore": "了解更多",
+    "apply": "申请",
+    "connect": "连接"
+  },
+  "status": {
+    "ok": "正常",
+    "warning": "警告",
+    "critical": "严重",
+    "unknown": "未知",
+    "processing": "处理中",
+    "pending": "待处理",
+    "completed": "已完成",
+    "failed": "失败",
+    "active": "活跃",
+    "inactive": "非活跃"
+  },
+  "units": {
+    "ms": "毫秒",
+    "mbps": "Mbps",
+    "gbps": "Gbps",
+    "usd": "美元",
+    "neut": "NEUT",
+    "nc": "NC"
+  }
+}

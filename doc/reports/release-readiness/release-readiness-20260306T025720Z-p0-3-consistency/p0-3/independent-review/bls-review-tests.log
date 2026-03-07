@@ -1,0 +1,20 @@
+No files changed, compilation skipped
+2026-03-06T02:58:12.451436Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/BLSSignatureLength.t.sol:BLSSignatureLengthTest
+[PASS] test_attack_invalid_signature_length_is_rejected() (gas: 313007)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.61ms (605.00µs CPU time)
+
+Ran 1 test for test/attacks/BLSPubkeyEncoding.t.sol:BLSPubkeyEncodingTest
+[PASS] test_attack_invalid_pubkey_encoding_is_rejected() (gas: 313428)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.61ms (607.00µs CPU time)
+
+Ran 1 test for test/attacks/BLSEmptySignature.t.sol:BLSEmptySignatureTest
+[PASS] test_attack_empty_signature_is_rejected() (gas: 312771)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.60ms (607.79µs CPU time)
+
+Ran 1 test for test/attacks/BLSMalleability.t.sol:BLSMalleabilityTest
+[PASS] test_attack_high_s_signature_is_rejected() (gas: 320224)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.60ms (567.50µs CPU time)
+
+Ran 4 test suites in 109.75ms (14.42ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

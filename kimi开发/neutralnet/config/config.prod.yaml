@@ -1,0 +1,139 @@
+# NeutralNet Configuration - Production Environment
+# 生产环境配置
+
+environment: production
+log_level: warn
+
+# Server Configuration
+server:
+  http_port: 8080
+  grpc_port: 50051
+  metrics_port: 9090
+  read_timeout: 30s
+  write_timeout: 30s
+  idle_timeout: 120s
+
+# Database Configuration
+database:
+  postgres:
+    host: ${DB_HOST}
+    port: 5432
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
+    database: neutralnet
+    ssl_mode: require
+    max_open_conns: 100
+    max_idle_conns: 50
+    conn_max_lifetime: 1h
+  
+  redis:
+    host: ${REDIS_HOST}
+    port: 6379
+    password: ${REDIS_PASSWORD}
+    database: 0
+    pool_size: 100
+    min_idle_conns: 20
+
+# Registry Configuration - HA Setup
+registry:
+  heartbeat_interval: 30s
+  heartbeat_timeout: 90s
+  cleanup_interval: 5m
+  default_ttl: 24h
+  replication_factor: 3
+  cluster_nodes:
+    - registry-1:8080
+    - registry-2:8080
+    - registry-3:8080
+
+# Routing Configuration
+routing:
+  algorithm: weighted_round_robin
+  health_check_interval: 10s
+  health_check_timeout: 5s
+  max_failures: 3
+  failure_reset_interval: 60s
+  enable_fallback: true
+
+# Ledger Configuration - High Availability
+ledger:
+  wal_dir: /app/wal
+  snapshot_dir: /app/snapshots
+  snapshot_interval: 30m
+  max_wal_size: 1GB
+  sync_interval: 1s
+  settlement_interval: 24h
+  replication:
+    enabled: true
+    primary: ledger-primary:8080
+    replicas:
+      - ledger-replica:8080
+  s3_backup:
+    enabled: true
+    bucket: ${WAL_BACKUP_BUCKET}
+    region: ${AWS_REGION}
+
+# Circuit Breaker Configuration
+circuit_breaker:
+  level1_threshold: 5
+  level2_threshold: 15
+  level3_threshold: 30
+  level1_action: throttle
+  level2_action: freeze
+  level3_action: ban
+  recovery_interval: 600s
+  auto_recovery: true
+
+# SLA Configuration
+sla:
+  availability_target: 99.9
+  p95_latency_ms: 200
+  appeal_success_rate: 98.0
+  max_recovery_time_seconds: 300
+
+# Economic Configuration
+economic:
+  min_budget_nc: 10
+  max_budget_nc: 10000000
+  default_quota_multiplier: 1.5
+  pow_difficulty: 5
+  challenge_timeout: 60s
+  risk_pool_reserve_ratio: 0.05
+
+# Observability Configuration
+observability:
+  metrics_enabled: true
+  tracing_enabled: true
+  logging_enabled: true
+  jaeger_endpoint: http://tempo:4317
+  prometheus_pushgateway: ""
+  log_format: json
+  sampling_rate: 0.1
+
+# Security Configuration
+security:
+  jwt_secret: ${JWT_SECRET}
+  api_key_header: X-API-Key
+  rate_limit_requests: 10000
+  rate_limit_window: 60s
+  enable_tls: true
+  tls_cert: /app/certs/tls.crt
+  tls_key: /app/certs/tls.key
+
+# Feature Flags
+features:
+  enable_sha: true
+  enable_circuit_breaker: true
+  enable_economic_handshake: true
+  enable_audit_receipts: true
+  enable_appeals: true
+  enable_auto_scaling: true
+
+# Auto-scaling Configuration
+auto_scaling:
+  min_replicas: 3
+  max_replicas: 20
+  target_cpu_utilization: 70
+  target_memory_utilization: 80
+  scale_up_cooldown: 60s
+  scale_down_cooldown: 300s

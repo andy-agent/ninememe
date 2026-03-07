@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-03-04T04:19:45.085Z",
+  "contracts": [
+    {
+      "contract": "BridgeCoreFacet",
+      "stateVarCount": 0,
+      "storage": []
+    },
+    {
+      "contract": "DiamondCutFacet",
+      "stateVarCount": 0,
+      "storage": []
+    },
+    {
+      "contract": "DiamondLoupeFacet",
+      "stateVarCount": 0,
+      "storage": []
+    },
+    {
+      "contract": "EmergencyFacet",
+      "stateVarCount": 0,
+      "storage": []
+    },
+    {
+      "contract": "GovernanceFacet",
+      "stateVarCount": 0,
+      "storage": []
+    },
+    {
+      "contract": "OwnershipFacet",
+      "stateVarCount": 0,
+      "storage": []
+    }
+  ],
+  "failedContracts": [],
+  "passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-03-06T02:01:06Z",
+  "gate": "P0-1",
+  "status": "FAIL",
+  "checks": {
+    "vitest": "PASS",
+    "typecheck": "PASS",
+    "staticPolicyCheck": "PASS",
+    "serverEnvProbe": "PASS",
+    "serverPolicyCheck": "FAIL"
+  },
+  "evidence": {
+    "policyFile": "/Users/cnyirui/git/projects/coin-vpn/codex开发/neutralnet-core/src/services/blockchain/evmChainGateway.ts",
+    "testFile": "/Users/cnyirui/git/projects/coin-vpn/codex开发/neutralnet-core/tests/unit/productionSigningPolicy.test.ts",
+    "serverPolicyFile": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T020101Z/p0-1/server-policy-check.json",
+    "sanitizedEnvChecklist": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T020101Z/p0-1/server-env-sanitized.txt"
+  }
+}

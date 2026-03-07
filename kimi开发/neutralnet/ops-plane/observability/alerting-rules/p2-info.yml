@@ -1,0 +1,112 @@
+# P2 Info Alerts
+# P2级信息告警 - 需要关注但非紧急
+
+groups:
+  - name: p2_info
+    interval: 1m
+    rules:
+      # Pod Restart
+      - alert: PodRestart
+        expr: |
+          increase(kube_pod_container_status_restarts_total[1h]) > 0
+        for: 0m
+        labels:
+          severity: p2
+          team: sre
+        annotations:
+          summary: "Pod {{ $labels.pod }} has restarted"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/pod-restart"
+
+      # Disk Space Warning
+      - alert: DiskSpaceWarning
+        expr: |
+          (
+            node_filesystem_avail_bytes{mountpoint="/"}
+            /
+            node_filesystem_size_bytes{mountpoint="/"}
+          ) < 0.2
+        for: 5m
+        labels:
+          severity: p2
+          team: sre
+        annotations:
+          summary: "Low disk space on {{ $labels.instance }}"
+          description: "Disk space is below 20% on {{ $labels.instance }}"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/disk-space-warning"
+
+      # Circuit Breaker Level 1
+      - alert: CircuitBreakerLevel1
+        expr: circuit_breaker_level == 1
+        for: 5m
+        labels:
+          severity: p2
+          team: sre
+        annotations:
+          summary: "Circuit breaker level 1 triggered"
+          description: "Endpoint {{ $labels.endpoint_id }} has triggered level 1 circuit breaker"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/circuit-breaker-l1"
+
+      # Slow Queries
+      - alert: SlowQueries
+        expr: |
+          rate(pg_stat_statements_calls[5m]) > 0
+          and
+          (
+            pg_stat_statements_mean_time / 1000
+          ) > 0.5
+        for: 10m
+        labels:
+          severity: p2
+          team: dba
+        annotations:
+          summary: "Slow queries detected"
+          description: "Average query time is {{ $value }}s"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/slow-queries"
+
+      # Cache Hit Ratio Low
+      - alert: CacheHitRatioLow
+        expr: |
+          (
+            redis_keyspace_hits_total
+            /
+            (redis_keyspace_hits_total + redis_keyspace_misses_total)
+          ) < 0.8
+        for: 10m
+        labels:
+          severity: p2
+          team: sre
+        annotations:
+          summary: "Redis cache hit ratio low"
+          description: "Cache hit ratio is {{ $value | humanizePercentage }}"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/cache-hit-ratio"
+
+      # High Appeal Rate
+      - alert: HighAppealRate
+        expr: |
+          (
+            rate(appeal_cases_created_total[1h])
+            /
+            rate(sessions_closed_total[1h])
+          ) > 0.05
+        for: 10m
+        labels:
+          severity: p2
+          team: ops
+        annotations:
+          summary: "High appeal rate"
+          description: "Appeal rate is {{ $value | humanizePercentage }}"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/high-appeal-rate"
+
+      # Backup Age Warning
+      - alert: BackupAgeWarning
+        expr: |
+          time() - max(ledger_snapshot_timestamp) > 3600
+        for: 5m
+        labels:
+          severity: p2
+          team: sre
+        annotations:
+          summary: "Ledger snapshot is stale"
+          description: "Last snapshot was {{ $value | humanizeDuration }} ago"
+          runbook_url: "https://wiki.neutralnet.io/runbooks/backup-age"

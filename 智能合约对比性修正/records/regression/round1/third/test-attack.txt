@@ -1,0 +1,21 @@
+
+> coin-vpn-crosschain-contracts@0.1.0 test:attack
+> hardhat test test/attack/security.red.test.ts
+
+WARNING: You are currently using Node.js v25.6.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+
+
+
+  Attack-first TDD: Bridge Security
+    ✔ rejects malformed cross-chain message length (443ms)
+    ✔ rejects signer bitmap below 3/5 threshold (82ms)
+    ✔ blocks nonce replay after first successful execution (56ms)
+    ✔ prevents non-admin callers from performing diamond cut (59ms)
+    ✔ prevents unauthorized pause operation (53ms)
+    ✔ resists callback reentrancy on recipient fallback (68ms)
+    ✔ caps callback gas and reverts griefing receiver without burning nonce (76ms)
+
+
+  7 passing (840ms)
+

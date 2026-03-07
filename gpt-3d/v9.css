@@ -1,0 +1,180 @@
+/* NeutralNet V9 Cinematic Layer (adds to existing design system)
+   - Keeps infra/finance restraint
+   - Adds parameter console + cinematic stage layout
+*/
+
+.v9HeroGrid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:24px;
+  align-items: stretch;
+}
+
+@media (max-width: 980px){
+  .v9HeroGrid{ grid-template-columns: 1fr; }
+}
+
+.v9StageWrap{
+  position: relative;
+  border: 1px solid var(--border);
+  background: radial-gradient(1200px 800px at 20% 15%, rgba(0,102,255,.12), transparent 55%),
+              radial-gradient(900px 700px at 70% 60%, rgba(0,255,102,.06), transparent 50%),
+              linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.v9StageCanvas{
+  position:absolute;
+  inset:0;
+}
+
+.v9StageOverlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: radial-gradient(900px 600px at 50% 35%, rgba(255,255,255,.05), transparent 60%);
+}
+
+.v9StageHUD{
+  position:absolute;
+  left:14px;
+  top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  pointer-events:auto;
+}
+
+.v9HUDRow{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.v9Pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(10,10,15,.55);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  color: var(--text2);
+  font-size:12px;
+  letter-spacing:.02em;
+}
+.v9Pill b{ color: var(--text); font-weight:600; }
+.v9Dot{
+  width:8px; height:8px; border-radius:999px;
+  background: rgba(0,102,255,.85);
+  box-shadow: 0 0 18px rgba(0,102,255,.25);
+}
+
+.v9Panel{
+  border: 1px solid var(--border);
+  background: rgba(18,18,26,.72);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.v9Panel h3{
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text3);
+}
+
+.v9Grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+@media (max-width: 980px){
+  .v9Grid2{ grid-template-columns: 1fr; }
+}
+
+.v9Field{
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255,255,255,.02);
+}
+.v9Field .row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 8px;
+}
+.v9Field .label{
+  font-size:12px;
+  color: var(--text2);
+}
+.v9Field .value{
+  font-variant-numeric: tabular-nums;
+  font-size:12px;
+  color: var(--text);
+}
+.v9Field input[type="range"]{
+  width:100%;
+  accent-color: var(--primary);
+}
+
+.v9Charts{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:10px;
+  margin-top: 10px;
+}
+
+.v9Chart{
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.12);
+  border-radius: 12px;
+  padding: 10px;
+}
+.v9Chart .title{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom: 8px;
+  color: var(--text2);
+  font-size:12px;
+}
+.v9Chart canvas{
+  width:100%;
+  height:86px;
+  display:block;
+}
+
+.v9ChapterActions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top: 10px;
+}
+.v9ChapterActions .btn{
+  padding:10px 12px;
+  font-size:12px;
+}
+
+.v9ChapterParam{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255,255,255,.10);
+}
+.v9ChapterParam .hint{
+  color: var(--text3);
+  font-size:12px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.v9BadgeLink{
+  cursor:pointer;
+}

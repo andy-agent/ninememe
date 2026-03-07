@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "ドキュメント",
+    "title": "NeutralNet ドキュメント",
+    "subtitle": "NeutralNetをアプリケーションに統合するために必要なすべて。SDK、APIリファレンス、実践的な例。"
+  },
+  "sidebar": {
+    "gettingStarted": "はじめに",
+    "apiReference": "APIリファレンス",
+    "sections": {
+      "quickstart": "クイックスタート",
+      "installation": "インストール",
+      "authentication": "認証",
+      "sessions": "セッション",
+      "routing": "ルーティング",
+      "errors": "エラー処理"
+    },
+    "apiEndpoints": {
+      "sessions": "セッション",
+      "endpoints": "エンドポイント",
+      "settlements": "決済",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "クイックスタート",
+    "description": "数分でNeutralNetを始めましょう。このガイドでは、最初のセッションを作成し、最初のAPI呼び出しを行う手順を説明します。"
+  },
+  "installation": {
+    "title": "インストール",
+    "description": "お好みのパッケージマネージャーを使用してNeutralNet SDKをインストールします：",
+    "terminal": "ターミナル"
+  },
+  "codeExample": {
+    "title": "最初の呼び出しを行う",
+    "description": "セッションを作成して最初のAPI呼び出しを行います：",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "コピー",
+    "copied": "コピーしました"
+  },
+  "nextSteps": {
+    "title": "次のステップ",
+    "items": [
+      "セッションライフサイクルと管理について学ぶ",
+      "ルーティングオプションと階層選択を探索する",
+      "リアルタイム更新のためにWebhookを設定する",
+      "エラー処理と再試行ロジックを実装する"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "APIエンドポイント",
+    "methods": {
+      "createSession": "新しいセッションを作成",
+      "getSession": "セッション詳細を取得",
+      "handshake": "ハンドシェイクを完了",
+      "call": "API呼び出しを行う",
+      "close": "セッションを閉じる"
+    }
+  },
+  "support": {
+    "title": "ヘルプが必要ですか？",
+    "description": "開発者コミュニティに参加するか、サポートチームにお問い合わせください。",
+    "discord": "Discordに参加",
+    "contact": "サポートに連絡"
+  }
+}

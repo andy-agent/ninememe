@@ -1,0 +1,56 @@
+Compiling 35 files with Solc 0.8.19
+Solc 0.8.19 finished in 58.08ms
+Error: Compiler run failed:
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:26:5:
+   |
+26 |     function assertTrue(bool ok, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:30:5:
+   |
+30 |     function assertEq(uint256 a, uint256 b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:34:5:
+   |
+34 |     function assertEq(address a, address b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/utils/TestBase.sol:38:5:
+   |
+38 |     function assertEq(bytes32 a, bytes32 b, string memory err) internal {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> test/defenses/LoupeIntegrity.t.sol:19:9:
+   |
+19 |         assertEq(
+   |         ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> test/defenses/LoupeIntegrity.t.sol:24:9:
+   |
+24 |         assertEq(
+   |         ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> test/defenses/LoupeIntegrity.t.sol:29:9:
+   |
+29 |         assertEq(
+   |         ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> test/defenses/LoupeIntegrity.t.sol:34:9:
+   |
+34 |         assertTrue(
+   |         ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> test/defenses/LoupeIntegrity.t.sol:38:9:
+   |
+38 |         assertEq(
+   |         ^ (Relevant source part starts here and spans across multiple lines).

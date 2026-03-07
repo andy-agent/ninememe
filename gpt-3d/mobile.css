@@ -1,0 +1,27 @@
+/* mobile menu */
+.mobileMenu{
+  display:none;
+  position: absolute;
+  top: 58px;
+  left: 22px;
+  right: 22px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(35,55,89,.7);
+  background: rgba(11,18,32,.78);
+  box-shadow: 0 14px 40px rgba(0,0,0,.55);
+}
+.mobileMenu a{
+  display:block;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid transparent;
+  color: var(--muted);
+  font-weight:600;
+  font-size:14px;
+}
+.mobileMenu a:hover{ background: rgba(5,7,12,.35); color: var(--text)}
+.mobileMenu.open{ display:block; }
+@media (max-width: 980px){
+  .mobileMenu{ display:none; }
+}

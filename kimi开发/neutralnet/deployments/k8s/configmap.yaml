@@ -1,0 +1,28 @@
+# NeutralNet ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: neutralnet-config
+  namespace: neutralnet
+data:
+  NN_ENV: "production"
+  NN_LOG_LEVEL: "info"
+  NN_CONFIG_PATH: "/app/config/config.prod.yaml"
+  
+  # Database
+  DB_HOST: "postgres-primary.neutralnet.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "neutralnet"
+  DB_SSL_MODE: "require"
+  
+  # Redis
+  REDIS_HOST: "redis-master.neutralnet.svc.cluster.local"
+  REDIS_PORT: "6379"
+  
+  # Services
+  REGISTRY_URL: "http://registry-lb.neutralnet.svc.cluster.local"
+  LEDGER_URL: "http://ledger-primary.neutralnet.svc.cluster.local"
+  
+  # Observability
+  JAEGER_ENDPOINT: "http://tempo.monitoring.svc.cluster.local:4317"
+  PROMETHEUS_ENABLED: "true"

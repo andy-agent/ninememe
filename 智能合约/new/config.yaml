@@ -1,0 +1,6 @@
+testMode: property
+seqLen: 64
+testLimit: 10000
+shrinkLimit: 2000
+workers: 2
+corpusDir: security/echidna-corpus

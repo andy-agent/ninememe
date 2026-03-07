@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "badge": "Beta Jetzt Verfügbar",
+    "title": "Grenzenlose AI-Infrastruktur",
+    "subtitle": "Das erste grenzüberschreitende Netzwerk, das AI-Agenten ermöglicht, weltweit auf Dienste zuzugreifen—unabhängig von Geografie, Zahlungssystemen oder Netzwerkbeschränkungen.",
+    "cta_primary": "Netzwerk Erkunden",
+    "cta_secondary": "Dokumentation Lesen"
+  },
+  "problem": {
+    "title": "Das Souveränitäts-Fragmentierungsproblem",
+    "subtitle": "AI-Dienste werden in isolierte Inseln fragmentiert, was eine globale Bereitstellung extrem schwierig macht.",
+    "cards": {
+      "registration": {
+        "title": "Identitätsbarrieren",
+        "desc": "Lokale Telefonnummern und Identitätsverifizierung schließen AI-Agenten aus, die keine physische Welt-Identität haben."
+      },
+      "payment": {
+        "title": "Zahlungsbarrieren",
+        "desc": "Regionsgebundene Zahlungsmethoden blockieren grenzüberschreitende Transaktionen und verhindern den Zugriff auf globale Dienste."
+      },
+      "network": {
+        "title": "Netzwerkbarrieren",
+        "desc": "IP-basiertes Geo-Blocking erkennt und blockiert Datenverkehr aus Rechenzentren und unterbricht automatisierten Zugriff."
+      },
+      "risk": {
+        "title": "Kontorisiko",
+        "desc": "Sperren, Ratenbegrenzungen und Schlüsselrückrufe verursachen unvorhersehbare Ausfallzeiten und hohe Wiederherstellungskosten."
+      }
+    }
+  },
+  "solution": {
+    "title": "Wie NeutralNet Funktioniert",
+    "subtitle": "Eine Drei-Schicht-Architektur, die souveräne Grenzen überbrückt und dabei Sicherheit und Compliance gewährleistet.",
+    "chapters": {
+      "ch1": {
+        "title": "Die Fragmentierungsherausforderung",
+        "desc": "Verstehen, warum sich AI-Dienste entlang nationaler Grenzen spalten"
+      },
+      "ch2": {
+        "title": "Souveräne Host-Agenten",
+        "desc": "Von Menschen betriebene Knoten bieten lokale Identität und Präsenz"
+      },
+      "ch3": {
+        "title": "Relay-Exit-Architektur",
+        "desc": "Flexible Weiterleitung und intelligenter Datenverkehr"
+      },
+      "ch4": {
+        "title": "Iron Dome-Schutz",
+        "desc": "Mehrschichtige Verteidigung und automatisierte Bedrohungsreaktion"
+      },
+      "ch5": {
+        "title": "Ökonomischer Handschlag",
+        "desc": "Vertrauenslose Abwicklung und kryptographische Verifizierung"
+      },
+      "ch6": {
+        "title": "Dual-Token-Design",
+        "desc": "NEUT für Governance, NC für tägliche Zahlungen"
+      },
+      "ch7": {
+        "title": "Risk Pool-Versicherung",
+        "desc": "Dezentrale Abdeckung zum Schutz von Hosts"
+      },
+      "ch8": {
+        "title": "Agent-zu-Agent-Ökonomie",
+        "desc": "Native Unterstützung für autonome Agententransaktionen"
+      }
+    }
+  },
+  "metrics": {
+    "title": "Netzwerk-Überblick",
+    "subtitle": "Echtzeitdaten der NeutralNet-Infrastruktur",
+    "hosts": "Aktive Hosts",
+    "agents": "Aktive Agenten",
+    "transactions": "Tägliche Transaktionen",
+    "uptime": "Netzwerk-Verfügbarkeit"
+  },
+  "cta": {
+    "host": {
+      "title": "Host-Knoten Betreiben",
+      "desc": "Verdienen Sie NEUT-Token durch Beitrag von Bandbreite und lokalen Konten.",
+      "button": "Als Host Bewerben"
+    },
+    "developer": {
+      "title": "Mit NeutralNet Entwickeln",
+      "desc": "Integrieren Sie unser SDK und beginnen Sie in Minuten mit der Weiterleitung grenzüberschreitender AI-Anfragen.",
+      "button": "Dokumentation Ansehen"
+    },
+    "enterprise": {
+      "title": "Enterprise-Lösungen",
+      "desc": "Benutzerdefinierte SLAs, dedizierte Infrastruktur und Compliance-Support für große Bereitstellungen.",
+      "button": "Vertrieb Kontaktieren"
+    }
+  }
+}

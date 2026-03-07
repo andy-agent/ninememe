@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-03-06T05:16:21Z",
+  "sessionId": "release-readiness-20260306T051614Z-p1-minstake-check",
+  "outDir": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check",
+  "steps": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/steps.tsv",
+  "artifacts": {
+    "p0_1": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-1/key-signer-hardening.json",
+    "p0_2": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-2/control-plane-lock-matrix.json",
+    "p0_3": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-3/f07-signoff.json",
+    "p0_4": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-4/rollback-timing.json",
+    "p1_all": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p1-all/p1-checklist.json"
+  },
+  "extras": {
+    "p0_3IndependentReview": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-3/independent-review/independent-review-signoff.json",
+    "p0_4MainnetRpcProbe": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-4/mainnet-rpc-probe.json",
+    "p0_4RollbackDrill": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T051614Z-p1-minstake-check/p0-4/rollback-drill.json"
+  }
+}

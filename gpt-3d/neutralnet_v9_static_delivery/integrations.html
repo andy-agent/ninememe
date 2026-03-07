@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Integrations · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body data-auth="1">
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span><span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">叙事首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/host/">Host 经济</a>
+          <a href="/tokenomics/">NEUT + NC</a>
+          <a href="/security/">Iron Dome 2.0</a>
+          <a href="/dashboard/">控制台</a>
+        </div>
+        <div class="nav-cta">
+          <span class="chip">已登录：<b id="userPill">—</b></span>
+          <a class="btn ghost" id="logoutBtn" href="javascript:void(0)">退出</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container section">
+    <div class="console appShell">
+      <aside class="sidebar reveal">
+<div class="badge"><i></i> Workspace</div>
+<div class="groupTitle">Operate</div>
+<a class="sideitem" href="/dashboard/">概览</a>
+<a class="sideitem" href="endpoints.html">端点</a>
+<a class="sideitem" href="sessions.html">会话</a>
+<a class="sideitem" href="billing.html">账单</a>
+<a class="sideitem" href="events.html">事件中心</a>
+<div class="groupTitle">Build</div>
+<a class="sideitem" href="api_keys.html">API Keys</a>
+<a class="sideitem" href="/docs/">开发者文档</a>
+<div class="groupTitle">Risk & Compliance</div>
+<a class="sideitem" href="reports.html">报告</a>
+<a class="sideitem" href="offchain.html">链下账本</a>
+<a class="sideitem" href="kyc.html">KYC</a>
+<a class="sideitem" href="rbac.html">RBAC</a>
+<a class="sideitem" href="audit_logs.html">审计日志</a>
+        <div class="groupTitle">Protocol Ops</div>
+        <a class="sideitem" href="host_portal.html">Host Portal</a>
+        <a class="sideitem" href="risk_pool.html">风险池 / 赔付</a>
+        <a class="sideitem" href="netting_batches.html">清算批次</a>
+        <a class="sideitem" href="treasury.html">Treasury</a>
+        <a class="sideitem" href="policy_studio.html">Policy Studio</a>
+        <a class="sideitem" href="evidence_vault.html">Evidence Vault</a>
+        <a class="sideitem" href="disputes.html">争议仲裁</a>
+        <a class="sideitem" href="agents.html">Agents / A2A</a>
+        <a class="sideitem active" href="integrations.html">Integrations</a>
+        <a class="sideitem" href="webhooks.html">Webhooks</a>
+        <a class="sideitem" href="notifications.html">通知中心</a>
+        <a class="sideitem" href="projects.html">Projects & Env</a>
+
+<div class="hr"></div><small>静态 Demo：展示“叙事驱动的协议控制台”信息结构。</small></aside>
+      <main class="grid" style="gap:18px">
+
+<div class="card reveal">
+  <div class="badge"><i></i> Integrations</div>
+  <h3 style="margin-top:10px">集成（企业/开发者入口）</h3>
+  <div class="hr"></div>
+  <div class="grid two">
+    <div class="miniCard"><b>SSO</b><small>OIDC / SAML</small></div>
+    <div class="miniCard"><b>SIEM</b><small>Splunk / Datadog</small></div>
+    <div class="miniCard"><b>Billing</b><small>Invoice / Export</small></div>
+    <div class="miniCard"><b>Webhooks</b><small>事件回调</small></div>
+  </div>
+</div>
+
+</main>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"><div class="title">—</div><div class="msg">—</div></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>组件库 · NeutralNet</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="index.html">首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/tokenomics/">经济模型</a>
+          <a href="/security/">安全与合规</a>
+          <a href="/dashboard/">控制台</a>
+          <a href="components.html">组件库</a>
+        </div>
+        <div class="nav-cta">
+          <a class="btn ghost hamburger" id="menuBtn" href="javascript:void(0)">菜单</a>
+          <a class="btn ghost" href="/docs/">文档</a>
+          <a class="btn primary" href="/dashboard/">进入控制台</a>
+        </div>
+      </div>
+      <div class="mobileMenu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="index.html">首页</a>
+        <a href="/architecture/">架构</a>
+        <a href="/tokenomics/">经济模型</a>
+        <a href="/security/">安全与合规</a>
+        <a href="/dashboard/">控制台</a>
+        <a href="components.html">组件库</a>
+        <div class="hr"></div>
+        <a href="/docs/">文档</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pagehead reveal">
+      <div class="badge"><i></i> Design System · 可复用组件</div>
+      <h1 style="margin-top:10px">组件库</h1>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> Buttons</div>
+        <h3 style="margin-top:10px">按钮层级</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+          <a class="btn primary" href="javascript:void(0)">Primary</a>
+          <a class="btn" href="javascript:void(0)">Secondary</a>
+          <a class="btn ghost" href="javascript:void(0)">Ghost</a>
+        </div>
+        <div class="hr"></div>
+        <p><small>原则：</small> Primary 仅用于“关键转化 / 关键动作”，其余使用 Secondary 或 Ghost。</p>
+      </div>
+      <div class="card reveal">
+        <div class="badge"><i></i> Status</div>
+        <h3 style="margin-top:10px">状态标签</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+          <span class="pill ok"><span class="s"></span>Operational</span>
+          <span class="pill warn"><span class="s"></span>Degraded</span>
+          <span class="pill bad"><span class="s"></span>Outage</span>
+        </div>
+        <div class="hr"></div>
+        <p><small>原则：</small> 状态要“可读 + 可比较 + 可行动”（能指向处理入口）。</p>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:18px">
+      <div class="card reveal">
+        <div class="badge"><i></i> Card & Grid</div>
+        <h3 style="margin-top:10px">卡片与网格</h3>
+        <p>卡片用于信息分段、降低认知负担；网格用于维持视觉秩序。</p>
+        <div class="hr"></div>
+        <div class="grid three">
+          <div class="card" style="padding:14px; background:rgba(5,7,12,.25)"><h3 style="margin:0 0 6px">Card A</h3><p>短信息块。</p></div>
+          <div class="card" style="padding:14px; background:rgba(5,7,12,.25)"><h3 style="margin:0 0 6px">Card B</h3><p>短信息块。</p></div>
+          <div class="card" style="padding:14px; background:rgba(5,7,12,.25)"><h3 style="margin:0 0 6px">Card C</h3><p>短信息块。</p></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge"><i></i> Inputs</div>
+        <h3 style="margin-top:10px">表单与输入</h3>
+        <div class="form-row" style="margin-top:12px">
+          <div>
+            <label>Label</label>
+            <input class="input" placeholder="Input"/>
+          </div>
+          <div>
+            <label>Select</label>
+            <select>
+              <option>Option A</option>
+              <option>Option B</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Textarea</label>
+          <textarea class="input" placeholder="Write..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <div class="badge"><i></i> Typography</div>
+      <h3 style="margin-top:10px">排版原则</h3>
+      <p>大标题负责“方向”，小标题负责“结构”，正文负责“解释”，辅助文字负责“边界/提示”。</p>
+      <div class="hr"></div>
+      <div class="code">
+<span class="dim">H1</span> 讲清一句话价值主张<br/>
+<span class="dim">H2/H3</span> 把系统拆成可理解模块<br/>
+<span class="dim">Body</span> 用 2-3 句解释“为什么可信/怎么工作”<br/>
+<span class="dim">Muted</span> 放限制条件、提示、假设与下一步动作<br/>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer">
+    <div class="hr"></div>
+    <div class="cols">
+      <div>
+        <div class="brand" style="gap:10px; margin-bottom:10px">
+          <span class="logo" aria-hidden="true"></span>
+          <span>NeutralNet</span>
+        </div>
+        <p>跨主权 AI 访问与结算基础设施原型演示（视觉重构版）。<br/>
+        目标：用“叙事 + 控制台”的方式，把复杂系统变得可理解、可信、可用。</p>
+        <div style="margin-top:12px"><small>© 2026 NeutralNet. Demo only.</small></div>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <p><a href="/architecture/">架构</a></p>
+        <p><a href="/tokenomics/">经济模型</a></p>
+        <p><a href="/security/">安全与合规</a></p>
+        <p><a href="/dashboard/">控制台</a></p>
+      </div>
+      <div>
+        <h4>开发者</h4>
+        <p><a href="/docs/">文档</a></p>
+        <p><a href="components.html">组件库</a></p>
+        <p><a href="status.html">系统状态</a></p>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <p><a href="about.html">关于</a></p>
+        <p><a href="contact.html">联系</a></p>
+        <p><a href="legal.html">条款与隐私</a></p>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "Tokenomik",
+    "title": "Dual-Token-Ökonomie",
+    "subtitle": "NEUT für Governance und Staking, NC für Abwicklungen und Zahlungen. Ein nachhaltiges Wirtschaftsmodell, das das NeutralNet-Protokoll antreibt."
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "Governance und Staking",
+      "features": [
+        "Staking für Host-Berechtigung",
+        "Governance-Stimmrechte",
+        "QoS-Priorität und Gebührenrabatte",
+        "Wertfang aus dem Protokollwachstum"
+      ],
+      "price": "Preis",
+      "staked": "Gestaked"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Neutrale Credits",
+      "features": [
+        "USD-gebundener Abwicklungs-Token",
+        "Nicht übertragbare Credits",
+        "Off-Chain Hochfrequenz-Buchhaltung",
+        "Periodische Netting-Abwicklung"
+      ],
+      "peg": "Bindung",
+      "circulating": "Im Umlauf"
+    }
+  },
+  "flow": {
+    "badge": "Ökonomischer Handschlag",
+    "title": "Token-Fluss",
+    "subtitle": "Vollständiger wirtschaftlicher Kreislauf von der Benutzerzahlung bis zu den Host-Einnahmen",
+    "steps": {
+      "userPayment": {
+        "from": "Benutzer",
+        "to": "Netzwerk",
+        "desc": "Zahlung für Dienste"
+      },
+      "hostEarnings": {
+        "from": "Netzwerk",
+        "to": "Host",
+        "desc": "Host-Einnahmen"
+      },
+      "riskPool": {
+        "from": "Netzwerk",
+        "to": "Risk Pool",
+        "desc": "Versicherungsfonds"
+      },
+      "treasury": {
+        "from": "Netzwerk",
+        "to": "Schatzkammer",
+        "desc": "Protokollgebühren"
+      },
+      "burn": {
+        "from": "Schatzkammer",
+        "to": "Verbrennung",
+        "desc": "Rückkauf und Verbrennung"
+      }
+    }
+  },
+  "allocation": {
+    "title": "NEUT-Zuteilung",
+    "subtitle": "Gesamtangebot: 100 Millionen NEUT-Token, verteilt auf Stakeholder mit langfristigen Vesting-Zeitplänen.",
+    "categories": {
+      "mining": "Knoten-Mining",
+      "ecosystem": "Ökosystem-Fonds",
+      "team": "Team",
+      "investors": "Investoren",
+      "liquidity": "Liquidität"
+    },
+    "totalSupply": "Gesamtangebot"
+  },
+  "deflation": {
+    "badge": "Deflationsmechanismus",
+    "title": "Nachhaltige Token-Ökonomie",
+    "description": "30% der Protokollgebühren werden verwendet, um NEUT-Token zurückzukaufen und zu verbrennen, was deflatorischen Druck erzeugt, wenn die Netzwerknutzung wächst.",
+    "burned": "Verbrannte NEUT (24h)",
+    "features": [
+      "30% der Gebühren → Rückkauf und Verbrennung",
+      "Dynamisches Angebot basierend auf Netzwerkaktivität",
+      "Staking-Anreize für Langfristanleger",
+      "Anti-Todesspirale-Schatzkammer-Politik"
+    ]
+  }
+}

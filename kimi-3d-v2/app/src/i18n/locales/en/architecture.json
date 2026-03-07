@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "System Design",
+    "title": "Layered Network Architecture",
+    "subtitle": "A three-tier routing system built for scale, security, and sovereignty. From high-speed backbone relays to dedicated Host agents."
+  },
+  "layers": {
+    "title": "Network Layers",
+    "l0": {
+      "name": "Relay Layer (L0)",
+      "description": "High-throughput backbone infrastructure",
+      "features": [
+        "Enterprise-grade data center nodes",
+        "Encrypted transport protocols",
+        "Connection pooling and multiplexing",
+        "DDoS mitigation and rate limiting"
+      ],
+      "specs": {
+        "nodes": "Nodes",
+        "latency": "Avg Latency",
+        "throughput": "Throughput"
+      }
+    },
+    "l1": {
+      "name": "Exit Layer (L1)",
+      "description": "Distributed egress points",
+      "features": [
+        "Residential IP address pools",
+        "Shared exit infrastructure",
+        "Reputation monitoring system",
+        "Dynamic cooling mechanisms"
+      ],
+      "specs": {
+        "nodes": "Nodes",
+        "latency": "Avg Latency",
+        "coverage": "Coverage"
+      }
+    },
+    "l2": {
+      "name": "SHA Layer (L2)",
+      "description": "Dedicated sovereign hosts",
+      "features": [
+        "Private residential connections",
+        "Human-verified Host operators",
+        "Account management services",
+        "Guaranteed SLA uptime"
+      ],
+      "specs": {
+        "nodes": "Nodes",
+        "latency": "Avg Latency",
+        "sla": "SLA Uptime"
+      }
+    }
+  },
+  "flow": {
+    "title": "Request Lifecycle",
+    "subtitle": "From initial discovery to final settlement—how requests flow through the network",
+    "steps": {
+      "discovery": {
+        "title": "Discovery",
+        "desc": "Query available endpoints"
+      },
+      "handshake": {
+        "title": "Handshake",
+        "desc": "Lock budget and stake"
+      },
+      "routing": {
+        "title": "Routing",
+        "desc": "Select optimal path"
+      },
+      "execution": {
+        "title": "Execution",
+        "desc": "Process via SHA node"
+      },
+      "settlement": {
+        "title": "Settlement",
+        "desc": "Transfer NC and receipt"
+      }
+    }
+  },
+  "sha": {
+    "badge": "Sovereign Host Agent",
+    "title": "Human-Hosted AI Execution",
+    "description": "SHA is NeutralNet's core innovation. Human Hosts supply the physical-world credentials that AI agents lack—local phone numbers, bank accounts, and residential IP addresses.",
+    "features": [
+      "Local AI service account management",
+      "Payment processing and top-ups",
+      "Appeals and recovery assistance",
+      "SLA-backed availability guarantee"
+    ],
+    "nodeLabel": "Host Node",
+    "nodeDesc": "Residential IP + Local Account"
+  },
+  "routing": {
+    "title": "Explicit Tier Routing",
+    "subtitle": "SDK-declared routing requirements—no sniffing, no guesswork. Fully auditable and privacy-preserving.",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

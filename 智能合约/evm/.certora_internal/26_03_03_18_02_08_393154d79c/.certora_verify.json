@@ -1,0 +1,8 @@
+{
+    "importFilesToOrigRelpaths": {},
+    "primary_contract": "BridgeCoreFacet",
+    "specfile": "spec/BridgeRules.spec",
+    "specfileOrigRelpath": "spec/BridgeRules.spec",
+    "specfilesToImportDecls": {},
+    "type": "spec"
+}

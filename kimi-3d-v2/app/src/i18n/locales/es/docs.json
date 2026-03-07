@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Documentación",
+    "title": "Documentación de NeutralNet",
+    "subtitle": "Todo lo que necesitas para integrar NeutralNet en tus aplicaciones. SDKs, referencias de API y ejemplos prácticos."
+  },
+  "sidebar": {
+    "gettingStarted": "Empezar",
+    "apiReference": "Referencia API",
+    "sections": {
+      "quickstart": "Inicio Rápido",
+      "installation": "Instalación",
+      "authentication": "Autenticación",
+      "sessions": "Sesiones",
+      "routing": "Enrutamiento",
+      "errors": "Manejo de Errores"
+    },
+    "apiEndpoints": {
+      "sessions": "Sesiones",
+      "endpoints": "Endpoints",
+      "settlements": "Liquidaciones",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Inicio Rápido",
+    "description": "Ponte en marcha con NeutralNet en minutos. Esta guía te lleva a través de la creación de tu primera sesión y tu primera llamada API."
+  },
+  "installation": {
+    "title": "Instalación",
+    "description": "Instala el SDK de NeutralNet usando tu gestor de paquetes preferido:",
+    "terminal": "Terminal"
+  },
+  "codeExample": {
+    "title": "Realiza Tu Primera Llamada",
+    "description": "Crea una sesión y realiza tu primera llamada API:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "nextSteps": {
+    "title": "Próximos Pasos",
+    "items": [
+      "Aprende sobre el ciclo de vida y gestión de sesiones",
+      "Explora opciones de enrutamiento y selección de capas",
+      "Configura webhooks para actualizaciones en tiempo real",
+      "Implementa manejo de errores y lógica de reintento"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "Endpoints de API",
+    "methods": {
+      "createSession": "Crear nueva sesión",
+      "getSession": "Obtener detalles de sesión",
+      "handshake": "Completar handshake",
+      "call": "Realizar llamada API",
+      "close": "Cerrar sesión"
+    }
+  },
+  "support": {
+    "title": "¿Necesitas Ayuda?",
+    "description": "Únete a nuestra comunidad de desarrolladores o contacta a nuestro equipo de soporte.",
+    "discord": "Unirse a Discord",
+    "contact": "Contactar Soporte"
+  }
+}

@@ -1,0 +1,267 @@
+# Prometheus Alert Rules for NeutralNet
+# These rules define alerts based on collected metrics
+
+groups:
+  # ==========================================================================
+  # System-level Alerts (P0 - Critical)
+  # ==========================================================================
+  - name: system_alerts
+    interval: 15s
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: p0-critical
+          team: sre
+        annotations:
+          summary: "Instance {{ $labels.instance }} down"
+          description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute."
+          runbook_url: "https://wiki.neutralnet.io/runbooks/instance-down"
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: p0-critical
+          team: sre
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is above 90% (current value: {{ $value }}%)"
+
+      - alert: HighCPUUsage
+        expr: 100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 5m
+        labels:
+          severity: p1-high
+          team: sre
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is above 90% (current value: {{ $value }}%)"
+
+      - alert: DiskSpaceRunningOut
+        expr: (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) * 100 > 85
+        for: 5m
+        labels:
+          severity: p1-high
+          team: sre
+        annotations:
+          summary: "Disk space running out on {{ $labels.instance }}"
+          description: "Disk usage is above 85% (current value: {{ $value }}%)"
+
+  # ==========================================================================
+  # Application-level Alerts (P0/P1)
+  # ==========================================================================
+  - name: application_alerts
+    interval: 15s
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status_code=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: p0-critical
+          team: sre
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is above 5% (current value: {{ $value | humanizePercentage }})"
+
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 5m
+        labels:
+          severity: p1-high
+          team: sre
+        annotations:
+          summary: "High latency detected"
+          description: "P95 latency is above 500ms (current value: {{ $value }}s)"
+
+      - alert: ServiceUnavailable
+        expr: up{job="neutralnet"} == 0
+        for: 30s
+        labels:
+          severity: p0-critical
+          team: sre
+        annotations:
+          summary: "NeutralNet service is unavailable"
+          description: "The NeutralNet API service is not responding"
+
+  # ==========================================================================
+  # Ledger-specific Alerts (P0 - Critical)
+  # ==========================================================================
+  - name: ledger_alerts
+    interval: 15s
+    rules:
+      - alert: LedgerInconsistencyDetected
+        expr: ledger_consistency_status == 0
+        for: 0s
+        labels:
+          severity: p0-critical
+          team: ledger
+        annotations:
+          summary: "Ledger inconsistency detected"
+          description: "The ledger has become inconsistent. Immediate investigation required."
+          runbook_url: "https://wiki.neutralnet.io/runbooks/ledger-inconsistency"
+
+      - alert: HighLedgerTransactionFailureRate
+        expr: sum(rate(ledger_transactions_total{success="false"}[5m])) / sum(rate(ledger_transactions_total[5m])) > 0.01
+        for: 2m
+        labels:
+          severity: p1-high
+          team: ledger
+        annotations:
+          summary: "High ledger transaction failure rate"
+          description: "Ledger transaction failure rate is above 1% (current value: {{ $value | humanizePercentage }})"
+
+      - alert: LedgerReplicationLag
+        expr: ledger_replication_lag_seconds > 30
+        for: 5m
+        labels:
+          severity: p1-high
+          team: ledger
+        annotations:
+          summary: "Ledger replication lag detected"
+          description: "Ledger replication lag is above 30 seconds (current value: {{ $value }}s)"
+
+      - alert: LedgerWALLagHigh
+        expr: ledger_wal_lag_bytes > 100000000  # 100MB
+        for: 5m
+        labels:
+          severity: p2-medium
+          team: ledger
+        annotations:
+          summary: "Ledger WAL lag is high"
+          description: "WAL lag is above 100MB (current value: {{ $value | humanize1024s }}B)"
+
+  # ==========================================================================
+  # Session Alerts (P1 - High)
+  # ==========================================================================
+  - name: session_alerts
+    interval: 15s
+    rules:
+      - alert: HighSessionClosureRate
+        expr: sum(rate(sessions_closed_total{close_reason="error"}[5m])) > 10
+        for: 5m
+        labels:
+          severity: p1-high
+          team: platform
+        annotations:
+          summary: "High session error closure rate"
+          description: "Sessions are closing with errors at a high rate"
+
+      - alert: AbnormalSessionDuration
+        expr: histogram_quantile(0.99, sum(rate(session_duration_seconds_bucket[5m])) by (le)) > 3600
+        for: 10m
+        labels:
+          severity: p2-medium
+          team: platform
+        annotations:
+          summary: "Abnormally long session duration"
+          description: "P99 session duration is above 1 hour"
+
+  # ==========================================================================
+  # Circuit Breaker Alerts (P1 - High)
+  # ==========================================================================
+  - name: circuit_breaker_alerts
+    interval: 15s
+    rules:
+      - alert: CircuitBreakerOpen
+        expr: circuit_breaker_state == 1
+        for: 0s
+        labels:
+          severity: p1-high
+          team: sre
+        annotations:
+          summary: "Circuit breaker {{ $labels.circuit_name }} is OPEN"
+          description: "The circuit breaker {{ $labels.circuit_name }} has opened due to failures"
+
+      - alert: MultipleCircuitsOpen
+        expr: count(circuit_breaker_state == 1) > 3
+        for: 1m
+        labels:
+          severity: p0-critical
+          team: sre
+        annotations:
+          summary: "Multiple circuit breakers are OPEN"
+          description: "{{ $value }} circuit breakers are currently open"
+
+  # ==========================================================================
+  # Registry Alerts (P1 - High)
+  # ==========================================================================
+  - name: registry_alerts
+    interval: 15s
+    rules:
+      - alert: RegistryNodeCountLow
+        expr: registry_nodes_active < 2
+        for: 1m
+        labels:
+          severity: p1-high
+          team: platform
+        annotations:
+          summary: "Registry node count is low"
+          description: "Only {{ $value }} registry nodes are active"
+
+      - alert: HighRegistryLookupLatency
+        expr: histogram_quantile(0.95, sum(rate(registry_lookup_duration_seconds_bucket[5m])) by (le)) > 0.1
+        for: 5m
+        labels:
+          severity: p2-medium
+          team: platform
+        annotations:
+          summary: "High registry lookup latency"
+          description: "P95 registry lookup latency is above 100ms"
+
+  # ==========================================================================
+  # Database Alerts (P0/P1)
+  # ==========================================================================
+  - name: database_alerts
+    interval: 15s
+    rules:
+      - alert: PostgreSQLDown
+        expr: pg_up == 0
+        for: 30s
+        labels:
+          severity: p0-critical
+          team: dba
+        annotations:
+          summary: "PostgreSQL is down"
+          description: "PostgreSQL instance {{ $labels.instance }} is not responding"
+
+      - alert: PostgreSQLReplicationLag
+        expr: pg_replication_lag > 30
+        for: 5m
+        labels:
+          severity: p1-high
+          team: dba
+        annotations:
+          summary: "PostgreSQL replication lag is high"
+          description: "Replication lag is above 30 seconds"
+
+      - alert: PostgreSQLConnectionsHigh
+        expr: pg_stat_activity_count > 180
+        for: 5m
+        labels:
+          severity: p1-high
+          team: dba
+        annotations:
+          summary: "PostgreSQL connection count is high"
+          description: "Active connections: {{ $value }}"
+
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 30s
+        labels:
+          severity: p1-high
+          team: dba
+        annotations:
+          summary: "Redis is down"
+          description: "Redis instance {{ $labels.instance }} is not responding"
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: p1-high
+          team: dba
+        annotations:
+          summary: "Redis memory usage is high"
+          description: "Redis memory usage is above 90%"

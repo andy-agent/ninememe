@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Sign in · NeutralNet</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="../mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="/en/" aria-label="NeutralNet"><span class="logo"></span><span>NeutralNet</span></a>
+        <div class="navlinks">
+          <a href="/en/">Narrative</a>
+          <a href="../architecture.html">Architecture</a>
+          <a href="/en/host/">Host Economy</a>
+          <a href="../tokenomics.html">NEUT + NC</a>
+          <a href="../security.html">Iron Dome 2.0</a>
+          <a href="/en/dashboard/">Console</a>
+        </div>
+        <div class="nav-cta">
+          <div class="langSwitch">
+            <a data-lang="zh" href="/login.html">中文</a>
+            <a data-lang="en" href="/login.html">EN</a>
+          </div>
+          <a class="btn ghost" href="../docs.html">Docs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal">
+        <div class="badge"><i></i> Sign in</div>
+        <h3 style="margin-top:10px">Sign in to NeutralNet Console</h3>
+        <p>This is a static demo: signing in stores a local session (localStorage) to showcase the post‑login console experience.</p>
+        <div class="hr"></div>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" placeholder="user@company.com" required/>
+          <label for="pwd" style="margin-top:12px">Password</label>
+          <input class="input" id="pwd" type="password" placeholder="••••••••" required/>
+          <div style="display:flex; gap:12px; margin-top:14px; flex-wrap:wrap">
+            <button class="btn primary" type="submit">Sign in</button>
+            <a class="btn ghost" href="/en/">Back</a>
+          </div>
+          <div style="margin-top:10px"><small>Production: OAuth/SSO, 2FA, device risk control, and audit logs.</small></div>
+        </form>
+      </div>
+
+      <div class="card reveal">
+        <div class="badge"><i></i> After login</div>
+        <h3 style="margin-top:10px">A protocol operations console</h3>
+        <div class="hr"></div>
+        <div class="grid two" style="gap:10px">
+          <div class="pill ok"><span class="s"></span> Endpoint catalog</div>
+          <div class="pill ok"><span class="s"></span> Economic handshakes</div>
+          <div class="pill ok"><span class="s"></span> Session evidence</div>
+          <div class="pill ok"><span class="s"></span> Billing & netting</div>
+          <div class="pill warn"><span class="s"></span> Event center & RCA</div>
+          <div class="pill warn"><span class="s"></span> Compliance boundary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"><div class="title">—</div><div class="msg">—</div></div>
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Host 经济模型 · NeutralNet</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="../mobile.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html"><span class="logo"></span><span>NeutralNet</span></a>
+        <div class="navlinks">
+          <a href="index.html">叙事首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/host/">Host 经济</a>
+          <a href="/tokenomics/">NEUT + NC</a>
+          <a href="/security/">Iron Dome 2.0</a>
+          <a href="/dashboard/">控制台</a>
+        </div>
+        <div class="nav-cta">
+          <div class="langSwitch">
+            <a data-lang="zh" href="/host/">中文</a>
+            <a data-lang="en" href="/en/host/">EN</a>
+          </div>
+          <a class="btn ghost" href="/docs/">Docs</a>
+          <a class="btn primary" href="/login.html">登录</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section head">
+    <div class="badge reveal"><i></i> Host Economy</div>
+    <h1 class="reveal">SLA + 风险池：把 Host 供给侧变成可规模化“金融化资产”</h1>
+    <p class="reveal">NeutralNet 的 Host 不是“节点”，而是承担主权内执行责任的服务供给者：提供稳定出口、账号与支付能力，并用 NEUT 质押与风险池对齐激励。</p>
+  </div>
+
+  <div class="container section">
+    <div class="grid two">
+      <div class="card reveal tilt">
+        <div class="badge"><i></i> SLA Asset</div>
+        <h3 style="margin-top:10px">SLA 是一份可度量、可定价、可担保的承诺</h3>
+        <div class="hr"></div>
+        <table class="table">
+          <tr><th>维度</th><th>定义</th><th>对经济的影响</th></tr>
+          <tr><td>Availability</td><td>月度可用率</td><td>费率溢价、分配权重</td></tr>
+          <tr><td>Latency</td><td>P95 延迟</td><td>企业级订单匹配</td></tr>
+          <tr><td>Recovery</td><td>封禁恢复时间</td><td>风控成本与补偿</td></tr>
+          <tr><td>Compliance</td><td>KYC/审计能力</td><td>可接入的主权范围</td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal tilt">
+        <div class="badge"><i></i> Risk Pool</div>
+        <h3 style="margin-top:10px">风险池定义“不可恢复事件”的赔付边界</h3>
+        <p>风险池的存在是为了把系统从“靠信用与情绪”运转，变成“靠规则与偿付能力”运转。</p>
+        <div class="hr"></div>
+        <div class="grid two">
+          <div class="bigMetric"><div class="n">NEUT</div><div class="l">Host 质押/担保</div><div class="note">对齐长期行为</div></div>
+          <div class="bigMetric"><div class="n">NC</div><div class="l">调用计价/结算</div><div class="note">对齐短期需求</div></div>
+        </div>
+        <div class="hr"></div>
+        <a class="btn primary demoToast" href="javascript:void(0)">申请成为 Host（Demo）</a>
+        <a class="btn ghost" href="kyc.html">Host KYC</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="card reveal">
+      <div class="badge"><i></i> Lifecycle</div>
+      <h3 style="margin-top:10px">Host 生命周期（从接入到收益分配）</h3>
+      <div class="hr"></div>
+      <ol style="color:var(--muted); line-height:1.8; margin:0; padding-left: 18px">
+        <li>申请与 KYC：主权身份与支付能力验证</li>
+        <li>部署：Exit/住宅出口、Relay 连接、监控 Agent</li>
+        <li>SLA 建立：可用率/延迟/恢复时间基线</li>
+        <li>经济握手：接入 Session、冻结与结算</li>
+        <li>风控协作：Iron Dome 事件与证据链</li>
+        <li>收益：按 SLA 与贡献分配；风险事件按规则扣罚/赔付</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite">
+    <div class="title">—</div>
+    <div class="msg">—</div>
+  </div>
+
+  <script src="../app.js"></script>
+</body>
+</html>

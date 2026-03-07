@@ -1,0 +1,70 @@
+No files changed, compilation skipped
+2026-03-04T06:10:14.239729Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/ChallengeWindowAttack.t.sol:ChallengeWindowAttackTest
+[PASS] test_attack_challenge_after_window_reverts() (gas: 323886)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.59ms (640.25µs CPU time)
+
+Ran 1 test for test/defenses/RelayerUniqueness.t.sol:RelayerUniquenessTest
+[PASS] test_defense_duplicate_relayer_config_reverts() (gas: 32893)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.58ms (424.25µs CPU time)
+
+Ran 2 tests for test/attacks/BitmapThresholdAttack.t.sol:BitmapThresholdAttackTest
+[PASS] test_attack_invalid_bitmap_byte_reverts() (gas: 65975)
+[PASS] test_attack_threshold_bypass_fails() (gas: 68891)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.66ms (599.67µs CPU time)
+
+Ran 1 test for test/attacks/InsufficientStakeAttack.t.sol:InsufficientStakeAttackTest
+[PASS] test_attack_submit_with_insufficient_stake_reverts() (gas: 76152)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.69ms (667.42µs CPU time)
+
+Ran 1 test for test/defenses/ChallengeFlow.t.sol:ChallengeFlowTest
+[PASS] test_defense_challenge_invalid_batch_cancels_and_slashes() (gas: 397352)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.01ms (1.10ms CPU time)
+
+Ran 1 test for test/attacks/ReentrancyAttack.t.sol:ReentrancyAttackTest
+[PASS] test_attack_reentrancy_on_claim_fails_to_doubleSpend() (gas: 1236841)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.68ms (710.00µs CPU time)
+
+Ran 1 test for test/defenses/Pause.t.sol:PauseTest
+[PASS] test_defense_pause_blocks_core_actions() (gas: 301455)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.09ms (1.91ms CPU time)
+
+Ran 1 test for test/attacks/FutureTimestampAttack.t.sol:FutureTimestampAttackTest
+[PASS] test_attack_future_timestamp_submission_reverts() (gas: 56457)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 907.88µs (61.13µs CPU time)
+
+Ran 1 test for test/defenses/LoupeIntegrity.t.sol:LoupeIntegrityTest
+[PASS] test_defense_loupe_routes_critical_selectors_to_expected_facets() (gas: 33163)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.76ms (56.79µs CPU time)
+
+Ran 1 test for test/happy/HappyPath.t.sol:HappyPathTest
+[PASS] test_happy_submit_finalize_claim() (gas: 454282)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.01ms (202.63µs CPU time)
+
+Ran 2 tests for test/attacks/ZKBindingReplayAttack.t.sol:ZKBindingReplayAttackTest
+[PASS] test_attack_zk_domain_mismatch_reverts() (gas: 123094)
+[PASS] test_attack_zk_proof_replay_reverts() (gas: 387583)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.83ms (725.50µs CPU time)
+
+Ran 4 tests for test/attacks/DiamondUpgradeAttack.t.sol:DiamondUpgradeAttackTest
+[PASS] test_attack_non_admin_cannot_replace_core_selector() (gas: 129716)
+[PASS] test_defense_admin_cannot_bypass_upgrade_controller() (gas: 132230)
+[PASS] test_defense_governance_init_cannot_run_twice() (gas: 47287)
+[PASS] test_defense_timelock_multisig_gates_malicious_replace() (gas: 423048)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.17ms (1.37ms CPU time)
+
+Ran 2 tests for test/defenses/VaultSafety.t.sol:VaultSafetyTest
+[PASS] test_defense_bridge_vault_zero_recipient_reverts() (gas: 18927)
+[PASS] test_defense_treasury_vault_zero_recipient_reverts() (gas: 18944)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.21ms (48.42µs CPU time)
+
+Ran 1 test for test/attacks/ReplayBatchAttack.t.sol:ReplayBatchAttackTest
+[PASS] test_attack_replay_batch_submission_reverts() (gas: 294392)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.65ms (277.88µs CPU time)
+
+Ran 1 test for test/invariants/BondFuzz.t.sol:BondFuzzTest
+[PASS] test_fuzz_computeBond(uint256) (runs: 500, μ: 5900, ~: 5904)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.87ms (8.14ms CPU time)
+
+Ran 15 test suites in 144.51ms (72.70ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)

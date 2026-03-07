@@ -1,0 +1,14 @@
+Error: HTTP 504 on /api/v1/sessions/3e9d4b55-7b5e-43b7-917e-bbbd704965cb/close: <html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+
+    at ensure (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:105:11)
+    at requestJson (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:144:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runPersona (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:360:17)
+    at async runRoleWorkflow (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:607:20)
+    at async main (file:///Users/cnyirui/git/projects/coin-vpn/scripts/run_v6_commercial_closure.mjs:824:22)

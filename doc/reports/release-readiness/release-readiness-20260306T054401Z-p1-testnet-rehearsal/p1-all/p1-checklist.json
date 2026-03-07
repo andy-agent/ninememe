@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-03-06T05:44:08Z",
+  "status": "PARTIAL",
+  "checks": {
+    "p1_1EconomicHardening": "FAIL",
+    "p1_2Observability": "PASS",
+    "p1_3DrRollbackDrill": "PASS",
+    "p1_4ComplianceControls": "FAIL"
+  },
+  "evidence": {
+    "economic": "p1-all/economic-hardening.json",
+    "observability": "p1-all/observability-baseline.json",
+    "drDrill": "p1-all/dr-rollback-drill.json",
+    "compliance": "p1-all/compliance-controls.json"
+  }
+}

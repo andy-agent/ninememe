@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "title": "Precios Simples y Transparentes",
+    "subtitle": "Comienza gratis, actualiza cuando necesites más potencia",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "save": "Ahorra 20%"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "description": "Perfecto para individuos y proyectos pequeños",
+      "cta": "Empezar",
+      "features": [
+        "1,000 llamadas API por mes",
+        "3 endpoints",
+        "Soporte de comunidad",
+        "Análisis básicos",
+        "Dominios personalizados",
+        "Soporte prioritario",
+        "Garantía SLA",
+        "Infraestructura dedicada"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Para equipos en crecimiento y empresas",
+      "cta": "Iniciar Prueba Gratis",
+      "popular": "Más Popular",
+      "features": [
+        "100,000 llamadas API por mes",
+        "Endpoints ilimitados",
+        "Soporte por email",
+        "Análisis avanzados",
+        "Dominios personalizados",
+        "Soporte prioritario",
+        "Garantía SLA",
+        "Infraestructura dedicada"
+      ]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "description": "Para despliegues a gran escala",
+      "cta": "Contactar Ventas",
+      "features": [
+        "Llamadas API ilimitadas",
+        "Endpoints ilimitados",
+        "Soporte telefónico 24/7",
+        "Análisis personalizados",
+        "Dominios personalizados",
+        "Soporte prioritario",
+        "SLA 99.99%",
+        "Infraestructura dedicada"
+      ]
+    }
+  },
+  "billing": {
+    "perMonth": "/mes",
+    "billedAnnually": "Facturación anual (${{price}}/año)"
+  },
+  "comparison": {
+    "title": "Comparar Todas las Funciones",
+    "features": {
+      "apiCalls": "Llamadas API",
+      "endpoints": "Endpoints",
+      "teamMembers": "Miembros del Equipo",
+      "support": "Soporte",
+      "uptime": "SLA de Tiempo de Actividad",
+      "customDomains": "Dominios Personalizados",
+      "auditLogs": "Logs de Auditoría",
+      "sso": "SSO/SAML"
+    }
+  },
+  "faq": {
+    "title": "Preguntas Frecuentes",
+    "questions": {
+      "limit": {
+        "q": "¿Qué pasa si excedo mi límite de llamadas API?",
+        "a": "Recibirás notificaciones al 80% y 95% de tu límite. Las llamadas adicionales se cobran a $0.001 por llamada, o puedes actualizar tu plan."
+      },
+      "change": {
+        "q": "¿Puedo cambiar mi plan en cualquier momento?",
+        "a": "Sí, puedes actualizar o degradar tu plan en cualquier momento. Los cambios surten efecto inmediatamente."
+      },
+      "refund": {
+        "q": "¿Ofrecen reembolsos?",
+        "a": "Ofrecemos una garantía de devolución de dinero de 30 días para todos los planes pagos."
+      },
+      "payment": {
+        "q": "¿Qué métodos de pago aceptan?",
+        "a": "Aceptamos todas las principales tarjetas de crédito, PayPal y transferencias bancarias para planes Enterprise."
+      }
+    }
+  },
+  "cta": {
+    "title": "¿Necesitas un Plan Personalizado?",
+    "description": "Contáctanos para un precio personalizado adaptado a tus necesidades específicas.",
+    "button": "Contactar Ventas"
+  }
+}

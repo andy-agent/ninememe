@@ -1,0 +1,274 @@
+{
+  "unique_to_a": [
+    "BridgeCoreFacet.isNonceProcessed",
+    "BridgeCoreFacet.messageLength",
+    "BridgeCoreFacet.processMessage",
+    "BridgeCoreFacetV2.bridgeVersion",
+    "EmergencyFacet.isPaused",
+    "EmergencyFacet.isSafeMode",
+    "EmergencyFacet.pauseBridge",
+    "EmergencyFacet.resumeBridge",
+    "EmergencyFacet.setSafeMode",
+    "GasGriefingReceiver.fallback",
+    "GovernanceFacet._computeDomainSeparator",
+    "GovernanceFacet.getConfig",
+    "GovernanceFacet.getRelayers",
+    "GovernanceFacet.grantGuardian",
+    "GovernanceFacet.hasRole",
+    "GovernanceFacet.initializeGovernance",
+    "GovernanceFacet.quoteChallengeBond",
+    "GovernanceFacet.revokeGuardian",
+    "GovernanceFacet.setChallengeParams",
+    "GovernanceFacet.setClockSkew",
+    "GovernanceFacet.setLocalChainId",
+    "GovernanceFacet.setMaxExecutionGasPrice",
+    "GovernanceFacet.setPeerChain",
+    "GovernanceFacet.setThreshold",
+    "LibAppStorage._grantRole",
+    "LibAppStorage._revokeRole",
+    "LibAppStorage.appStorage",
+    "LibAppStorage.enforceRole",
+    "LibAppStorage.hasRole",
+    "LibBridgeMessage._readBytes32",
+    "LibBridgeMessage._readUint32",
+    "LibBridgeMessage._readUint64",
+    "LibBridgeMessage.bitCount",
+    "LibBridgeMessage.bitSet",
+    "LibBridgeMessage.decode",
+    "LibBridgeMessage.toEvmAddress",
+    "LibDiamond._addFunctions",
+    "LibDiamond._initializeDiamondCut",
+    "LibDiamond._removeFunctions",
+    "LibDiamond._replaceFunctions",
+    "LibDiamond.facetAddress",
+    "PayloadReceiver.fallback",
+    "ReentrancyAttacker.arm",
+    "ReentrancyAttacker.fallback"
+  ],
+  "unique_to_b": [
+    "BitmapBypassTest.test_bitmap_zero_must_revert",
+    "BridgeCoreFacet.bondRequired",
+    "BridgeCoreFacet.challengeProposal",
+    "BridgeCoreFacet.claim",
+    "BridgeCoreFacet.finalizeSolanaRoot",
+    "BridgeCoreFacet.proposeSolanaRoot",
+    "BridgeCoreFacet.proveSolanaRootWithGroth16",
+    "BridgeCoreFacet.resolveChallenge",
+    "BridgeCoreFacet.withdrawProtocolBalance",
+    "BridgeInvariants.invariant_placeholder",
+    "BridgeVault.payout",
+    "BridgeVault.receive",
+    "EmergencyFacet.pause",
+    "EmergencyFacet.unpause",
+    "GarbageInputDoSTest.test_invalid_signature_length_reverts",
+    "GovernanceFacet._setRelayers",
+    "GovernanceFacet.depositStake",
+    "GovernanceFacet.init",
+    "GovernanceFacet.requestUnstake",
+    "GovernanceFacet.setParams",
+    "GovernanceFacet.setRelayers",
+    "GovernanceFacet.setVault",
+    "GovernanceFacet.setVerifiers",
+    "GovernanceFacet.withdrawStake",
+    "HappyPathTest._selectorsBridge",
+    "HappyPathTest._selectorsEmergency",
+    "HappyPathTest._selectorsGov",
+    "HappyPathTest.setUp",
+    "HappyPathTest.test_happy_propose_finalize_claim",
+    "LibAccessControl._grantRole",
+    "LibAccessControl._revokeRole",
+    "LibAccessControl.enforceRole",
+    "LibAccessControl.getRoleAdmin",
+    "LibAccessControl.hasRole",
+    "LibAccessControl.setRoleAdmin",
+    "LibAppStorage.s",
+    "LibBitmap._toU40",
+    "LibBitmap.countSetBits",
+    "LibBitmap.isSet",
+    "LibDiamond._removeSelector",
+    "LibDiamond.addFunctions",
+    "LibDiamond.removeFunctions",
+    "LibDiamond.replaceFunctions",
+    "LibMerkleProof.leafHash",
+    "LibMerkleProof.verifyHeight10",
+    "LibMessageHash.nonceKey",
+    "LibMessageHash.proposalHash",
+    "LibReentrancy.enter",
+    "LibReentrancy.exit",
+    "LibReentrancy.init",
+    "MockBLSVerifier.verify",
+    "MockGroth16Verifier.verify",
+    "ReentrancyAttackTest.test_reentrancy_fails_on_real_system",
+    "ReentrancyAttackTest.test_reentrancy_succeeds_on_vulnerable",
+    "ReentrantReceiver.arm",
+    "ReentrantReceiver.receive",
+    "ReplayAttackTest.test_replay_blocked_on_real_system",
+    "ReplayAttackTest.test_replay_succeeds_on_vulnerable",
+    "UpgradeHijackAttackTest.test_upgrade_hijack_should_be_impossible",
+    "VulnerableClaimMock.claim",
+    "VulnerableClaimMock.receive",
+    "VulnerableReplayMock.claim",
+    "VulnerableReplayMock.receive"
+  ],
+  "intersection_size": 8,
+  "security_patterns": {
+    "reentrancy_guard": {
+      "a": "mutex+checks-effects",
+      "b": "mutex+checks-effects",
+      "conflict": false
+    },
+    "access_control": {
+      "a": "rbac",
+      "b": "ownable+rbac",
+      "conflict": true
+    }
+  },
+  "storage_layout": {
+    "slot_0": {
+      "a": "bytes32 APP_STORAGE_POSITION",
+      "b": "IBridgeClaim bridge"
+    },
+    "slot_1": {
+      "a": "bytes32 ADMIN_ROLE",
+      "b": "bool attacked"
+    },
+    "slot_2": {
+      "a": "bytes32 RELAYER_ROLE",
+      "b": "uint64 batchId"
+    },
+    "slot_3": {
+      "a": "bytes32 GUARDIAN_ROLE",
+      "b": "uint64 nonce"
+    },
+    "slot_4": {
+      "a": "uint256 REENTRANCY_NOT_ENTERED",
+      "b": "bytes32 sender32"
+    },
+    "slot_5": {
+      "a": "uint256 REENTRANCY_ENTERED",
+      "b": "uint256 amount"
+    },
+    "slot_6": {
+      "a": "uint256 MESSAGE_LENGTH",
+      "b": "bytes32[10] proof"
+    },
+    "slot_7": {
+      "a": "bytes32 DIAMOND_STORAGE_POSITION",
+      "b": "uint256 leafIndex"
+    },
+    "slot_8": {
+      "a": "bytes lastPayload",
+      "b": "bytes32 root"
+    },
+    "slot_9": {
+      "a": "uint256 calls",
+      "b": "address vault"
+    },
+    "slot_10": {
+      "a": "address bridge",
+      "b": "bytes32 APP_STORAGE_POSITION"
+    },
+    "slot_11": {
+      "a": "bytes attackMessage",
+      "b": "bytes32 ADMIN_ROLE"
+    },
+    "slot_12": {
+      "a": "bytes attackPayload",
+      "b": "bytes32 RELAYER_ROLE"
+    },
+    "slot_13": {
+      "a": "uint256 reentryAttempts",
+      "b": "bytes32 GUARDIAN_ROLE"
+    },
+    "slot_14": {
+      "a": "<none>",
+      "b": "uint256 NOT_ENTERED"
+    },
+    "slot_15": {
+      "a": "<none>",
+      "b": "uint256 ENTERED"
+    },
+    "slot_16": {
+      "a": "<none>",
+      "b": "bytes32 EMPTY_LEAF"
+    },
+    "slot_17": {
+      "a": "<none>",
+      "b": "bytes32 DOMAIN_PROPOSAL"
+    },
+    "slot_18": {
+      "a": "<none>",
+      "b": "bytes32 DOMAIN_MESSAGE"
+    },
+    "slot_19": {
+      "a": "<none>",
+      "b": "address DIAMOND"
+    },
+    "slot_20": {
+      "a": "<none>",
+      "b": "bytes32 DIAMOND_STORAGE_POSITION"
+    },
+    "slot_21": {
+      "a": "<none>",
+      "b": "Diamond diamond"
+    },
+    "slot_22": {
+      "a": "<none>",
+      "b": "BridgeVault vault"
+    },
+    "slot_23": {
+      "a": "<none>",
+      "b": "MockBLSVerifier bls"
+    }
+  },
+  "external_calls": [
+    {
+      "function": "BridgeCoreFacet.processMessage",
+      "a_pattern": "call",
+      "b_pattern": "none",
+      "risk_delta": "medium"
+    },
+    {
+      "function": "BridgeCoreFacet.withdrawProtocolBalance",
+      "a_pattern": "none",
+      "b_pattern": "call",
+      "risk_delta": "medium"
+    },
+    {
+      "function": "BridgeVault.payout",
+      "a_pattern": "none",
+      "b_pattern": "call",
+      "risk_delta": "medium"
+    },
+    {
+      "function": "GovernanceFacet.withdrawStake",
+      "a_pattern": "none",
+      "b_pattern": "call",
+      "risk_delta": "medium"
+    },
+    {
+      "function": "LibDiamond._initializeDiamondCut",
+      "a_pattern": "delegatecall",
+      "b_pattern": "none",
+      "risk_delta": "high"
+    },
+    {
+      "function": "LibDiamond.diamondCut",
+      "a_pattern": "none",
+      "b_pattern": "delegatecall",
+      "risk_delta": "high"
+    },
+    {
+      "function": "VulnerableClaimMock.claim",
+      "a_pattern": "none",
+      "b_pattern": "call",
+      "risk_delta": "medium"
+    },
+    {
+      "function": "VulnerableReplayMock.claim",
+      "a_pattern": "none",
+      "b_pattern": "call",
+      "risk_delta": "medium"
+    }
+  ]
+}

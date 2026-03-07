@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>事件中心 · NeutralNet</title>
+  <link rel="stylesheet" href="../../style.css"/>
+  <link rel="stylesheet" href="../../mobile.css"/>
+</head>
+<body data-auth="1">
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="/dashboard/" aria-label="NeutralNet">
+          <span class="logo" aria-hidden="true"></span><span>NeutralNet</span>
+        </a>
+        <div class="navlinks" role="navigation" aria-label="Primary">
+          <a href="/">叙事首页</a>
+          <a href="/architecture/">架构</a>
+          <a href="/host/">Host 经济</a>
+          <a href="/tokenomics/">NEUT + NC</a>
+          <a href="/security/">Iron Dome 2.0</a>
+          <a href="/dashboard/">控制台</a>
+        </div>
+        <div class="nav-cta">
+          <span class="chip">已登录：<b id="userPill">—</b></span>
+          <a class="btn ghost" id="logoutBtn" href="javascript:void(0)">退出</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container section">
+    <div class="console appShell">
+      <aside class="sidebar reveal">
+<div class="badge"><i></i> Workspace</div>
+<div class="groupTitle">Operate</div>
+<a class="sideitem" href="/dashboard/">概览</a>
+<a class="sideitem" href="/dashboard/endpoints/">端点</a>
+<a class="sideitem" href="/dashboard/sessions/">会话</a>
+<a class="sideitem" href="/dashboard/billing/">账单</a>
+<a class="sideitem active" href="/dashboard/incidents/">事件中心</a>
+<div class="groupTitle">Build</div>
+<a class="sideitem" href="/dashboard/api-keys/">API Keys</a>
+<a class="sideitem" href="/docs/">开发者文档</a>
+<div class="groupTitle">Risk & Compliance</div>
+<a class="sideitem" href="/dashboard/reports/">报告</a>
+<a class="sideitem" href="/dashboard/ledger/">链下账本</a>
+<a class="sideitem" href="/dashboard/kyc/">KYC</a>
+<a class="sideitem" href="/dashboard/rbac/">RBAC</a>
+<a class="sideitem" href="/dashboard/audit-logs/">审计日志</a>
+        <div class="groupTitle">Protocol Ops</div>
+        <a class="sideitem" href="/dashboard/host-portal/">Host Portal</a>
+        <a class="sideitem" href="/dashboard/risk-pool/">风险池 / 赔付</a>
+        <a class="sideitem" href="/dashboard/settlements/">清算批次</a>
+        <a class="sideitem" href="/dashboard/treasury/">Treasury</a>
+        <a class="sideitem" href="/dashboard/policy-studio/">Policy Studio</a>
+        <a class="sideitem" href="/dashboard/evidence-vault/">Evidence Vault</a>
+        <a class="sideitem" href="/dashboard/disputes/">争议仲裁</a>
+        <a class="sideitem" href="/dashboard/agents/">Agents / A2A</a>
+        <a class="sideitem" href="/dashboard/integrations/">Integrations</a>
+        <a class="sideitem" href="/dashboard/webhooks/">Webhooks</a>
+        <a class="sideitem" href="/dashboard/notifications/">通知中心</a>
+        <a class="sideitem" href="/dashboard/projects/">Projects & Env</a>
+
+<div class="hr"></div><small>静态 Demo：展示“叙事驱动的协议控制台”信息结构。</small></aside>
+      <main class="grid" style="gap:18px">
+        
+<div class="card reveal">
+  <div class="badge"><i></i> Event Center</div>
+  <h3 style="margin-top:10px">事件中心（Iron Dome 2.0 运营面）</h3>
+  <p>事件不是“日志”，是协议级证据与响应：检测 → 缓解 → 证据链 → RCA → 赔付/扣罚。</p>
+  <div class="hr"></div>
+  <table class="table">
+    <tr><th>时间</th><th>类别</th><th>内容</th><th>级别</th><th></th></tr>
+    <tr><td>02-27 09:40</td><td>Performance</td><td>CN Exit Degraded</td><td><span class="pill warn"><span class="s"></span>Medium</span></td><td><a class="btn ghost" href="/dashboard/incidents/rca/">RCA</a></td></tr>
+    <tr><td>02-27 08:12</td><td>Security</td><td>新设备登录需要 2FA</td><td><span class="pill warn"><span class="s"></span>Medium</span></td><td><a class="btn ghost" href="/dashboard/incidents/rca/">RCA</a></td></tr>
+    <tr><td>02-26 20:05</td><td>Billing</td><td>INV-202602 已生成</td><td><span class="pill ok"><span class="s"></span>Low</span></td><td><a class="btn ghost" href="/dashboard/billing/invoice/">打开</a></td></tr>
+  </table>
+</div>
+
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"><div class="title">—</div><div class="msg">—</div></div>
+  <script src="../../app.js"></script>
+</body>
+</html>

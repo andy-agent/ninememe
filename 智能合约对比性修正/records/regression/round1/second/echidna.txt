@@ -1,0 +1,20 @@
+[2026-03-03 18:05:18.79] Compiling `test/echidna/BondEchidna.sol`... WARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.
+Done! (4.568938s)
+Analyzing contract: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第二版/solidity/test/echidna/BondEchidna.sol:BondEchidna
+[2026-03-03 18:05:23.49] [Worker 2] New coverage: 153 instr, 2 contracts, 1 seqs in corpus
+[2026-03-03 18:05:23.50] [Worker 3] New coverage: 153 instr, 2 contracts, 2 seqs in corpus
+[2026-03-03 18:05:23.61] [Worker 2] Test limit reached. Stopping.
+[2026-03-03 18:05:23.63] [Worker 0] Test limit reached. Stopping.
+[2026-03-03 18:05:23.64] [Worker 3] Test limit reached. Stopping.
+[2026-03-03 18:05:23.64] [Worker 1] Test limit reached. Stopping.
+[2026-03-03 18:05:23.64] [status] tests: 0/3, fuzzing: 2186/2000, values: [], cov: 153, corpus: 2, gas/s: 0
+echidna_bond_clamped: passing
+echidna_bond_monotonic: passing
+echidna_bond_min: passing
+
+Unique instructions: 153
+Unique codehashes: 2
+Corpus size: 2
+Seed: 664255856986514467
+Total calls: 2186
+

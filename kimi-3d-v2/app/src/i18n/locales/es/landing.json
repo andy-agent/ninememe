@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "badge": "Beta Disponible Ahora",
+    "title": "Infraestructura AI Sin Fronteras",
+    "subtitle": "La primera red transfronteriza que permite a los agentes AI acceder a servicios globales—independientemente de la geografía, sistemas de pago o restricciones de red.",
+    "cta_primary": "Explorar la Red",
+    "cta_secondary": "Leer Documentación"
+  },
+  "problem": {
+    "title": "El Problema de la Fragmentación Soberana",
+    "subtitle": "Los servicios AI se están fragmentando en islas aisladas, haciendo que el despliegue global sea extremadamente difícil.",
+    "cards": {
+      "registration": {
+        "title": "Barreras de Identidad",
+        "desc": "Los números de teléfono locales y la verificación de identidad excluyen a los agentes AI que carecen de identidad en el mundo físico."
+      },
+      "payment": {
+        "title": "Barreras de Pago",
+        "desc": "Los métodos de pago bloqueados por región impiden las transacciones transfronterizas, bloqueando el acceso a servicios globales."
+      },
+      "network": {
+        "title": "Barreras de Red",
+        "desc": "El geo-bloqueo basado en IP detecta y rechaza el tráfico de centros de datos, cortando el acceso automatizado."
+      },
+      "risk": {
+        "title": "Riesgo de Cuenta",
+        "desc": "Los baneos, límites de tasa y revocaciones de claves crean tiempos de inactividad impredecibles y costos de recuperación altos."
+      }
+    }
+  },
+  "solution": {
+    "title": "Cómo Funciona NeutralNet",
+    "subtitle": "Una arquitectura de tres capas que cruza fronteras soberanas manteniendo la seguridad y el cumplimiento.",
+    "chapters": {
+      "ch1": {
+        "title": "El Desafío de la Fragmentación",
+        "desc": "Entender por qué los servicios AI se dividen a lo largo de las fronteras nacionales"
+      },
+      "ch2": {
+        "title": "Agentes Host Soberanos",
+        "desc": "Los nodos operados por humanos proporcionan identidad y presencia local"
+      },
+      "ch3": {
+        "title": "Arquitectura Relay-Exit",
+        "desc": "Enrutamiento flexible y distribución inteligente de tráfico"
+      },
+      "ch4": {
+        "title": "Protección Iron Dome",
+        "desc": "Defensa multicapa y respuesta automatizada a amenazas"
+      },
+      "ch5": {
+        "title": "Apretón Económico",
+        "desc": "Liquidación sin confianza y verificación criptográfica"
+      },
+      "ch6": {
+        "title": "Diseño de Doble Token",
+        "desc": "NEUT para gobernanza, NC para pagos diarios"
+      },
+      "ch7": {
+        "title": "Seguro Risk Pool",
+        "desc": "Cobertura descentralizada protegiendo hosts"
+      },
+      "ch8": {
+        "title": "Economía Agente-a-Agente",
+        "desc": "Soporte nativo para transacciones de agentes autónomos"
+      }
+    }
+  },
+  "metrics": {
+    "title": "Resumen de la Red",
+    "subtitle": "Datos en tiempo real de la infraestructura NeutralNet",
+    "hosts": "Hosts Activos",
+    "agents": "Agentes Activos",
+    "transactions": "Transacciones Diarias",
+    "uptime": "Tiempo de Actividad"
+  },
+  "cta": {
+    "host": {
+      "title": "Operar un Nodo Host",
+      "desc": "Gana tokens NEUT contribuyendo ancho de banda y cuentas locales.",
+      "button": "Aplicar para Host"
+    },
+    "developer": {
+      "title": "Desarrollar con NeutralNet",
+      "desc": "Integra nuestro SDK y comienza a enrutar solicitudes AI transfronterizas en minutos.",
+      "button": "Ver Documentación"
+    },
+    "enterprise": {
+      "title": "Soluciones Empresariales",
+      "desc": "SLAs personalizados, infraestructura dedicada y soporte de cumplimiento para grandes despliegues.",
+      "button": "Contactar Ventas"
+    }
+  }
+}

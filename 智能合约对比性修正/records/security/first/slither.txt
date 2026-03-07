@@ -1,0 +1,118 @@
+'forge clean' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约-gpt-pro/第一版-restored/evm)
+INFO:Detectors:
+Detector: locked-ether
+Contract locking ether found:
+	Contract ReentrantReceiver (src/mocks/ReentrantReceiver.sol#16-56) has payable functions:
+	 - ReentrantReceiver.receive() (src/mocks/ReentrantReceiver.sol#49-55)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether
+INFO:Detectors:
+Detector: return-bomb
+BridgeCoreFacet.withdrawProtocolBalance() (src/facets/BridgeCoreFacet.sol#241-248) tries to limit the gas of an external call that controls implicit decoding
+	(ok,None) = msg.sender.call{gas: 100_000,value: bal}() (src/facets/BridgeCoreFacet.sol#246)
+GovernanceFacet.withdrawStake() (src/facets/GovernanceFacet.sol#156-167) tries to limit the gas of an external call that controls implicit decoding
+	(ok,None) = msg.sender.call{gas: 100_000,value: req.amount}() (src/facets/GovernanceFacet.sol#165)
+BridgeVault.payout(address,uint256,uint256) (src/vault/BridgeVault.sol#16-22) tries to limit the gas of an external call that controls implicit decoding
+	(ok,None) = recipient.call{gas: gasLimit,value: amount}() (src/vault/BridgeVault.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb
+INFO:Detectors:
+Detector: timestamp
+BridgeCoreFacet.challengeProposal(uint64) (src/facets/BridgeCoreFacet.sol#106-123) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > p.challengeEnd (src/facets/BridgeCoreFacet.sol#113)
+BridgeCoreFacet.proveSolanaRootWithGroth16(uint64,bytes,bytes) (src/facets/BridgeCoreFacet.sol#125-154) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > p.challengeEnd (src/facets/BridgeCoreFacet.sol#136)
+BridgeCoreFacet.finalizeSolanaRoot(uint64) (src/facets/BridgeCoreFacet.sol#156-173) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= p.challengeEnd (src/facets/BridgeCoreFacet.sol#164)
+BridgeCoreFacet.resolveChallenge(uint64) (src/facets/BridgeCoreFacet.sol#175-203) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= p.challengeEnd (src/facets/BridgeCoreFacet.sol#183)
+GovernanceFacet.withdrawStake() (src/facets/GovernanceFacet.sol#156-167) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < req.unlockTime (src/facets/GovernanceFacet.sol#160)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+Diamond.fallback() (src/diamond/Diamond.sol#26-39) uses assembly
+	- INLINE ASM (src/diamond/Diamond.sol#31-38)
+LibDiamond.diamondStorage() (src/diamond/libraries/LibDiamond.sol#25-28) uses assembly
+	- INLINE ASM (src/diamond/libraries/LibDiamond.sol#27)
+LibAppStorage.s() (src/libraries/LibAppStorage.sol#82-87) uses assembly
+	- INLINE ASM (src/libraries/LibAppStorage.sol#84-86)
+MockBLSVerifier.verify(bytes32,bytes,bytes,bytes5) (src/verifiers/MockBLSVerifier.sol#9-16) uses assembly
+	- INLINE ASM (src/verifiers/MockBLSVerifier.sol#12-14)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: solc-version
+Version constraint 0.8.19 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.19 (src/diamond/Diamond.sol#2)
+	- 0.8.19 (src/diamond/facets/DiamondCutFacet.sol#2)
+	- 0.8.19 (src/diamond/interfaces/IDiamondCut.sol#2)
+	- 0.8.19 (src/diamond/libraries/LibDiamond.sol#2)
+	- 0.8.19 (src/facets/BridgeCoreFacet.sol#2)
+	- 0.8.19 (src/facets/EmergencyFacet.sol#2)
+	- 0.8.19 (src/facets/GovernanceFacet.sol#2)
+	- 0.8.19 (src/libraries/LibAccessControl.sol#2)
+	- 0.8.19 (src/libraries/LibAppStorage.sol#2)
+	- 0.8.19 (src/libraries/LibBitmap.sol#2)
+	- 0.8.19 (src/libraries/LibErrors.sol#2)
+	- 0.8.19 (src/libraries/LibMerkleProof.sol#2)
+	- 0.8.19 (src/libraries/LibMessageHash.sol#2)
+	- 0.8.19 (src/libraries/LibReentrancy.sol#2)
+	- 0.8.19 (src/mocks/ReentrantReceiver.sol#2)
+	- 0.8.19 (src/vault/BridgeVault.sol#2)
+	- 0.8.19 (src/verifiers/IBLSVerifier.sol#2)
+	- 0.8.19 (src/verifiers/IGroth16Verifier.sol#2)
+	- 0.8.19 (src/verifiers/MockBLSVerifier.sol#2)
+	- 0.8.19 (src/verifiers/MockGroth16Verifier.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes) (src/diamond/libraries/LibDiamond.sol#46-70):
+	- (success,error) = _init.delegatecall(_calldata) (src/diamond/libraries/LibDiamond.sol#65)
+Low level call in BridgeCoreFacet.withdrawProtocolBalance() (src/facets/BridgeCoreFacet.sol#241-248):
+	- (ok,None) = msg.sender.call{gas: 100_000,value: bal}() (src/facets/BridgeCoreFacet.sol#246)
+Low level call in GovernanceFacet.withdrawStake() (src/facets/GovernanceFacet.sol#156-167):
+	- (ok,None) = msg.sender.call{gas: 100_000,value: req.amount}() (src/facets/GovernanceFacet.sol#165)
+Low level call in BridgeVault.payout(address,uint256,uint256) (src/vault/BridgeVault.sol#16-22):
+	- (ok,None) = recipient.call{gas: gasLimit,value: amount}() (src/vault/BridgeVault.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: missing-inheritance
+BridgeCoreFacet (src/facets/BridgeCoreFacet.sol#16-249) should inherit from IBridgeClaim (src/mocks/ReentrantReceiver.sol#4-14)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Detectors:
+Detector: naming-convention
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._diamondCut (src/diamond/facets/DiamondCutFacet.sol#10) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._init (src/diamond/facets/DiamondCutFacet.sol#10) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._calldata (src/diamond/facets/DiamondCutFacet.sol#10) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._diamondCut (src/diamond/libraries/LibDiamond.sol#47) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._init (src/diamond/libraries/LibDiamond.sol#48) is not in mixedCase
+Parameter LibDiamond.diamondCut(IDiamondCut.FacetCut[],address,bytes)._calldata (src/diamond/libraries/LibDiamond.sol#49) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._batchId (src/mocks/ReentrantReceiver.sol#33) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._nonce (src/mocks/ReentrantReceiver.sol#34) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._sender32 (src/mocks/ReentrantReceiver.sol#35) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._amount (src/mocks/ReentrantReceiver.sol#36) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._proof (src/mocks/ReentrantReceiver.sol#37) is not in mixedCase
+Parameter ReentrantReceiver.arm(uint64,uint64,bytes32,uint256,bytes32[10],uint256)._leafIndex (src/mocks/ReentrantReceiver.sol#38) is not in mixedCase
+Variable BridgeVault.DIAMOND (src/vault/BridgeVault.sol#7) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: unindexed-event-address
+Event LibDiamond.DiamondCut(IDiamondCut.FacetCut[],address,bytes) (src/diamond/libraries/LibDiamond.sol#23) has address parameters but no indexed parameters
+Event GovernanceFacet.VerifierUpdated(address,address) (src/facets/GovernanceFacet.sol#12) has address parameters but no indexed parameters
+Event GovernanceFacet.VaultUpdated(address) (src/facets/GovernanceFacet.sol#13) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Detectors:
+Detector: immutable-states
+ReentrantReceiver.bridge (src/mocks/ReentrantReceiver.sol#17) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (21 contracts with 101 detectors), 36 result(s) found

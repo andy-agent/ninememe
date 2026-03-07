@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-03-06T03:29:55.326Z",
+  "endpoints": {
+    "healthUrl": "https://v6.residential-agent.com/api/healthz",
+    "statusUrl": "https://v6.residential-agent.com/api/v1/blockchain/status"
+  },
+  "checks": {
+    "healthHttpOk": true,
+    "healthBodyOk": true,
+    "statusHttpOk": true,
+    "chainEnabled": true,
+    "rpcReachable": true,
+    "noLastError": true
+  },
+  "pass": true,
+  "slo": {
+    "chainAnchorSuccessRate": ">=99%",
+    "signerSuccessRate": ">=99.5%",
+    "p95ConfirmLatencySeconds": "<=120",
+    "rollbackSLOSeconds": "<=300"
+  }
+}

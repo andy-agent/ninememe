@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "概要",
+    "projects": "プロジェクト",
+    "endpoints": "エンドポイント",
+    "sessions": "セッション",
+    "policy": "ポリシースタジオ",
+    "evidence": "エビデンスボールト",
+    "incidents": "インシデント",
+    "risk_pool": "リスクプール",
+    "settlements": "決済",
+    "billing": "請求",
+    "agents": "エージェント",
+    "hosts": "ホスト",
+    "rbac": "RBAC",
+    "audit": "監査ログ",
+    "api_keys": "APIキー",
+    "integrations": "統合"
+  }
+}

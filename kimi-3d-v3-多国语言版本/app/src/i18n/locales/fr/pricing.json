@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "title": "Tarification Simple et Transparente",
+    "subtitle": "Commencez gratuitement, passez à la version supérieure quand vous en avez besoin",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "save": "Économisez 20%"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "description": "Parfait pour les particuliers et petits projets",
+      "cta": "Commencer",
+      "features": [
+        "1 000 appels API par mois",
+        "3 endpoints",
+        "Support communautaire",
+        "Analyses de base",
+        "Domaines personnalisés",
+        "Support prioritaire",
+        "Garantie SLA",
+        "Infrastructure dédiée"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Pour les équipes en croissance et les entreprises",
+      "cta": "Démarrer l'Essai Gratuit",
+      "popular": "Le Plus Populaire",
+      "features": [
+        "100 000 appels API par mois",
+        "Endpoints illimités",
+        "Support par email",
+        "Analyses avancées",
+        "Domaines personnalisés",
+        "Support prioritaire",
+        "Garantie SLA",
+        "Infrastructure dédiée"
+      ]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "description": "Pour les déploiements à grande échelle",
+      "cta": "Contacter les Ventes",
+      "features": [
+        "Appels API illimités",
+        "Endpoints illimités",
+        "Support téléphonique 24/7",
+        "Analyses personnalisées",
+        "Domaines personnalisés",
+        "Support prioritaire",
+        "SLA 99,99%",
+        "Infrastructure dédiée"
+      ]
+    }
+  },
+  "billing": {
+    "perMonth": "/mois",
+    "billedAnnually": "Facturation annuelle ({{price}}$/an)"
+  },
+  "comparison": {
+    "title": "Comparer Toutes les Fonctionnalités",
+    "features": {
+      "apiCalls": "Appels API",
+      "endpoints": "Endpoints",
+      "teamMembers": "Membres d'Équipe",
+      "support": "Support",
+      "uptime": "SLA de Disponibilité",
+      "customDomains": "Domaines Personnalisés",
+      "auditLogs": "Journaux d'Audit",
+      "sso": "SSO/SAML"
+    }
+  },
+  "faq": {
+    "title": "Questions Fréquentes",
+    "questions": {
+      "limit": {
+        "q": "Que se passe-t-il si je dépasse ma limite d'appels API?",
+        "a": "Vous recevrez des notifications à 80% et 95% de votre limite. Les appels supplémentaires sont facturés 0,001$ par appel, ou vous pouvez passer à un plan supérieur."
+      },
+      "change": {
+        "q": "Puis-je changer de plan à tout moment?",
+        "a": "Oui, vous pouvez passer à un plan supérieur ou inférieur à tout moment. Les changements prennent effet immédiatement."
+      },
+      "refund": {
+        "q": "Proposez-vous des remboursements?",
+        "a": "Nous offrons une garantie de remboursement de 30 jours pour tous les plans payants."
+      },
+      "payment": {
+        "q": "Quels modes de paiement acceptez-vous?",
+        "a": "Nous acceptons toutes les principales cartes de crédit, PayPal et les virements bancaires pour les plans Enterprise."
+      }
+    }
+  },
+  "cta": {
+    "title": "Besoin d'un Plan Personnalisé?",
+    "description": "Contactez-nous pour un tarif personnalisé adapté à vos besoins spécifiques.",
+    "button": "Contacter les Ventes"
+  }
+}

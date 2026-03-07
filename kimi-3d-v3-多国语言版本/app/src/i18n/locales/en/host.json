@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "Become a Host",
+    "title": "Earn NEUT by Sharing Resources",
+    "subtitle": "Turn your unused bandwidth and local AI accounts into passive income. Host nodes power the NeutralNet infrastructure and earn rewards.",
+    "cta_primary": "Apply Now",
+    "cta_secondary": "View Requirements"
+  },
+  "stats": {
+    "earnings": "Monthly Earnings",
+    "hosts": "Active Hosts",
+    "uptime": "Avg Uptime",
+    "countries": "Countries"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "Three simple steps to start earning",
+    "steps": {
+      "install": {
+        "title": "Install",
+        "desc": "Download and install the NeutralNet Host software on your device"
+      },
+      "configure": {
+        "title": "Configure",
+        "desc": "Set up your node parameters and connect your accounts"
+      },
+      "earn": {
+        "title": "Earn",
+        "desc": "Start earning NEUT tokens as your node processes requests"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "Earnings Calculator",
+    "title": "Estimate Your Earnings",
+    "description": "Adjust the sliders to see your potential monthly earnings based on your bandwidth and uptime commitment.",
+    "bandwidth": "Upload Bandwidth",
+    "uptime": "Uptime Commitment",
+    "estimated": "Estimated Monthly Earnings",
+    "bonus": "+ NEUT rewards",
+    "breakdown": {
+      "bandwidth": "Bandwidth",
+      "hosting": "Account Hosting",
+      "appeals": "Appeal Service"
+    }
+  },
+  "requirements": {
+    "title": "Host Requirements",
+    "subtitle": "Minimum specs to run a NeutralNet node",
+    "items": {
+      "upload": {
+        "label": "Upload Speed",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "Download Speed",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "Uptime",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "Static IP",
+        "value": "Preferred"
+      }
+    }
+  },
+  "protection": {
+    "badge": "Risk Protection",
+    "title": "Protected by Iron Dome 2.0",
+    "description": "Your node is protected by our multi-layer defense system. We filter malicious traffic, manage IP reputation, and provide insurance coverage through the risk pool.",
+    "features": [
+      "Automatic threat detection and blocking",
+      "IP reputation management",
+      "Legal liability protection",
+      "Risk pool insurance coverage"
+    ]
+  },
+  "cta": {
+    "title": "Ready to Become a Host?",
+    "description": "Join 1,247+ hosts earning NEUT by powering the cross-sovereign AI infrastructure.",
+    "button": "Apply to Become a Host"
+  }
+}

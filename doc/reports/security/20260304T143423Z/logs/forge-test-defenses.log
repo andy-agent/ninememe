@@ -1,0 +1,38 @@
+No files changed, compilation skipped
+2026-03-04T14:34:23.984047Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/defenses/LoupeUnknownSelector.t.sol:LoupeUnknownSelectorTest
+[PASS] test_defense_unknown_selector_resolves_to_zero_address() (gas: 12749)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.05ms (27.04µs CPU time)
+
+Ran 1 test for test/defenses/LoupeIntegrity.t.sol:LoupeIntegrityTest
+[PASS] test_defense_loupe_routes_critical_selectors_to_expected_facets() (gas: 33163)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.33ms (315.13µs CPU time)
+
+Ran 1 test for test/defenses/Pause.t.sol:PauseTest
+[PASS] test_defense_pause_blocks_core_actions() (gas: 301455)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.41ms (136.75µs CPU time)
+
+Ran 2 tests for test/defenses/VaultSafety.t.sol:VaultSafetyTest
+[PASS] test_defense_bridge_vault_zero_recipient_reverts() (gas: 18927)
+[PASS] test_defense_treasury_vault_zero_recipient_reverts() (gas: 18944)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.46ms (31.75µs CPU time)
+
+Ran 1 test for test/defenses/RelayerUniqueness.t.sol:RelayerUniquenessTest
+[PASS] test_defense_duplicate_relayer_config_reverts() (gas: 32893)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.62ms (68.13µs CPU time)
+
+Ran 1 test for test/defenses/ChallengeFlow.t.sol:ChallengeFlowTest
+[PASS] test_defense_challenge_invalid_batch_cancels_and_slashes() (gas: 397352)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.80ms (203.33µs CPU time)
+
+Ran 2 tests for test/defenses/ParamsBounds.t.sol:ParamsBoundsTest
+[PASS] test_defense_challenge_window_and_delay_bounds_enforced() (gas: 28810)
+[PASS] test_defense_threshold_bounds_enforced() (gas: 28768)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.76ms (125.13µs CPU time)
+
+Ran 1 test for test/defenses/PauseCoverage.t.sol:PauseCoverageTest
+[PASS] test_defense_pause_blocks_submit_challenge_finalize_claim() (gas: 356245)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.77ms (278.00µs CPU time)
+
+Ran 8 test suites in 130.45ms (12.21ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)

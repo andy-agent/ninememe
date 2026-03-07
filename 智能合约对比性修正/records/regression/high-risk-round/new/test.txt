@@ -1,0 +1,54 @@
+No files changed, compilation skipped
+2026-03-03T10:30:18.314812Z  WARN evm::traces::external: etherscan config not found
+
+Ran 1 test for test/attacks/ChallengeWindowAttack.t.sol:ChallengeWindowAttackTest
+[PASS] test_attack_challenge_after_window_reverts() (gas: 323886)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.28ms (338.83µs CPU time)
+
+Ran 1 test for test/attacks/InsufficientStakeAttack.t.sol:InsufficientStakeAttackTest
+[PASS] test_attack_submit_with_insufficient_stake_reverts() (gas: 76130)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.29ms (83.63µs CPU time)
+
+Ran 1 test for test/defenses/ChallengeFlow.t.sol:ChallengeFlowTest
+[PASS] test_defense_challenge_invalid_batch_cancels_and_slashes() (gas: 397220)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.52ms (194.54µs CPU time)
+
+Ran 1 test for test/defenses/RelayerUniqueness.t.sol:RelayerUniquenessTest
+[PASS] test_defense_duplicate_relayer_config_reverts() (gas: 32871)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.80ms (75.46µs CPU time)
+
+Ran 2 tests for test/defenses/VaultSafety.t.sol:VaultSafetyTest
+[PASS] test_defense_bridge_vault_zero_recipient_reverts() (gas: 18927)
+[PASS] test_defense_treasury_vault_zero_recipient_reverts() (gas: 18944)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 746.29µs (32.88µs CPU time)
+
+Ran 1 test for test/attacks/ReplayBatchAttack.t.sol:ReplayBatchAttackTest
+[PASS] test_attack_replay_batch_submission_reverts() (gas: 294392)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 820.08µs (125.00µs CPU time)
+
+Ran 1 test for test/attacks/ReentrancyAttack.t.sol:ReentrancyAttackTest
+[PASS] test_attack_reentrancy_on_claim_fails_to_doubleSpend() (gas: 1207699)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 973.67µs (225.79µs CPU time)
+
+Ran 1 test for test/defenses/Pause.t.sol:PauseTest
+[PASS] test_defense_pause_blocks_core_actions() (gas: 301455)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.05ms (197.54µs CPU time)
+
+Ran 1 test for test/attacks/FutureTimestampAttack.t.sol:FutureTimestampAttackTest
+[PASS] test_attack_future_timestamp_submission_reverts() (gas: 56435)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.06ms (131.04µs CPU time)
+
+Ran 1 test for test/happy/HappyPath.t.sol:HappyPathTest
+[PASS] test_happy_submit_finalize_claim() (gas: 454282)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 947.33µs (203.04µs CPU time)
+
+Ran 2 tests for test/attacks/BitmapThresholdAttack.t.sol:BitmapThresholdAttackTest
+[PASS] test_attack_invalid_bitmap_byte_reverts() (gas: 65975)
+[PASS] test_attack_threshold_bypass_fails() (gas: 68891)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 3.07ms (131.04µs CPU time)
+
+Ran 1 test for test/invariants/BondFuzz.t.sol:BondFuzzTest
+[PASS] test_fuzz_computeBond(uint256) (runs: 500, μ: 5900, ~: 5904)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.23ms (5.82ms CPU time)
+
+Ran 12 test suites in 133.50ms (22.78ms CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)

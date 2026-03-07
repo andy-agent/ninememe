@@ -1,0 +1,12 @@
+== Slither ==
+slither_rc=255
+== Mythril ==
+mythril_rc=1
+== Echidna ==
+echidna_rc=1
+== Certora (compile only) ==
+certora_rc=1
+slither=255
+mythril=1
+echidna=1
+certora=1

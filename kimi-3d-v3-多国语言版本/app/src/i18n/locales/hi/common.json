@@ -1,0 +1,52 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "क्रॉस-सोवरेन AI इंफ्रास्ट्रक्चर प्रोटोकॉल"
+  },
+  "nav": {
+    "architecture": "आर्किटेक्चर",
+    "host": "होस्ट",
+    "tokenomics": "टोकनोमिक्स",
+    "security": "सुरक्षा",
+    "docs": "दस्तावेज़",
+    "console": "कंसोल",
+    "pricing": "मूल्य निर्धारण",
+    "help": "सहायता"
+  },
+  "actions": {
+    "confirm": "पुष्टि करें",
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "delete": "हटाएं",
+    "edit": "संपादित करें",
+    "view": "देखें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "export": "निर्यात",
+    "explore": "अन्वेषण",
+    "getStarted": "शुरू करें",
+    "learnMore": "और जानें",
+    "apply": "आवेदन करें",
+    "connect": "कनेक्ट"
+  },
+  "status": {
+    "ok": "ठीक",
+    "warning": "चेतावनी",
+    "critical": "गंभीर",
+    "unknown": "अज्ञात",
+    "processing": "प्रसंस्करण",
+    "pending": "लंबित",
+    "completed": "पूर्ण",
+    "failed": "विफल",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय"
+  },
+  "units": {
+    "ms": "मिलीसेकंड",
+    "mbps": "Mbps",
+    "gbps": "Gbps",
+    "usd": "USD",
+    "neut": "NEUT",
+    "nc": "NC"
+  }
+}

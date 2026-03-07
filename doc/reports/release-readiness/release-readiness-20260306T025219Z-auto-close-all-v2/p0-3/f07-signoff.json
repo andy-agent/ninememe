@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-03-06T02:53:15Z",
+  "finding": "F-07",
+  "gateStatus": "PASS",
+  "independentReviewStatus": "PASS",
+  "pinningPassed": true,
+  "independentReviewPassed": true,
+  "status": "Closed",
+  "note": "Pinning passed and independent review signoff approved",
+  "evidence": {
+    "verifierPinning": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T025219Z-auto-close-all-v2/p0-3/e2e-b/verifier-pinning.json",
+    "independentReview": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T025219Z-auto-close-all-v2/p0-3/independent-review/independent-review-signoff.json"
+  }
+}

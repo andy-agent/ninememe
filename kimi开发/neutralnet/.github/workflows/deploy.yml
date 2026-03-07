@@ -1,0 +1,286 @@
+# NeutralNet Deployment Pipeline
+# 部署流水线
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+      version:
+        description: 'Version to deploy (git tag or sha)'
+        required: true
+        default: 'latest'
+      canary_percentage:
+        description: 'Canary percentage (0-100)'
+        required: false
+        default: '0'
+        type: choice
+        options:
+          - '0'
+          - '10'
+          - '25'
+          - '50'
+          - '100'
+
+env:
+  AWS_REGION: us-east-1
+  EKS_CLUSTER: neutralnet
+
+jobs:
+  pre-deploy-checks:
+    name: Pre-Deploy Checks
+    runs-on: ubuntu-latest
+    outputs:
+      canary_enabled: ${{ steps.checks.outputs.canary_enabled }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run pre-deploy checks
+        id: checks
+        run: |
+          # Check if canary is enabled
+          if [ "${{ github.event.inputs.canary_percentage }}" != "0" ] && [ "${{ github.event.inputs.canary_percentage }}" != "100" ]; then
+            echo "canary_enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "canary_enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Verify version exists
+        run: |
+          # Verify Docker image exists
+          docker manifest inspect ghcr.io/neutralnet/gateway:${{ github.event.inputs.version }} || exit 1
+
+  deploy-dev:
+    name: Deploy to Dev
+    runs-on: ubuntu-latest
+    needs: pre-deploy-checks
+    if: github.event.inputs.environment == 'dev'
+    environment:
+      name: development
+      url: https://dev.neutralnet.io
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Update kubeconfig
+        run: |
+          aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER }}-dev --region ${{ env.AWS_REGION }}
+
+      - name: Deploy to Dev
+        run: |
+          ./scripts/deploy.sh \
+            --environment dev \
+            --version ${{ github.event.inputs.version }}
+
+      - name: Run health checks
+        run: |
+          ./scripts/health-check.sh \
+            --environment dev \
+            --timeout 300
+
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: pre-deploy-checks
+    if: github.event.inputs.environment == 'staging'
+    environment:
+      name: staging
+      url: https://staging.neutralnet.io
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Update kubeconfig
+        run: |
+          aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER }}-staging --region ${{ env.AWS_REGION }}
+
+      - name: Deploy to Staging
+        run: |
+          ./scripts/deploy.sh \
+            --environment staging \
+            --version ${{ github.event.inputs.version }}
+
+      - name: Run health checks
+        run: |
+          ./scripts/health-check.sh \
+            --environment staging \
+            --timeout 300
+
+      - name: Run smoke tests
+        run: make test-smoke ENV=staging
+
+  deploy-prod-canary:
+    name: Deploy Canary to Production
+    runs-on: ubuntu-latest
+    needs: pre-deploy-checks
+    if: github.event.inputs.environment == 'prod' && needs.pre-deploy-checks.outputs.canary_enabled == 'true'
+    environment:
+      name: production-canary
+      url: https://neutralnet.io
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Update kubeconfig
+        run: |
+          aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER }}-prod --region ${{ env.AWS_REGION }}
+
+      - name: Deploy Canary
+        run: |
+          ./scripts/deploy.sh \
+            --environment prod \
+            --version ${{ github.event.inputs.version }} \
+            --canary-percentage ${{ github.event.inputs.canary_percentage }}
+
+      - name: Monitor Canary
+        run: |
+          ./scripts/canary-monitor.sh \
+            --environment prod \
+            --duration 600 \
+            --error-threshold 1.0 \
+            --latency-threshold 500
+
+      - name: Auto-promote or rollback
+        if: always()
+        run: |
+          if [ "${{ steps.monitor.outcome }}" == "success" ]; then
+            echo "Canary successful, promoting to full deployment"
+            ./scripts/deploy.sh \
+              --environment prod \
+              --version ${{ github.event.inputs.version }} \
+              --canary-percentage 100
+          else
+            echo "Canary failed, rolling back"
+            ./scripts/rollback.sh \
+              --environment prod \
+              --service all
+          fi
+
+  deploy-prod:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: pre-deploy-checks
+    if: github.event.inputs.environment == 'prod' && needs.pre-deploy-checks.outputs.canary_enabled == 'false'
+    environment:
+      name: production
+      url: https://neutralnet.io
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify staging deployment
+        run: |
+          # Check if same version is deployed to staging
+          STAGING_VERSION=$(curl -s https://staging.neutralnet.io/health | jq -r '.version')
+          if [ "$STAGING_VERSION" != "${{ github.event.inputs.version }}" ]; then
+            echo "Version ${{ github.event.inputs.version }} not deployed to staging"
+            exit 1
+          fi
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Update kubeconfig
+        run: |
+          aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER }}-prod --region ${{ env.AWS_REGION }}
+
+      - name: Create deployment backup
+        run: |
+          ./scripts/backup-deployment.sh --environment prod
+
+      - name: Deploy to Production
+        run: |
+          ./scripts/deploy.sh \
+            --environment prod \
+            --version ${{ github.event.inputs.version }}
+
+      - name: Run health checks
+        run: |
+          ./scripts/health-check.sh \
+            --environment prod \
+            --timeout 600
+
+      - name: Run smoke tests
+        run: make test-smoke ENV=prod
+
+      - name: Notify on success
+        if: success()
+        uses: slackapi/slack-github-action@v1
+        with:
+          payload: |
+            {
+              "text": "✅ Production deployment successful",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*NeutralNet Production Deployment*\n✅ Version ${{ github.event.inputs.version }} deployed successfully"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v1
+        with:
+          payload: |
+            {
+              "text": "❌ Production deployment failed",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*NeutralNet Production Deployment*\n❌ Version ${{ github.event.inputs.version }} deployment failed\nRun: ${{ github.run_id }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Auto-rollback on failure
+        if: failure()
+        run: |
+          echo "Deployment failed, initiating rollback"
+          ./scripts/rollback.sh \
+            --environment prod \
+            --service all

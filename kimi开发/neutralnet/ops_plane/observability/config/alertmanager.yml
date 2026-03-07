@@ -1,0 +1,242 @@
+# Alertmanager Configuration
+# Full documentation: https://prometheus.io/docs/alerting/latest/configuration/
+
+global:
+  # The smarthost and SMTP sender used for mail notifications.
+  smtp_smarthost: 'localhost:587'
+  smtp_from: 'alertmanager@neutralnet.io'
+  smtp_auth_username: ''
+  smtp_auth_password: ''
+  
+  # The default Slack API URL.
+  slack_api_url: '${SLACK_WEBHOOK_URL}'
+  
+  # The default PagerDuty integration key.
+  pagerduty_url: 'https://events.pagerduty.com/v2/enqueue'
+  
+  # Resolve timeout
+  resolve_timeout: 5m
+
+# Templates for notification messages
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
+
+# The root route on which each incoming alert enters.
+route:
+  # The labels by which incoming alerts are grouped together.
+  group_by: ['alertname', 'cluster', 'service']
+  
+  # When a new group of alerts is created by an incoming alert, wait at least
+  # 'group_wait' to send the initial notification.
+  group_wait: 30s
+  
+  # When the first notification was sent, wait 'group_interval' to send a batch
+  # of new alerts that started firing for that group.
+  group_interval: 5m
+  
+  # If an alert has successfully been sent, wait 'repeat_interval' to resend them.
+  repeat_interval: 4h
+  
+  # A default receiver
+  receiver: 'default'
+  
+  # Child routes
+  routes:
+    # ==========================================================================
+    # P0 Critical Alerts - Page immediately
+    # ==========================================================================
+    - match:
+        severity: p0-critical
+      receiver: 'p0-critical'
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 5m
+      continue: true
+
+    # ==========================================================================
+    # P1 High Alerts - Page during business hours
+    # ==========================================================================
+    - match:
+        severity: p1-high
+      receiver: 'p1-high'
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 1h
+      continue: true
+
+    # ==========================================================================
+    # P2 Medium Alerts - Slack/email only
+    # ==========================================================================
+    - match:
+        severity: p2-medium
+      receiver: 'p2-medium'
+      group_wait: 1m
+      group_interval: 10m
+      repeat_interval: 4h
+      continue: true
+
+    # ==========================================================================
+    # Team-specific routing
+    # ==========================================================================
+    - match:
+        team: ledger
+      receiver: 'ledger-team'
+      continue: true
+
+    - match:
+        team: dba
+      receiver: 'dba-team'
+      continue: true
+
+    - match:
+        team: platform
+      receiver: 'platform-team'
+      continue: true
+
+# Inhibition rules allow to mute a set of alerts given that another alert is firing.
+inhibit_rules:
+  # If an alert with severity 'p0-critical' is firing, mute alerts with lower severity.
+  - source_match:
+      severity: 'p0-critical'
+    target_match:
+      severity: 'p1-high'
+    equal: ['alertname', 'cluster', 'service']
+  
+  - source_match:
+      severity: 'p0-critical'
+    target_match:
+      severity: 'p2-medium'
+    equal: ['alertname', 'cluster', 'service']
+  
+  - source_match:
+      severity: 'p1-high'
+    target_match:
+      severity: 'p2-medium'
+    equal: ['alertname', 'cluster', 'service']
+
+# Receivers define notification integrations
+receivers:
+  # ==========================================================================
+  # Default Receiver
+  # ==========================================================================
+  - name: 'default'
+    slack_configs:
+      - channel: '#alerts'
+        send_resolved: true
+        title: '{{ template "slack.default.title" . }}'
+        text: '{{ template "slack.default.text" . }}'
+
+  # ==========================================================================
+  # P0 Critical - PagerDuty + Slack + Email
+  # ==========================================================================
+  - name: 'p0-critical'
+    pagerduty_configs:
+      - service_key: '${PAGERDUTY_SERVICE_KEY}'
+        severity: critical
+        description: '{{ .GroupLabels.alertname }}'
+        details:
+          summary: '{{ .CommonAnnotations.summary }}'
+          description: '{{ .CommonAnnotations.description }}'
+          runbook_url: '{{ .CommonAnnotations.runbook_url }}'
+    slack_configs:
+      - channel: '#critical-alerts'
+        send_resolved: true
+        title: ':rotating_light: P0 CRITICAL: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Severity:* {{ .Labels.severity }}
+          *Instance:* {{ .Labels.instance }}
+          *Runbook:* {{ .Annotations.runbook_url }}
+          {{ end }}
+    email_configs:
+      - to: 'sre-oncall@neutralnet.io'
+        send_resolved: true
+        subject: '[P0 CRITICAL] {{ .GroupLabels.alertname }}'
+        body: |
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Severity: {{ .Labels.severity }}
+          Instance: {{ .Labels.instance }}
+          Runbook: {{ .Annotations.runbook_url }}
+          {{ end }}
+
+  # ==========================================================================
+  # P1 High - Slack + Email
+  # ==========================================================================
+  - name: 'p1-high'
+    slack_configs:
+      - channel: '#high-priority-alerts'
+        send_resolved: true
+        title: ':warning: P1 HIGH: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Severity:* {{ .Labels.severity }}
+          *Instance:* {{ .Labels.instance }}
+          {{ end }}
+    email_configs:
+      - to: 'sre-team@neutralnet.io'
+        send_resolved: true
+        subject: '[P1 HIGH] {{ .GroupLabels.alertname }}'
+        body: |
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Severity: {{ .Labels.severity }}
+          Instance: {{ .Labels.instance }}
+          {{ end }}
+
+  # ==========================================================================
+  # P2 Medium - Slack only
+  # ==========================================================================
+  - name: 'p2-medium'
+    slack_configs:
+      - channel: '#medium-priority-alerts'
+        send_resolved: true
+        title: ':information_source: P2 MEDIUM: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Severity:* {{ .Labels.severity }}
+          {{ end }}
+
+  # ==========================================================================
+  # Team-specific receivers
+  # ==========================================================================
+  - name: 'ledger-team'
+    slack_configs:
+      - channel: '#ledger-alerts'
+        send_resolved: true
+        title: 'Ledger Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          {{ end }}
+
+  - name: 'dba-team'
+    slack_configs:
+      - channel: '#dba-alerts'
+        send_resolved: true
+        title: 'DBA Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          {{ end }}
+
+  - name: 'platform-team'
+    slack_configs:
+      - channel: '#platform-alerts'
+        send_resolved: true
+        title: 'Platform Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          {{ end }}

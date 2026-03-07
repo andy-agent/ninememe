@@ -1,0 +1,15 @@
+
+> neutralnet-core@0.1.0 test
+> vitest run tests/unit/legacyDiamondGuard.test.ts tests/unit/productionSigningPolicy.test.ts
+
+
+ RUN  v4.0.18 /Users/cnyirui/git/projects/coin-vpn/codex开发/neutralnet-core
+
+ ✓ tests/unit/legacyDiamondGuard.test.ts (3 tests) 2ms
+ ✓ tests/unit/productionSigningPolicy.test.ts (7 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  09:51:39
+   Duration  244ms (transform 71ms, setup 0ms, import 271ms, tests 5ms, environment 0ms)
+

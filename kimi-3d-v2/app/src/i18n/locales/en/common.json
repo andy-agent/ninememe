@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "Cross-Sovereign AI Infrastructure"
+  },
+  "nav": {
+    "architecture": "Architecture",
+    "docs": "Documentation",
+    "security": "Security",
+    "host": "Become a Host",
+    "pricing": "Pricing",
+    "tokenomics": "Tokenomics",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "console": "Console",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "logout": "Log Out"
+  },
+  "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "legal": "Legal",
+    "copyright": "© 2025 NeutralNet. All rights reserved.",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy"
+  },
+  "actions": {
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "contactSales": "Contact Sales",
+    "viewDocs": "View Documentation",
+    "copy": "Copy",
+    "copied": "Copied",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "apply": "Apply"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "completed": "Completed",
+    "failed": "Failed",
+    "loading": "Loading...",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "notFound": "Page not found",
+    "unauthorized": "Unauthorized access",
+    "networkError": "Network error. Please try again."
+  }
+}

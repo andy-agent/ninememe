@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "Tokenomique",
+    "title": "Économie à Double Jeton",
+    "subtitle": "NEUT pour la gouvernance et le staking, NC pour les règlements et paiements. Un modèle économique durable alimentant le protocole NeutralNet."
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "Gouvernance et Staking",
+      "features": [
+        "Staking pour l'éligibilité hôte",
+        "Droits de vote en gouvernance",
+        "Priorité QoS et réductions de frais",
+        "Capture de valeur de la croissance du protocole"
+      ],
+      "price": "Prix",
+      "staked": "Staké"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Crédits Neutres",
+      "features": [
+        "Jeton de règlement indexé sur l'USD",
+        "Crédits non transférables",
+        "Comptabilité haute fréquence off-chain",
+        "Compensation et règlement périodiques"
+      ],
+      "peg": "Indexation",
+      "circulating": "En Circulation"
+    }
+  },
+  "flow": {
+    "badge": "Poignée de Main Économique",
+    "title": "Flux de Jetons",
+    "subtitle": "Cycle économique complet du paiement utilisateur aux gains hôte",
+    "steps": {
+      "userPayment": {
+        "from": "Utilisateur",
+        "to": "Réseau",
+        "desc": "Paiement pour services"
+      },
+      "hostEarnings": {
+        "from": "Réseau",
+        "to": "Hôte",
+        "desc": "Gains hôte"
+      },
+      "riskPool": {
+        "from": "Réseau",
+        "to": "Risk Pool",
+        "desc": "Fond d'assurance"
+      },
+      "treasury": {
+        "from": "Réseau",
+        "to": "Trésorerie",
+        "desc": "Frais de protocole"
+      },
+      "burn": {
+        "from": "Trésorerie",
+        "to": "Brûlage",
+        "desc": "Rachat et brûlage"
+      }
+    }
+  },
+  "allocation": {
+    "title": "Allocation NEUT",
+    "subtitle": "Offre totale: 100 millions de jetons NEUT, distribués entre les parties prenantes avec des calendriers de vesting à long terme.",
+    "categories": {
+      "mining": "Minage de Nœuds",
+      "ecosystem": "Fonds Écosystème",
+      "team": "Équipe",
+      "investors": "Investisseurs",
+      "liquidity": "Liquidité"
+    },
+    "totalSupply": "Offre Totale"
+  },
+  "deflation": {
+    "badge": "Mécanisme Déflationniste",
+    "title": "Économie de Jeton Durable",
+    "description": "30% des frais de protocole sont utilisés pour racheter et brûler des jetons NEUT, créant une pression déflationniste à mesure que l'utilisation du réseau augmente.",
+    "burned": "NEUT Brûlés (24h)",
+    "features": [
+      "30% des frais → Rachat et Brûlage",
+      "Offre dynamique basée sur l'activité réseau",
+      "Incitations de staking pour les détenteurs à long terme",
+      "Politique de trésorerie anti-spirale de la mort"
+    ]
+  }
+}

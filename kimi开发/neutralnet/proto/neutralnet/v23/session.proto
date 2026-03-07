@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+
+// Session state machine definitions
+
+// Session states - must follow: 
+// NEW -> DISCOVERED -> HANDSHAKE_PENDING -> ESTABLISHED -> RUNNING -> SETTLING -> CLOSED
+enum SessionState {
+  SESSION_STATE_UNSPECIFIED = 0;
+  SESSION_STATE_NEW = 1;
+  SESSION_STATE_DISCOVERED = 2;
+  SESSION_STATE_HANDSHAKE_PENDING = 3;
+  SESSION_STATE_ESTABLISHED = 4;
+  SESSION_STATE_RUNNING = 5;
+  SESSION_STATE_SETTLING = 6;
+  SESSION_STATE_CLOSED = 7;
+  SESSION_STATE_FAILED = 8;  // Terminal failure state, reachable from any state
+}
+
+// Session event types for state transitions
+enum SessionEvent {
+  SESSION_EVENT_UNSPECIFIED = 0;
+  SESSION_EVENT_DISCOVER = 1;
+  SESSION_EVENT_HANDSHAKE_INIT = 2;
+  SESSION_EVENT_HANDSHAKE_SUCCESS = 3;
+  SESSION_EVENT_HANDSHAKE_FAILURE = 4;
+  SESSION_EVENT_INVOKE = 5;
+  SESSION_EVENT_INVOKE_SUCCESS = 6;
+  SESSION_EVENT_INVOKE_FAILURE = 7;
+  SESSION_EVENT_SETTLE = 8;
+  SESSION_EVENT_SETTLE_SUCCESS = 9;
+  SESSION_EVENT_CLOSE = 10;
+  SESSION_EVENT_TIMEOUT = 11;
+  SESSION_EVENT_ERROR = 12;
+}
+
+// Session requirements
+message SessionRequirements {
+  bool needs_residential = 1;
+  bool needs_sha = 2;
+  Region target_region = 3;
+  ModelFamily model_family = 4;
+  int32 latency_budget_ms = 5;
+  double budget_nc = 6;
+  map<string, string> labels = 7;
+}
+
+// Session metadata
+message SessionMetadata {
+  string client_id = 1;
+  string agent_id = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  string correlation_id = 5;
+  map<string, string> annotations = 6;
+}
+
+// Main Session object
+message Session {
+  string id = 1;
+  SessionState state = 2;
+  ServiceTier tier = 3;
+  SessionRequirements requirements = 4;
+  SessionMetadata metadata = 5;
+  
+  // Endpoint assignments
+  string relay_endpoint_id = 6;
+  string exit_endpoint_id = 7;
+  string sha_endpoint_id = 8;
+  
+  // Economic data
+  Budget budget = 9;
+  double consumed_nc = 10;
+  double remaining_nc = 11;
+  double quota = 12;
+  
+  // Usage tracking
+  UsageMetrics usage = 13;
+  
+  // State history for replay
+  repeated StateTransition state_history = 14;
+  
+  google.protobuf.Timestamp last_updated = 15;
+}
+
+// State transition record
+message StateTransition {
+  string session_id = 1;
+  SessionState from_state = 2;
+  SessionState to_state = 3;
+  SessionEvent event = 4;
+  string triggered_by = 5;
+  string reason = 6;
+  google.protobuf.Timestamp timestamp = 7;
+  map<string, string> context = 8;
+}
+
+// State machine validation request
+message ValidateTransitionRequest {
+  string session_id = 1;
+  SessionState current_state = 2;
+  SessionEvent event = 3;
+  map<string, string> context = 4;
+}
+
+// State machine validation response
+message ValidateTransitionResponse {
+  bool valid = 1;
+  SessionState next_state = 2;
+  string error_code = 3;
+  string error_message = 4;
+}
+
+// Session creation request
+message CreateSessionRequest {
+  SessionRequirements requirements = 1;
+  SessionMetadata metadata = 2;
+  Budget budget = 3;
+}
+
+// Session creation response
+message CreateSessionResponse {
+  string session_id = 1;
+  SessionState state = 2;
+  GenericResponse status = 3;
+}
+
+// Get session request
+message GetSessionRequest {
+  string session_id = 1;
+  bool include_history = 2;
+}
+
+// Get session response
+message GetSessionResponse {
+  Session session = 1;
+  GenericResponse status = 2;
+}
+
+// Update session state request
+message UpdateSessionStateRequest {
+  string session_id = 1;
+  SessionEvent event = 2;
+  map<string, string> context = 3;
+}
+
+// Update session state response
+message UpdateSessionStateResponse {
+  SessionState new_state = 1;
+  GenericResponse status = 2;
+}
+
+// Close session request
+message CloseSessionRequest {
+  string session_id = 1;
+  string reason = 2;
+  UsageMetrics final_usage = 3;
+}
+
+// Close session response
+message CloseSessionResponse {
+  double final_cost_nc = 1;
+  GenericResponse status = 2;
+}
+
+// Session filter for queries
+message SessionFilter {
+  repeated SessionState states = 1;
+  string client_id = 2;
+  ServiceTier tier = 3;
+  google.protobuf.Timestamp created_after = 4;
+  google.protobuf.Timestamp created_before = 5;
+}
+
+// List sessions request
+message ListSessionsRequest {
+  SessionFilter filter = 1;
+  Pagination pagination = 2;
+}
+
+// List sessions response
+message ListSessionsResponse {
+  repeated Session sessions = 1;
+  Pagination pagination = 2;
+  GenericResponse status = 3;
+}
+
+// Session service definition
+service SessionService {
+  // Create a new session
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse);
+  
+  // Get session details
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  
+  // Update session state
+  rpc UpdateSessionState(UpdateSessionStateRequest) returns (UpdateSessionStateResponse);
+  
+  // Close session
+  rpc CloseSession(CloseSessionRequest) returns (CloseSessionResponse);
+  
+  // List sessions
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
+  
+  // Validate state transition (for internal use)
+  rpc ValidateTransition(ValidateTransitionRequest) returns (ValidateTransitionResponse);
+}

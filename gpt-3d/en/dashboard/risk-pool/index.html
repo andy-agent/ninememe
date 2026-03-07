@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Risk Pool · NeutralNet</title>
+  <link rel="stylesheet" href="../../../../style.css"/>
+  <link rel="stylesheet" href="../../../../mobile.css"/>
+</head>
+<body data-auth="1">
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="/en/" aria-label="NeutralNet"><span class="logo"></span><span>NeutralNet</span></a>
+        <div class="navlinks">
+          <a href="/en/">Narrative</a>
+          <a href="../architecture.html">Architecture</a>
+          <a href="/en/host/">Host Economy</a>
+          <a href="../tokenomics.html">NEUT + NC</a>
+          <a href="../security.html">Iron Dome 2.0</a>
+          <a href="/en/dashboard/">Console</a>
+        </div>
+        <div class="nav-cta">
+          <div class="langSwitch">
+            <a data-lang="zh" href="../risk_pool.html">中文</a>
+            <a data-lang="en" href="/en/dashboard/">EN</a>
+          </div>
+          <span class="chip">Signed in: <b id="userPill">—</b></span>
+          <a class="btn ghost" id="logoutBtn" href="javascript:void(0)">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="console appShell">
+      <aside class="sidebar reveal">
+        <div class="badge"><i></i> Workspace</div>
+        <div class="groupTitle">Operate</div>
+        <a class="sideitem active" href="/en/dashboard/">Overview</a>
+        <a class="sideitem " href="endpoints.html">Endpoints</a>
+        <a class="sideitem " href="sessions.html">Sessions</a>
+        <a class="sideitem " href="billing.html">Billing</a>
+        <a class="sideitem " href="events.html">Event Center</a>
+
+        <div class="groupTitle">Build</div>
+        <a class="sideitem " href="api_keys.html">API Keys</a>
+        <a class="sideitem" href="../docs.html">Developer Docs</a>
+
+        <div class="groupTitle">Risk & Compliance</div>
+        <a class="sideitem" href="../reports.html">Reports</a>
+        <a class="sideitem" href="../offchain.html">Offchain Ledger</a>
+        <a class="sideitem" href="../kyc.html">KYC</a>
+        <a class="sideitem " href="rbac.html">RBAC</a>
+        <a class="sideitem " href="audit_logs.html">Audit Logs</a>
+        <div class="groupTitle">Protocol Ops</div>
+        <a class="sideitem" href="host_portal.html">Host Portal</a>
+        <a class="sideitem" href="risk_pool.html">Risk Pool</a>
+        <a class="sideitem" href="netting_batches.html">Netting Batches</a>
+        <a class="sideitem" href="treasury.html">Treasury</a>
+        <a class="sideitem" href="policy_studio.html">Policy Studio</a>
+        <a class="sideitem" href="evidence_vault.html">Evidence Vault</a>
+        <a class="sideitem" href="disputes.html">Disputes</a>
+        <a class="sideitem" href="agents.html">Agents / A2A</a>
+        <a class="sideitem" href="integrations.html">Integrations</a>
+        <a class="sideitem" href="webhooks.html">Webhooks</a>
+        <a class="sideitem" href="notifications.html">Notifications</a>
+        <a class="sideitem" href="projects.html">Projects & Env</a>
+
+        <div class="hr"></div>
+        <small>Static demo: narrative‑driven protocol console IA.</small>
+      </aside>
+
+      <main class="grid" style="gap:18px">
+
+<div class="card reveal tilt">
+  <div class="badge"><i></i> Risk Pool</div>
+  <h3 style="margin-top:10px">Payout / penalty boundary</h3>
+  <div class="hr"></div>
+  <div class="grid two">
+    <div class="bigMetric"><div class="n">12,500 NEUT</div><div class="l">Guarantee</div><div class="note">used for payouts</div></div>
+    <div class="bigMetric"><div class="n">2,040 NC</div><div class="l">Payouts</div><div class="note">this month</div></div>
+  </div>
+</div>
+
+</main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"><div class="title">—</div><div class="msg">—</div></div>
+  <script src="../../../../app.js"></script>
+</body>
+</html>

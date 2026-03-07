@@ -1,0 +1,84 @@
+# Grafana Datasources Configuration
+# This file provisions datasources for Grafana automatically
+
+apiVersion: 1
+
+datasources:
+  # ==========================================================================
+  # Prometheus - Metrics
+  # ==========================================================================
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: "15s"
+      httpMethod: POST
+      manageAlerts: true
+      prometheusType: Prometheus
+      prometheusVersion: "2.47.0"
+      cacheLevel: 'High'
+      incrementalQuerying: true
+      incrementalQueryOverlapWindow: 10m
+
+  # ==========================================================================
+  # Loki - Logs
+  # ==========================================================================
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    editable: false
+    jsonData:
+      maxLines: 1000
+      derivedFields:
+        - name: "TraceID"
+          matcherRegex: '"trace_id":"([^"]+)"'
+          url: "$${__value.raw}"
+          datasourceUid: tempo
+        - name: "RequestID"
+          matcherRegex: '"request_id":"([^"]+)"'
+          url: "$${__value.raw}"
+
+  # ==========================================================================
+  # Tempo - Traces
+  # ==========================================================================
+  - name: Tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    editable: false
+    jsonData:
+      tracesToLogs:
+        datasourceUid: loki
+        tags: ["pod", "namespace", "service", "host"]
+        mappedTags: [{ key: "service", value: "service_name" }]
+        mapTagNamesEnabled: false
+        spanStartTimeShift: "1h"
+        spanEndTimeShift: "1h"
+        filterByTraceID: false
+        filterBySpanID: false
+      tracesToMetrics:
+        datasourceUid: prometheus
+        tags: [{ key: "service", value: "service_name" }]
+      serviceMap:
+        datasourceUid: prometheus
+      nodeGraph:
+        enabled: true
+      search:
+        hide: false
+      lokiSearch:
+        datasourceUid: loki
+
+  # ==========================================================================
+  # Alertmanager
+  # ==========================================================================
+  - name: Alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: false
+    jsonData:
+      implementation: prometheus

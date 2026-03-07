@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "badge": "호스트 되기",
+    "title": "리소스를 공유하고 NEUT 획득",
+    "subtitle": "사용하지 않는 대역폭과 로컬 AI 계정을 수동적 수입으로 전환하세요. 호스트 노드는 NeutralNet 인프라를 구동하고 보상을 받습니다.",
+    "cta_primary": "지금 신청",
+    "cta_secondary": "요구사항 보기"
+  },
+  "stats": {
+    "earnings": "월간 수익",
+    "hosts": "활성 호스트",
+    "uptime": "평균 가동률",
+    "countries": "커버리지 국가"
+  },
+  "howItWorks": {
+    "title": "작동 방식",
+    "subtitle": "수익을 시작하는 세 가지 간단한 단계",
+    "steps": {
+      "install": {
+        "title": "설치",
+        "desc": "장치에 NeutralNet Host 소프트웨어를 다운로드하고 설치"
+      },
+      "configure": {
+        "title": "구성",
+        "desc": "노드 매개변수를 설정하고 계정을 연결"
+      },
+      "earn": {
+        "title": "획득",
+        "desc": "노드가 요청을 처리할 때 NEUT 토큰 획득 시작"
+      }
+    }
+  },
+  "calculator": {
+    "badge": "수익 계산기",
+    "title": "수익 예측",
+    "description": "슬라이더를 조정하여 대역폭과 가동 시간 약정에 따른 잠재적 월간 수익을 확인하세요.",
+    "bandwidth": "업로드 대역폭",
+    "uptime": "가동 시간 약정",
+    "estimated": "예상 월간 수익",
+    "bonus": "+ NEUT 보상",
+    "breakdown": {
+      "bandwidth": "대역폭",
+      "hosting": "계정 호스팅",
+      "appeals": "항소 서비스"
+    }
+  },
+  "requirements": {
+    "title": "호스트 요구사항",
+    "subtitle": "NeutralNet 노드를 실행하기 위한 최소 사양",
+    "items": {
+      "upload": {
+        "label": "업로드 속도",
+        "value": "≥ 10 Mbps"
+      },
+      "download": {
+        "label": "다운로드 속도",
+        "value": "≥ 50 Mbps"
+      },
+      "uptime": {
+        "label": "가동 시간",
+        "value": "≥ 95%"
+      },
+      "ip": {
+        "label": "고정 IP",
+        "value": "선호"
+      }
+    }
+  },
+  "protection": {
+    "badge": "리스크 보호",
+    "title": "Iron Dome 2.0으로 보호",
+    "description": "귀하의 노드는 다층 방어 시스템으로 보호됩니다. 우리는 악성 트래픽을 필터링하고, IP 평판을 관리하며, 리스크 풀을 통해 보험 커버리지를 제공합니다.",
+    "features": [
+      "자동 위협 감지 및 차단",
+      "IP 평판 관리",
+      "법적 책임 보호",
+      "리스크 풀 보험 커버리지"
+    ]
+  },
+  "cta": {
+    "title": "호스트가 될 준비가 되셨나요?",
+    "description": "1,247명 이상의 호스트에 참여하여 주권 초월 AI 인프라를 구동하면서 NEUT을 획득하세요.",
+    "button": "호스트 신청"
+  }
+}

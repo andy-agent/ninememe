@@ -1,0 +1,10 @@
+[profile.default]
+solc_version = "0.8.19"
+via_ir = true
+optimizer = true
+optimizer_runs = 20000
+fuzz = { runs = 5000 }
+gas_reports = ["Diamond", "BridgeCoreFacet", "GovernanceFacet", "EmergencyFacet", "BridgeVault"]
+
+# 如果使用外部依赖：
+# libs = ["lib"]

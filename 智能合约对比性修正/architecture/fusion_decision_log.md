@@ -1,0 +1,7 @@
+- Selected RBAC + delayed admin transfer (AccessControlDefaultAdminRules) to satisfy decentralization and safety baseline.
+- Merged pause + safeMode into a unified circuit breaker for emergency handling from both A/B variants.
+- Retained explicit nonReentrant and CEI for payout paths: nonce marked before external call.
+- Normalized external value transfer through capped callback gas (MAX_CALLBACK_GAS = 100_000).
+- Kept threshold signer bitmap validation to preserve multi-relayer governance.
+- Switched to custom errors for hot revert paths to reduce deployment/runtime gas.
+- Removed any upgrade-time delegatecall exposure in runtime logic (diamond routing not required in final fused artifact).

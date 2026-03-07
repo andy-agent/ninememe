@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "보안",
+    "title": "Iron Dome 2.0",
+    "subtitle": "자동화된 위협 감지와 분산형 보험 커버리지를 갖춘 다층 방어로 네트워크를 남용으로부터 보호합니다."
+  },
+  "defense": {
+    "title": "5계층 방어",
+    "subtitle": "협력하여 작동하는 여러 보호 계층",
+    "layers": {
+      "portBlocking": {
+        "name": "포트 차단",
+        "desc": "위험한 포트 차단(SMTP, SSH)"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "악성 도메인 필터링"
+      },
+      "snort": {
+        "name": "Snort 감지",
+        "desc": "실시간 트래픽 분석"
+      },
+      "passiveSniff": {
+        "name": "수동 감지",
+        "desc": "행동 패턴 모니터링"
+      },
+      "rateLimit": {
+        "name": "속도 제한",
+        "desc": "연결당 조절"
+      }
+    },
+    "status": "활성"
+  },
+  "circuitBreaker": {
+    "title": "3단계 서킷 브레이커",
+    "subtitle": "감지된 위협에 대한 에스컬레이션 응답",
+    "levels": {
+      "l1": {
+        "name": "조절",
+        "trigger": "속도가 5Mbps 초과",
+        "action": "128Kbps로 제한 + 알림"
+      },
+      "l2": {
+        "name": "재설정",
+        "trigger": "악성 활동 확인",
+        "action": "TCP RST + 스테이크 동결"
+      },
+      "l3": {
+        "name": "격리",
+        "trigger": "심각한 위반",
+        "action": "완전 격리 + 블랙리스트"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "검증 가능한 실행",
+    "title": "감사 가능한 증거 체인",
+    "description": "모든 작업이 로깅되고 암호화 서명되며 검증 가능합니다. 우리의 증거 체인은 분쟁 해결을 위해 변조 방지 네트워크 이벤트 증거를 제공합니다.",
+    "features": [
+      "규칙 세트 해시 커밋먼트",
+      "구성 서명",
+      "랜덤 프로브 검증",
+      "변조 방지 감사 로그"
+    ],
+    "types": {
+      "config": "구성 해시",
+      "signature": "서명",
+      "probe": "프로브 결과",
+      "event": "이벤트 로그"
+    }
+  },
+  "riskPool": {
+    "badge": "리스크 풀",
+    "title": "보험 커버리지",
+    "subtitle": "호스트를 되돌릴 수 없는 손실로부터 보호하는 분산형 보험",
+    "calculator": {
+      "title": "커버리지 계산기",
+      "deductible": "공제액",
+      "payoutCap": "지급 상한",
+      "lossAmount": "손실 금액(시뮬레이션)",
+      "estimatedPayout": "예상 지급액",
+      "finalPayout": "최종 지급액"
+    },
+    "stats": {
+      "balance": "풀 잔액",
+      "capacity": "용량",
+      "utilization": "이용률",
+      "claims": "청구(30일)"
+    }
+  }
+}

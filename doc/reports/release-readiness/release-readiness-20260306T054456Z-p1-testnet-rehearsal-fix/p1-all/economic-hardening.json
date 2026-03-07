@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-03-06T05:44:58Z",
+  "rpcUrl": "https://eth-sepolia.g.alchemy.com/v2/iDTq_3IsaDspIOfbIMgdj",
+  "params": {
+    "threshold": 3,
+    "challengeWindow": 60,
+    "forcedInclusionDelay": 600,
+    "minimumStake": 10000000000000000
+  },
+  "checks": {
+    "thresholdOk": true,
+    "challengeWindowOk": true,
+    "forcedDelayOk": true,
+    "minimumStakeOk": true
+  },
+  "expected": {
+    "minimumStakeWei": "10000000000000000"
+  },
+  "pass": true
+}

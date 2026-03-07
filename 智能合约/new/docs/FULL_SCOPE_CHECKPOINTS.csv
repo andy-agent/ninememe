@@ -1,0 +1,193 @@
+domain_id,domain,checkpoint_id,checkpoint_type,checkpoint_desc,status
+D01,Diamond upgrade auth,C1,precondition,Validate prerequisite and trust boundary for Diamond upgrade auth.,TODO
+D01,Diamond upgrade auth,C2,exploit_path,Construct and execute exploit/abuse path for Diamond upgrade auth.,TODO
+D01,Diamond upgrade auth,C3,evidence,Capture command/trace/event/slot/tx evidence for Diamond upgrade auth.,TODO
+D02,Selector routing integrity,C1,precondition,Validate prerequisite and trust boundary for Selector routing integrity.,TODO
+D02,Selector routing integrity,C2,exploit_path,Construct and execute exploit/abuse path for Selector routing integrity.,TODO
+D02,Selector routing integrity,C3,evidence,Capture command/trace/event/slot/tx evidence for Selector routing integrity.,TODO
+D03,Init delegatecall safety,C1,precondition,Validate prerequisite and trust boundary for Init delegatecall safety.,TODO
+D03,Init delegatecall safety,C2,exploit_path,Construct and execute exploit/abuse path for Init delegatecall safety.,TODO
+D03,Init delegatecall safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Init delegatecall safety.,TODO
+D04,Ownership transition control,C1,precondition,Validate prerequisite and trust boundary for Ownership transition control.,TODO
+D04,Ownership transition control,C2,exploit_path,Construct and execute exploit/abuse path for Ownership transition control.,TODO
+D04,Ownership transition control,C3,evidence,Capture command/trace/event/slot/tx evidence for Ownership transition control.,TODO
+D05,Role graph safety,C1,precondition,Validate prerequisite and trust boundary for Role graph safety.,TODO
+D05,Role graph safety,C2,exploit_path,Construct and execute exploit/abuse path for Role graph safety.,TODO
+D05,Role graph safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Role graph safety.,TODO
+D06,Guardian pause model,C1,precondition,Validate prerequisite and trust boundary for Guardian pause model.,TODO
+D06,Guardian pause model,C2,exploit_path,Construct and execute exploit/abuse path for Guardian pause model.,TODO
+D06,Guardian pause model,C3,evidence,Capture command/trace/event/slot/tx evidence for Guardian pause model.,TODO
+D07,Governance parameter mutation,C1,precondition,Validate prerequisite and trust boundary for Governance parameter mutation.,TODO
+D07,Governance parameter mutation,C2,exploit_path,Construct and execute exploit/abuse path for Governance parameter mutation.,TODO
+D07,Governance parameter mutation,C3,evidence,Capture command/trace/event/slot/tx evidence for Governance parameter mutation.,TODO
+D08,Relayer set mutation,C1,precondition,Validate prerequisite and trust boundary for Relayer set mutation.,TODO
+D08,Relayer set mutation,C2,exploit_path,Construct and execute exploit/abuse path for Relayer set mutation.,TODO
+D08,Relayer set mutation,C3,evidence,Capture command/trace/event/slot/tx evidence for Relayer set mutation.,TODO
+D09,Verifier address binding,C1,precondition,Validate prerequisite and trust boundary for Verifier address binding.,TODO
+D09,Verifier address binding,C2,exploit_path,Construct and execute exploit/abuse path for Verifier address binding.,TODO
+D09,Verifier address binding,C3,evidence,Capture command/trace/event/slot/tx evidence for Verifier address binding.,TODO
+D10,Verifier codehash pinning,C1,precondition,Validate prerequisite and trust boundary for Verifier codehash pinning.,TODO
+D10,Verifier codehash pinning,C2,exploit_path,Construct and execute exploit/abuse path for Verifier codehash pinning.,TODO
+D10,Verifier codehash pinning,C3,evidence,Capture command/trace/event/slot/tx evidence for Verifier codehash pinning.,TODO
+D11,Verifier attester pinning,C1,precondition,Validate prerequisite and trust boundary for Verifier attester pinning.,TODO
+D11,Verifier attester pinning,C2,exploit_path,Construct and execute exploit/abuse path for Verifier attester pinning.,TODO
+D11,Verifier attester pinning,C3,evidence,Capture command/trace/event/slot/tx evidence for Verifier attester pinning.,TODO
+D12,Signature threshold semantics,C1,precondition,Validate prerequisite and trust boundary for Signature threshold semantics.,TODO
+D12,Signature threshold semantics,C2,exploit_path,Construct and execute exploit/abuse path for Signature threshold semantics.,TODO
+D12,Signature threshold semantics,C3,evidence,Capture command/trace/event/slot/tx evidence for Signature threshold semantics.,TODO
+D13,Signature malleability checks,C1,precondition,Validate prerequisite and trust boundary for Signature malleability checks.,TODO
+D13,Signature malleability checks,C2,exploit_path,Construct and execute exploit/abuse path for Signature malleability checks.,TODO
+D13,Signature malleability checks,C3,evidence,Capture command/trace/event/slot/tx evidence for Signature malleability checks.,TODO
+D14,Signature replay resistance,C1,precondition,Validate prerequisite and trust boundary for Signature replay resistance.,TODO
+D14,Signature replay resistance,C2,exploit_path,Construct and execute exploit/abuse path for Signature replay resistance.,TODO
+D14,Signature replay resistance,C3,evidence,Capture command/trace/event/slot/tx evidence for Signature replay resistance.,TODO
+D15,Domain separation semantics,C1,precondition,Validate prerequisite and trust boundary for Domain separation semantics.,TODO
+D15,Domain separation semantics,C2,exploit_path,Construct and execute exploit/abuse path for Domain separation semantics.,TODO
+D15,Domain separation semantics,C3,evidence,Capture command/trace/event/slot/tx evidence for Domain separation semantics.,TODO
+D16,ZK publicInputs binding,C1,precondition,Validate prerequisite and trust boundary for ZK publicInputs binding.,TODO
+D16,ZK publicInputs binding,C2,exploit_path,Construct and execute exploit/abuse path for ZK publicInputs binding.,TODO
+D16,ZK publicInputs binding,C3,evidence,Capture command/trace/event/slot/tx evidence for ZK publicInputs binding.,TODO
+D17,ZK proof replay resistance,C1,precondition,Validate prerequisite and trust boundary for ZK proof replay resistance.,TODO
+D17,ZK proof replay resistance,C2,exploit_path,Construct and execute exploit/abuse path for ZK proof replay resistance.,TODO
+D17,ZK proof replay resistance,C3,evidence,Capture command/trace/event/slot/tx evidence for ZK proof replay resistance.,TODO
+D18,ZK verifier downgrade prevention,C1,precondition,Validate prerequisite and trust boundary for ZK verifier downgrade prevention.,TODO
+D18,ZK verifier downgrade prevention,C2,exploit_path,Construct and execute exploit/abuse path for ZK verifier downgrade prevention.,TODO
+D18,ZK verifier downgrade prevention,C3,evidence,Capture command/trace/event/slot/tx evidence for ZK verifier downgrade prevention.,TODO
+D19,Batch state machine transitions,C1,precondition,Validate prerequisite and trust boundary for Batch state machine transitions.,TODO
+D19,Batch state machine transitions,C2,exploit_path,Construct and execute exploit/abuse path for Batch state machine transitions.,TODO
+D19,Batch state machine transitions,C3,evidence,Capture command/trace/event/slot/tx evidence for Batch state machine transitions.,TODO
+D20,Challenge arbitration correctness,C1,precondition,Validate prerequisite and trust boundary for Challenge arbitration correctness.,TODO
+D20,Challenge arbitration correctness,C2,exploit_path,Construct and execute exploit/abuse path for Challenge arbitration correctness.,TODO
+D20,Challenge arbitration correctness,C3,evidence,Capture command/trace/event/slot/tx evidence for Challenge arbitration correctness.,TODO
+D21,Finalize timing correctness,C1,precondition,Validate prerequisite and trust boundary for Finalize timing correctness.,TODO
+D21,Finalize timing correctness,C2,exploit_path,Construct and execute exploit/abuse path for Finalize timing correctness.,TODO
+D21,Finalize timing correctness,C3,evidence,Capture command/trace/event/slot/tx evidence for Finalize timing correctness.,TODO
+D22,Claim proof correctness,C1,precondition,Validate prerequisite and trust boundary for Claim proof correctness.,TODO
+D22,Claim proof correctness,C2,exploit_path,Construct and execute exploit/abuse path for Claim proof correctness.,TODO
+D22,Claim proof correctness,C3,evidence,Capture command/trace/event/slot/tx evidence for Claim proof correctness.,TODO
+D23,Claim nonce replay prevention,C1,precondition,Validate prerequisite and trust boundary for Claim nonce replay prevention.,TODO
+D23,Claim nonce replay prevention,C2,exploit_path,Construct and execute exploit/abuse path for Claim nonce replay prevention.,TODO
+D23,Claim nonce replay prevention,C3,evidence,Capture command/trace/event/slot/tx evidence for Claim nonce replay prevention.,TODO
+D24,Recipient format safety,C1,precondition,Validate prerequisite and trust boundary for Recipient format safety.,TODO
+D24,Recipient format safety,C2,exploit_path,Construct and execute exploit/abuse path for Recipient format safety.,TODO
+D24,Recipient format safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Recipient format safety.,TODO
+D25,Vault operator authority,C1,precondition,Validate prerequisite and trust boundary for Vault operator authority.,TODO
+D25,Vault operator authority,C2,exploit_path,Construct and execute exploit/abuse path for Vault operator authority.,TODO
+D25,Vault operator authority,C3,evidence,Capture command/trace/event/slot/tx evidence for Vault operator authority.,TODO
+D26,Vault withdrawal safety,C1,precondition,Validate prerequisite and trust boundary for Vault withdrawal safety.,TODO
+D26,Vault withdrawal safety,C2,exploit_path,Construct and execute exploit/abuse path for Vault withdrawal safety.,TODO
+D26,Vault withdrawal safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Vault withdrawal safety.,TODO
+D27,Vault accounting consistency,C1,precondition,Validate prerequisite and trust boundary for Vault accounting consistency.,TODO
+D27,Vault accounting consistency,C2,exploit_path,Construct and execute exploit/abuse path for Vault accounting consistency.,TODO
+D27,Vault accounting consistency,C3,evidence,Capture command/trace/event/slot/tx evidence for Vault accounting consistency.,TODO
+D28,Vault liquidity coverage,C1,precondition,Validate prerequisite and trust boundary for Vault liquidity coverage.,TODO
+D28,Vault liquidity coverage,C2,exploit_path,Construct and execute exploit/abuse path for Vault liquidity coverage.,TODO
+D28,Vault liquidity coverage,C3,evidence,Capture command/trace/event/slot/tx evidence for Vault liquidity coverage.,TODO
+D29,Vault reentrancy resilience,C1,precondition,Validate prerequisite and trust boundary for Vault reentrancy resilience.,TODO
+D29,Vault reentrancy resilience,C2,exploit_path,Construct and execute exploit/abuse path for Vault reentrancy resilience.,TODO
+D29,Vault reentrancy resilience,C3,evidence,Capture command/trace/event/slot/tx evidence for Vault reentrancy resilience.,TODO
+D30,Malicious token compatibility,C1,precondition,Validate prerequisite and trust boundary for Malicious token compatibility.,TODO
+D30,Malicious token compatibility,C2,exploit_path,Construct and execute exploit/abuse path for Malicious token compatibility.,TODO
+D30,Malicious token compatibility,C3,evidence,Capture command/trace/event/slot/tx evidence for Malicious token compatibility.,TODO
+D31,Gas griefing resistance,C1,precondition,Validate prerequisite and trust boundary for Gas griefing resistance.,TODO
+D31,Gas griefing resistance,C2,exploit_path,Construct and execute exploit/abuse path for Gas griefing resistance.,TODO
+D31,Gas griefing resistance,C3,evidence,Capture command/trace/event/slot/tx evidence for Gas griefing resistance.,TODO
+D32,State bloat resilience,C1,precondition,Validate prerequisite and trust boundary for State bloat resilience.,TODO
+D32,State bloat resilience,C2,exploit_path,Construct and execute exploit/abuse path for State bloat resilience.,TODO
+D32,State bloat resilience,C3,evidence,Capture command/trace/event/slot/tx evidence for State bloat resilience.,TODO
+D33,Event flood resilience,C1,precondition,Validate prerequisite and trust boundary for Event flood resilience.,TODO
+D33,Event flood resilience,C2,exploit_path,Construct and execute exploit/abuse path for Event flood resilience.,TODO
+D33,Event flood resilience,C3,evidence,Capture command/trace/event/slot/tx evidence for Event flood resilience.,TODO
+D34,MEV race resilience,C1,precondition,Validate prerequisite and trust boundary for MEV race resilience.,TODO
+D34,MEV race resilience,C2,exploit_path,Construct and execute exploit/abuse path for MEV race resilience.,TODO
+D34,MEV race resilience,C3,evidence,Capture command/trace/event/slot/tx evidence for MEV race resilience.,TODO
+D35,Cross-chain peer mapping,C1,precondition,Validate prerequisite and trust boundary for Cross-chain peer mapping.,TODO
+D35,Cross-chain peer mapping,C2,exploit_path,Construct and execute exploit/abuse path for Cross-chain peer mapping.,TODO
+D35,Cross-chain peer mapping,C3,evidence,Capture command/trace/event/slot/tx evidence for Cross-chain peer mapping.,TODO
+D36,Source/destination chain binding,C1,precondition,Validate prerequisite and trust boundary for Source/destination chain binding.,TODO
+D36,Source/destination chain binding,C2,exploit_path,Construct and execute exploit/abuse path for Source/destination chain binding.,TODO
+D36,Source/destination chain binding,C3,evidence,Capture command/trace/event/slot/tx evidence for Source/destination chain binding.,TODO
+D37,Timestamp drift tolerance,C1,precondition,Validate prerequisite and trust boundary for Timestamp drift tolerance.,TODO
+D37,Timestamp drift tolerance,C2,exploit_path,Construct and execute exploit/abuse path for Timestamp drift tolerance.,TODO
+D37,Timestamp drift tolerance,C3,evidence,Capture command/trace/event/slot/tx evidence for Timestamp drift tolerance.,TODO
+D38,Reorg/finality tolerance,C1,precondition,Validate prerequisite and trust boundary for Reorg/finality tolerance.,TODO
+D38,Reorg/finality tolerance,C2,exploit_path,Construct and execute exploit/abuse path for Reorg/finality tolerance.,TODO
+D38,Reorg/finality tolerance,C3,evidence,Capture command/trace/event/slot/tx evidence for Reorg/finality tolerance.,TODO
+D39,Tx retry idempotency,C1,precondition,Validate prerequisite and trust boundary for Tx retry idempotency.,TODO
+D39,Tx retry idempotency,C2,exploit_path,Construct and execute exploit/abuse path for Tx retry idempotency.,TODO
+D39,Tx retry idempotency,C3,evidence,Capture command/trace/event/slot/tx evidence for Tx retry idempotency.,TODO
+D40,Partial failure compensation,C1,precondition,Validate prerequisite and trust boundary for Partial failure compensation.,TODO
+D40,Partial failure compensation,C2,exploit_path,Construct and execute exploit/abuse path for Partial failure compensation.,TODO
+D40,Partial failure compensation,C3,evidence,Capture command/trace/event/slot/tx evidence for Partial failure compensation.,TODO
+D41,Event consumer consistency,C1,precondition,Validate prerequisite and trust boundary for Event consumer consistency.,TODO
+D41,Event consumer consistency,C2,exploit_path,Construct and execute exploit/abuse path for Event consumer consistency.,TODO
+D41,Event consumer consistency,C3,evidence,Capture command/trace/event/slot/tx evidence for Event consumer consistency.,TODO
+D42,Indexer replay consistency,C1,precondition,Validate prerequisite and trust boundary for Indexer replay consistency.,TODO
+D42,Indexer replay consistency,C2,exploit_path,Construct and execute exploit/abuse path for Indexer replay consistency.,TODO
+D42,Indexer replay consistency,C3,evidence,Capture command/trace/event/slot/tx evidence for Indexer replay consistency.,TODO
+D43,Timelock proposal domain,C1,precondition,Validate prerequisite and trust boundary for Timelock proposal domain.,TODO
+D43,Timelock proposal domain,C2,exploit_path,Construct and execute exploit/abuse path for Timelock proposal domain.,TODO
+D43,Timelock proposal domain,C3,evidence,Capture command/trace/event/slot/tx evidence for Timelock proposal domain.,TODO
+D44,Timelock payload integrity,C1,precondition,Validate prerequisite and trust boundary for Timelock payload integrity.,TODO
+D44,Timelock payload integrity,C2,exploit_path,Construct and execute exploit/abuse path for Timelock payload integrity.,TODO
+D44,Timelock payload integrity,C3,evidence,Capture command/trace/event/slot/tx evidence for Timelock payload integrity.,TODO
+D45,Timelock threshold enforcement,C1,precondition,Validate prerequisite and trust boundary for Timelock threshold enforcement.,TODO
+D45,Timelock threshold enforcement,C2,exploit_path,Construct and execute exploit/abuse path for Timelock threshold enforcement.,TODO
+D45,Timelock threshold enforcement,C3,evidence,Capture command/trace/event/slot/tx evidence for Timelock threshold enforcement.,TODO
+D46,Timelock delay enforcement,C1,precondition,Validate prerequisite and trust boundary for Timelock delay enforcement.,TODO
+D46,Timelock delay enforcement,C2,exploit_path,Construct and execute exploit/abuse path for Timelock delay enforcement.,TODO
+D46,Timelock delay enforcement,C3,evidence,Capture command/trace/event/slot/tx evidence for Timelock delay enforcement.,TODO
+D47,Multisig owner drift,C1,precondition,Validate prerequisite and trust boundary for Multisig owner drift.,TODO
+D47,Multisig owner drift,C2,exploit_path,Construct and execute exploit/abuse path for Multisig owner drift.,TODO
+D47,Multisig owner drift,C3,evidence,Capture command/trace/event/slot/tx evidence for Multisig owner drift.,TODO
+D48,Signer key rotation safety,C1,precondition,Validate prerequisite and trust boundary for Signer key rotation safety.,TODO
+D48,Signer key rotation safety,C2,exploit_path,Construct and execute exploit/abuse path for Signer key rotation safety.,TODO
+D48,Signer key rotation safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Signer key rotation safety.,TODO
+D49,Signer service fallback safety,C1,precondition,Validate prerequisite and trust boundary for Signer service fallback safety.,TODO
+D49,Signer service fallback safety,C2,exploit_path,Construct and execute exploit/abuse path for Signer service fallback safety.,TODO
+D49,Signer service fallback safety,C3,evidence,Capture command/trace/event/slot/tx evidence for Signer service fallback safety.,TODO
+D50,Backend contract binding,C1,precondition,Validate prerequisite and trust boundary for Backend contract binding.,TODO
+D50,Backend contract binding,C2,exploit_path,Construct and execute exploit/abuse path for Backend contract binding.,TODO
+D50,Backend contract binding,C3,evidence,Capture command/trace/event/slot/tx evidence for Backend contract binding.,TODO
+D51,Backend mode binding,C1,precondition,Validate prerequisite and trust boundary for Backend mode binding.,TODO
+D51,Backend mode binding,C2,exploit_path,Construct and execute exploit/abuse path for Backend mode binding.,TODO
+D51,Backend mode binding,C3,evidence,Capture command/trace/event/slot/tx evidence for Backend mode binding.,TODO
+D52,Systemd env drift control,C1,precondition,Validate prerequisite and trust boundary for Systemd env drift control.,TODO
+D52,Systemd env drift control,C2,exploit_path,Construct and execute exploit/abuse path for Systemd env drift control.,TODO
+D52,Systemd env drift control,C3,evidence,Capture command/trace/event/slot/tx evidence for Systemd env drift control.,TODO
+D53,RPC trust and failover,C1,precondition,Validate prerequisite and trust boundary for RPC trust and failover.,TODO
+D53,RPC trust and failover,C2,exploit_path,Construct and execute exploit/abuse path for RPC trust and failover.,TODO
+D53,RPC trust and failover,C3,evidence,Capture command/trace/event/slot/tx evidence for RPC trust and failover.,TODO
+D54,Secrets management,C1,precondition,Validate prerequisite and trust boundary for Secrets management.,TODO
+D54,Secrets management,C2,exploit_path,Construct and execute exploit/abuse path for Secrets management.,TODO
+D54,Secrets management,C3,evidence,Capture command/trace/event/slot/tx evidence for Secrets management.,TODO
+D55,Dependency CVE exposure,C1,precondition,Validate prerequisite and trust boundary for Dependency CVE exposure.,TODO
+D55,Dependency CVE exposure,C2,exploit_path,Construct and execute exploit/abuse path for Dependency CVE exposure.,TODO
+D55,Dependency CVE exposure,C3,evidence,Capture command/trace/event/slot/tx evidence for Dependency CVE exposure.,TODO
+D56,Build reproducibility,C1,precondition,Validate prerequisite and trust boundary for Build reproducibility.,TODO
+D56,Build reproducibility,C2,exploit_path,Construct and execute exploit/abuse path for Build reproducibility.,TODO
+D56,Build reproducibility,C3,evidence,Capture command/trace/event/slot/tx evidence for Build reproducibility.,TODO
+D57,Storage layout evolution,C1,precondition,Validate prerequisite and trust boundary for Storage layout evolution.,TODO
+D57,Storage layout evolution,C2,exploit_path,Construct and execute exploit/abuse path for Storage layout evolution.,TODO
+D57,Storage layout evolution,C3,evidence,Capture command/trace/event/slot/tx evidence for Storage layout evolution.,TODO
+D58,ABI compatibility regression,C1,precondition,Validate prerequisite and trust boundary for ABI compatibility regression.,TODO
+D58,ABI compatibility regression,C2,exploit_path,Construct and execute exploit/abuse path for ABI compatibility regression.,TODO
+D58,ABI compatibility regression,C3,evidence,Capture command/trace/event/slot/tx evidence for ABI compatibility regression.,TODO
+D59,A vs B on-chain differential,C1,precondition,Validate prerequisite and trust boundary for A vs B on-chain differential.,TODO
+D59,A vs B on-chain differential,C2,exploit_path,Construct and execute exploit/abuse path for A vs B on-chain differential.,TODO
+D59,A vs B on-chain differential,C3,evidence,Capture command/trace/event/slot/tx evidence for A vs B on-chain differential.,TODO
+D60,Local vs on-chain differential,C1,precondition,Validate prerequisite and trust boundary for Local vs on-chain differential.,TODO
+D60,Local vs on-chain differential,C2,exploit_path,Construct and execute exploit/abuse path for Local vs on-chain differential.,TODO
+D60,Local vs on-chain differential,C3,evidence,Capture command/trace/event/slot/tx evidence for Local vs on-chain differential.,TODO
+D61,Monitoring and alerting coverage,C1,precondition,Validate prerequisite and trust boundary for Monitoring and alerting coverage.,TODO
+D61,Monitoring and alerting coverage,C2,exploit_path,Construct and execute exploit/abuse path for Monitoring and alerting coverage.,TODO
+D61,Monitoring and alerting coverage,C3,evidence,Capture command/trace/event/slot/tx evidence for Monitoring and alerting coverage.,TODO
+D62,Incident rollback readiness,C1,precondition,Validate prerequisite and trust boundary for Incident rollback readiness.,TODO
+D62,Incident rollback readiness,C2,exploit_path,Construct and execute exploit/abuse path for Incident rollback readiness.,TODO
+D62,Incident rollback readiness,C3,evidence,Capture command/trace/event/slot/tx evidence for Incident rollback readiness.,TODO
+D63,Evidence integrity chain,C1,precondition,Validate prerequisite and trust boundary for Evidence integrity chain.,TODO
+D63,Evidence integrity chain,C2,exploit_path,Construct and execute exploit/abuse path for Evidence integrity chain.,TODO
+D63,Evidence integrity chain,C3,evidence,Capture command/trace/event/slot/tx evidence for Evidence integrity chain.,TODO
+D64,Regression gate completeness,C1,precondition,Validate prerequisite and trust boundary for Regression gate completeness.,TODO
+D64,Regression gate completeness,C2,exploit_path,Construct and execute exploit/abuse path for Regression gate completeness.,TODO
+D64,Regression gate completeness,C3,evidence,Capture command/trace/event/slot/tx evidence for Regression gate completeness.,TODO

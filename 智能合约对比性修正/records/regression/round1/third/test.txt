@@ -1,0 +1,27 @@
+
+> coin-vpn-crosschain-contracts@0.1.0 test
+> hardhat test
+
+WARNING: You are currently using Node.js v25.6.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+
+
+
+  Attack-first TDD: Bridge Security
+    ✔ rejects malformed cross-chain message length (509ms)
+    ✔ rejects signer bitmap below 3/5 threshold (98ms)
+    ✔ blocks nonce replay after first successful execution (77ms)
+    ✔ prevents non-admin callers from performing diamond cut (76ms)
+    ✔ prevents unauthorized pause operation (68ms)
+    ✔ resists callback reentrancy on recipient fallback (123ms)
+    ✔ caps callback gas and reverts griefing receiver without burning nonce (74ms)
+
+  Normal-flow TDD: Bridge Lifecycle
+    ✔ processes a valid message and emits settlement side effect (77ms)
+    ✔ supports guardian pause and admin resume (72ms)
+    ✔ computes dynamic challenge bond with max clamp (51ms)
+    ✔ keeps nonce storage after diamond facet upgrade (74ms)
+
+
+  11 passing (1s)
+

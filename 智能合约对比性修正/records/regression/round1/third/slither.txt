@@ -1,0 +1,117 @@
+'npx hardhat clean' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约/evm)
+'npx hardhat clean --global' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约/evm)
+Problem executing hardhat: WARNING: You are currently using Node.js v25.6.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+'npx hardhat compile --force' running (wd: /Users/cnyirui/git/projects/coin-vpn/智能合约/evm)
+INFO:Detectors:
+Detector: locked-ether
+Contract locking ether found:
+	Contract GasGriefingReceiver (contracts/mocks/GasGriefingReceiver.sol#4-12) has payable functions:
+	 - GasGriefingReceiver.fallback() (contracts/mocks/GasGriefingReceiver.sol#5-11)
+	But does not have a function to withdraw the ether
+Contract locking ether found:
+	Contract PayloadReceiver (contracts/mocks/PayloadReceiver.sol#4-15) has payable functions:
+	 - PayloadReceiver.fallback() (contracts/mocks/PayloadReceiver.sol#10-14)
+	But does not have a function to withdraw the ether
+Contract locking ether found:
+	Contract ReentrancyAttacker (contracts/mocks/ReentrancyAttacker.sol#8-28) has payable functions:
+	 - ReentrancyAttacker.fallback() (contracts/mocks/ReentrancyAttacker.sol#23-27)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether
+INFO:Detectors:
+Detector: missing-zero-check
+ReentrancyAttacker.constructor(address).bridge_ (contracts/mocks/ReentrancyAttacker.sol#14) lacks a zero-check on :
+		- bridge = bridge_ (contracts/mocks/ReentrancyAttacker.sol#15)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in BridgeCoreFacet.processMessage(bytes,bytes) (contracts/facets/BridgeCoreFacet.sol#32-112):
+	External calls:
+	- (ok,data) = recipient.call{gas: 100_000}(payload) (contracts/facets/BridgeCoreFacet.sol#93)
+	Event emitted after the call(s):
+	- MessageProcessed(decoded.nonce,decoded.sourceChain,decoded.destChain,recipient,decoded.amount,decoded.payloadHash,decoded.bitmap,block.timestamp) (contracts/facets/BridgeCoreFacet.sol#100-109)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: return-bomb
+BridgeCoreFacet.processMessage(bytes,bytes) (contracts/facets/BridgeCoreFacet.sol#32-112) tries to limit the gas of an external call that controls implicit decoding
+	(ok,data) = recipient.call{gas: 100_000}(payload) (contracts/facets/BridgeCoreFacet.sol#93)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb
+INFO:Detectors:
+Detector: timestamp
+BridgeCoreFacet.processMessage(bytes,bytes) (contracts/facets/BridgeCoreFacet.sol#32-112) uses timestamp for comparisons
+	Dangerous comparisons:
+	- decoded.timestamp + s.maxClockSkewPast < block.timestamp || decoded.timestamp > block.timestamp + s.maxClockSkewFuture (contracts/facets/BridgeCoreFacet.sol#58-59)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+Diamond.fallback() (contracts/Diamond.sol#31-47) uses assembly
+	- INLINE ASM (contracts/Diamond.sol#35-46)
+LibAppStorage.appStorage() (contracts/libraries/LibAppStorage.sol#41-46) uses assembly
+	- INLINE ASM (contracts/libraries/LibAppStorage.sol#43-45)
+LibBridgeMessage.decode(bytes) (contracts/libraries/LibBridgeMessage.sol#22-43) uses assembly
+	- INLINE ASM (contracts/libraries/LibBridgeMessage.sol#39-41)
+LibBridgeMessage._readBytes32(bytes,uint256) (contracts/libraries/LibBridgeMessage.sol#76-80) uses assembly
+	- INLINE ASM (contracts/libraries/LibBridgeMessage.sol#77-79)
+LibDiamond.diamondStorage() (contracts/libraries/LibDiamond.sol#29-34) uses assembly
+	- INLINE ASM (contracts/libraries/LibDiamond.sol#31-33)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: cyclomatic-complexity
+BridgeCoreFacet.processMessage(bytes,bytes) (contracts/facets/BridgeCoreFacet.sol#32-112) has a high cyclomatic complexity (14).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+INFO:Detectors:
+Detector: solc-version
+Version constraint 0.8.19 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.19 (contracts/Diamond.sol#2)
+	- 0.8.19 (contracts/echidna/BridgeCoreEchidna.sol#2)
+	- 0.8.19 (contracts/facets/BridgeCoreFacet.sol#2)
+	- 0.8.19 (contracts/facets/DiamondCutFacet.sol#2)
+	- 0.8.19 (contracts/facets/EmergencyFacet.sol#2)
+	- 0.8.19 (contracts/facets/GovernanceFacet.sol#2)
+	- 0.8.19 (contracts/interfaces/IDiamondCut.sol#2)
+	- 0.8.19 (contracts/libraries/LibAppStorage.sol#2)
+	- 0.8.19 (contracts/libraries/LibBridgeMessage.sol#2)
+	- 0.8.19 (contracts/libraries/LibDiamond.sol#2)
+	- 0.8.19 (contracts/mocks/BridgeCoreFacetV2.sol#2)
+	- 0.8.19 (contracts/mocks/GasGriefingReceiver.sol#2)
+	- 0.8.19 (contracts/mocks/PayloadReceiver.sol#2)
+	- 0.8.19 (contracts/mocks/ReentrancyAttacker.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in BridgeCoreFacet.processMessage(bytes,bytes) (contracts/facets/BridgeCoreFacet.sol#32-112):
+	- (ok,data) = recipient.call{gas: 100_000}(payload) (contracts/facets/BridgeCoreFacet.sol#93)
+Low level call in LibDiamond._initializeDiamondCut(address,bytes) (contracts/libraries/LibDiamond.sol#130-139):
+	- (success,error) = init.delegatecall(calldata_) (contracts/libraries/LibDiamond.sol#135)
+Low level call in ReentrancyAttacker.fallback() (contracts/mocks/ReentrancyAttacker.sol#23-27):
+	- (ok,None) = bridge.call(abi.encodeWithSelector(IBridgeCore.processMessage.selector,attackMessage,attackPayload)) (contracts/mocks/ReentrancyAttacker.sol#25)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: missing-inheritance
+BridgeCoreFacet (contracts/facets/BridgeCoreFacet.sol#7-121) should inherit from IBridgeCore (contracts/mocks/ReentrancyAttacker.sol#4-6)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Detectors:
+Detector: naming-convention
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._diamondCut (contracts/facets/DiamondCutFacet.sol#9) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._init (contracts/facets/DiamondCutFacet.sol#9) is not in mixedCase
+Parameter DiamondCutFacet.diamondCut(IDiamondCut.FacetCut[],address,bytes)._calldata (contracts/facets/DiamondCutFacet.sol#9) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: redundant-statements
+Redundant expression "ok (contracts/mocks/ReentrancyAttacker.sol#26)" inReentrancyAttacker (contracts/mocks/ReentrancyAttacker.sol#8-28)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#redundant-statements
+INFO:Detectors:
+Detector: unindexed-event-address
+Event IDiamondCut.DiamondCut(IDiamondCut.FacetCut[],address,bytes) (contracts/interfaces/IDiamondCut.sol#19) has address parameters but no indexed parameters
+Event LibDiamond.DiamondCut(IDiamondCut.FacetCut[],address,bytes) (contracts/libraries/LibDiamond.sol#16) has address parameters but no indexed parameters
+Event PayloadReceiver.PayloadReceived(bytes,uint256,address) (contracts/mocks/PayloadReceiver.sol#5) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Detectors:
+Detector: immutable-states
+BridgeCoreEchidna.core (contracts/echidna/BridgeCoreEchidna.sol#7) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (15 contracts with 101 detectors), 26 result(s) found

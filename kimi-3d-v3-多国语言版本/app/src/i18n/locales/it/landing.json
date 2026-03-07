@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "title": "Costruire l'Infrastruttura AI per un Mondo Frammentato",
+    "subtitle": "Rete di Accesso e Liquidazione Transfrontaliera AI — Consentire agli Agenti AI di Fluire Liberamente Attraverso i Confini",
+    "cta_explore": "Esplora l'Architettura",
+    "cta_console": "Entra nella Console"
+  },
+  "problem": {
+    "title": "Frammentazione della Sovranità AI",
+    "subtitle": "I servizi AI globali sono frammentati dalla geopolitica, barriere di pagamento e restrizioni di rete in isole sovrane non interconnesse",
+    "barriers": {
+      "registration": {
+        "title": "Barriere di Registrazione",
+        "desc": "Richiede numeri di telefono locali e verifica dell'identità, impossibile per gli Agenti AI"
+      },
+      "payment": {
+        "title": "Barriere di Pagamento",
+        "desc": "Richiede carte bancarie o portafogli locali, pagamenti transfrontalieri bloccati"
+      },
+      "network": {
+        "title": "Barriere di Rete",
+        "desc": "Geofencing IP/ASN, IP dei data center identificati e bloccati"
+      },
+      "risk": {
+        "title": "Barriere di Rischio",
+        "desc": "Ban degli account, limiti di velocità, revoche delle chiavi, costi di recupero molto alti"
+      }
+    }
+  },
+  "solution": {
+    "title": "Soluzione NeutralNet",
+    "chapters": {
+      "ch1": {
+        "title": "Frammentazione della Sovranità AI",
+        "desc": "Lo stato attuale dei servizi AI globali frammentati"
+      },
+      "ch2": {
+        "title": "Agente Host Sovrano",
+        "desc": "Entità di esecuzione AI ospitata da esseri umani"
+      },
+      "ch3": {
+        "title": "Livelli Relay-Exit",
+        "desc": "Routing elastico con uscita semantica locale"
+      },
+      "ch4": {
+        "title": "Iron Dome 2.0",
+        "desc": "Difesa a livello di protocollo con pool di rischio"
+      },
+      "ch5": {
+        "title": "Stretta di Mano Economica",
+        "desc": "Blocco del budget con liquidazione verificabile"
+      },
+      "ch6": {
+        "title": "Token Duale NEUT + NC",
+        "desc": "Staking di governance e crediti di liquidazione"
+      },
+      "ch7": {
+        "title": "Pool di Rischio",
+        "desc": "Limiti assicurati con meccanismi di pagamento"
+      },
+      "ch8": {
+        "title": "Economia A2A",
+        "desc": "Identità, budget, compiti e liquidazione degli agenti nativi"
+      }
+    }
+  },
+  "metrics": {
+    "title": "Dati in Tempo Reale della Rete",
+    "activeHosts": "Host Attivi",
+    "activeAgents": "Agenti Attivi",
+    "dailyTransactions": "Transazioni Giornaliere",
+    "networkUptime": "Tempo di Attività della Rete"
+  },
+  "cta": {
+    "host": {
+      "title": "Diventa Host",
+      "desc": "Contribuisci con risorse inattive, guadagna ricompense NEUT",
+      "button": "Applica come Host"
+    },
+    "dev": {
+      "title": "Integrazione Sviluppatore",
+      "desc": "Integra NeutralNet rapidamente con il nostro SDK",
+      "button": "Vedi Documentazione"
+    },
+    "enterprise": {
+      "title": "Soluzioni Enterprise",
+      "desc": "SLA personalizzato e supporto alla conformità",
+      "button": "Contatta le Vendite"
+    }
+  }
+}

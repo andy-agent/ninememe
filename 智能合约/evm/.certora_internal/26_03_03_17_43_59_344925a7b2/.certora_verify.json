@@ -1,0 +1,8 @@
+{
+    "importFilesToOrigRelpaths": {},
+    "primary_contract": "BridgeCoreFacet",
+    "specfile": "/Users/cnyirui/git/projects/coin-vpn/\u667a\u80fd\u5408\u7ea6/evm/spec/BridgeRules.spec",
+    "specfileOrigRelpath": "spec/BridgeRules.spec",
+    "specfilesToImportDecls": {},
+    "type": "spec"
+}

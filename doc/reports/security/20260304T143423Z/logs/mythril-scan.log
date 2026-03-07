@@ -1,0 +1,20 @@
+==== Integer Arithmetic Bugs ====
+SWC ID: 101
+Severity: High
+Contract: MAIN
+Function name: supportsInterface(bytes4) or pizza_mandate_apology(uint256)
+PC address: 86
+Estimated Gas Usage: 1080 - 1553
+The arithmetic operator can overflow.
+It is possible to cause an integer overflow or underflow in the arithmetic operation. 
+--------------------
+Initial State:
+
+Account: [ATTACKER], balance: 0x0, nonce:0, storage:{}
+Account: [SOMEGUY], balance: 0x0, nonce:0, storage:{}
+
+Transaction Sequence:
+
+Caller: [CREATOR], function: pizza_mandate_apology(uint256), txdata: 0x01ffc9a70000000000000000000000000000000000000000000000000000000000000000, decoded_data: (0,), value: 0x0
+
+

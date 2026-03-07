@@ -1,0 +1,332 @@
+syntax = "proto3";
+
+package neutralnet.v23;
+
+option go_package = "github.com/neutralnet/neutralnet/proto/v23";
+option python_package = "neutralnet_proto.v23";
+
+import "google/protobuf/timestamp.proto";
+import "neutralnet/v23/common.proto";
+
+// Economic handshake and ledger service
+
+// Ledger entry types
+enum LedgerEntryType {
+  LEDGER_ENTRY_UNSPECIFIED = 0;
+  LEDGER_ENTRY_USAGE = 1;        // Normal usage charge
+  LEDGER_ENTRY_REFUND = 2;       // Refund
+  LEDGER_ENTRY_PENALTY = 3;      // Penalty charge
+  LEDGER_ENTRY_REWARD = 4;       // Reward/payout
+  LEDGER_ENTRY_DEPOSIT = 5;      // Deposit to account
+  LEDGER_ENTRY_WITHDRAWAL = 6;   // Withdrawal from account
+  LEDGER_ENTRY_FEE = 7;          // Platform fee
+  LEDGER_ENTRY_RISK_CONTRIBUTION = 8;  // Contribution to risk pool
+  LEDGER_ENTRY_RISK_PAYOUT = 9;   // Payout from risk pool
+}
+
+// Ledger entry status
+enum LedgerEntryStatus {
+  LEDGER_STATUS_UNSPECIFIED = 0;
+  LEDGER_STATUS_PENDING = 1;
+  LEDGER_STATUS_CONFIRMED = 2;
+  LEDGER_STATUS_SETTLED = 3;
+  LEDGER_STATUS_DISPUTED = 4;
+  LEDGER_STATUS_REVERSED = 5;
+  LEDGER_STATUS_FAILED = 6;
+}
+
+// Economic handshake request
+message EconomicHandshakeRequest {
+  string session_id = 1;
+  string client_id = 2;
+  
+  // Budget information
+  Budget budget = 3;
+  
+  // Risk assessment context
+  double historical_usage_nc = 4;
+  int32 historical_sessions = 5;
+  int32 dispute_count = 6;
+  double reputation_score = 7;
+  
+  // Request context
+  ServiceTier requested_tier = 8;
+  Region target_region = 9;
+  ModelFamily model_family = 10;
+  
+  // Challenge response (if challenged)
+  ChallengeResponse challenge_response = 11;
+  
+  map<string, string> metadata = 12;
+}
+
+// Economic handshake response
+message EconomicHandshakeResponse {
+  bool approved = 1;
+  string session_id = 2;
+  
+  // Quota allocation
+  double allocated_quota = 3;
+  double reserved_nc = 4;
+  
+  // Challenge (if required)
+  Challenge challenge = 5;
+  bool challenged = 6;
+  string challenge_reason = 7;
+  
+  // Risk assessment
+  string risk_level = 8;  // "low", "medium", "high"
+  map<string, string> risk_factors = 9;
+  
+  // Expiration
+  google.protobuf.Timestamp expires_at = 10;
+  
+  GenericResponse status = 11;
+}
+
+// Ledger entry
+message LedgerEntry {
+  string id = 1;
+  string session_id = 2;
+  string client_id = 3;
+  string host_id = 4;
+  
+  LedgerEntryType entry_type = 5;
+  LedgerEntryStatus status = 6;
+  
+  // Amounts
+  double amount_nc = 7;
+  double fee_nc = 8;
+  double net_amount_nc = 9;
+  
+  // Token conversion (for settlement)
+  double amount_token = 10;
+  string token_type = 11;  // "NEUT", "USDC", etc.
+  double exchange_rate = 12;
+  
+  // Description
+  string description = 13;
+  map<string, string> metadata = 14;
+  
+  // Signatures
+  Signature client_signature = 15;
+  Signature host_signature = 16;
+  Signature platform_signature = 17;
+  
+  // Timestamps
+  google.protobuf.Timestamp created_at = 18;
+  google.protobuf.Timestamp settled_at = 19;
+  
+  // Settlement reference
+  string settlement_id = 20;
+  string transaction_hash = 21;  // On-chain tx hash if applicable
+}
+
+// Write-Ahead Log entry
+message WALEntry {
+  string id = 1;
+  int64 sequence_number = 2;
+  string operation = 3;  // "insert", "update", "delete"
+  string table_name = 4;
+  string record_id = 5;
+  bytes before_image = 6;
+  bytes after_image = 7;
+  Signature signature = 8;
+  google.protobuf.Timestamp timestamp = 9;
+  bool committed = 10;
+}
+
+// Ledger snapshot
+message LedgerSnapshot {
+  string snapshot_id = 1;
+  int64 sequence_number = 2;
+  google.protobuf.Timestamp snapshot_time = 3;
+  
+  // Account balances at snapshot
+  message AccountBalance {
+    string account_id = 1;
+    double balance_nc = 2;
+    double pending_nc = 3;
+    int64 entry_count = 4;
+  }
+  repeated AccountBalance balances = 4;
+  
+  // Snapshot metadata
+  int64 total_entries = 5;
+  double total_volume_nc = 6;
+  Signature signature = 7;
+}
+
+// Create ledger entry request
+message CreateLedgerEntryRequest {
+  string session_id = 1;
+  string client_id = 2;
+  string host_id = 3;
+  LedgerEntryType entry_type = 4;
+  double amount_nc = 5;
+  string description = 6;
+  map<string, string> metadata = 7;
+  Signature signature = 8;
+}
+
+// Create ledger entry response
+message CreateLedgerEntryResponse {
+  string entry_id = 1;
+  LedgerEntryStatus status = 2;
+  GenericResponse response = 3;
+}
+
+// Get ledger entries request
+message GetLedgerEntriesRequest {
+  string account_id = 1;  // client_id or host_id
+  repeated LedgerEntryType types = 2;
+  repeated LedgerEntryStatus statuses = 3;
+  google.protobuf.Timestamp from = 4;
+  google.protobuf.Timestamp to = 5;
+  Pagination pagination = 6;
+}
+
+// Get ledger entries response
+message GetLedgerEntriesResponse {
+  repeated LedgerEntry entries = 1;
+  double total_debits = 2;
+  double total_credits = 3;
+  Pagination pagination = 4;
+  GenericResponse status = 5;
+}
+
+// Get account balance request
+message GetBalanceRequest {
+  string account_id = 1;
+}
+
+// Get account balance response
+message GetBalanceResponse {
+  string account_id = 1;
+  double available_balance_nc = 2;
+  double pending_balance_nc = 3;
+  double reserved_balance_nc = 4;
+  double total_volume_nc = 5;
+  int32 total_entries = 6;
+  GenericResponse status = 7;
+}
+
+// Settlement batch
+message SettlementBatch {
+  string batch_id = 1;
+  google.protobuf.Timestamp settlement_date = 2;
+  
+  // Settlement type
+  enum SettlementType {
+    SETTLEMENT_UNSPECIFIED = 0;
+    SETTLEMENT_NETTING = 1;     // Net settlement
+    SETTLEMENT_GROSS = 2;       // Gross settlement
+    SETTLEMENT_EMERGENCY = 3;   // Emergency settlement
+  }
+  SettlementType type = 3;
+  
+  // Participants
+  repeated string participant_ids = 4;
+  
+  // Totals
+  double total_volume_nc = 5;
+  double platform_fees_nc = 6;
+  double risk_pool_contribution_nc = 7;
+  
+  // Status
+  enum SettlementStatus {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1;
+    STATUS_PROCESSING = 2;
+    STATUS_COMPLETED = 3;
+    STATUS_FAILED = 4;
+  }
+  SettlementStatus status = 8;
+  
+  // Results
+  message SettlementResult {
+    string participant_id = 1;
+    double debit_nc = 2;
+    double credit_nc = 3;
+    double net_nc = 4;
+    string transaction_hash = 5;
+    bool success = 6;
+    string error = 7;
+  }
+  repeated SettlementResult results = 9;
+  
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp completed_at = 11;
+  Signature signature = 12;
+}
+
+// Create settlement batch request
+message CreateSettlementRequest {
+  SettlementBatch.SettlementType type = 1;
+  repeated string participant_ids = 2;  // Empty = all participants
+  google.protobuf.Timestamp settlement_date = 3;
+}
+
+// Create settlement batch response
+message CreateSettlementResponse {
+  string batch_id = 1;
+  SettlementBatch.SettlementStatus status = 2;
+  GenericResponse response = 3;
+}
+
+// Get settlement batch request
+message GetSettlementRequest {
+  string batch_id = 1;
+}
+
+// Get settlement batch response
+message GetSettlementResponse {
+  SettlementBatch batch = 1;
+  GenericResponse status = 2;
+}
+
+// Revenue sharing configuration
+message RevenueShareConfig {
+  string config_id = 1;
+  double host_share_percent = 2;       // Host revenue percentage
+  double platform_share_percent = 3;   // Platform revenue percentage
+  double risk_pool_percent = 4;        // Risk pool contribution percentage
+  double staking_reward_percent = 5;   // Staking reward percentage
+  google.protobuf.Timestamp effective_from = 6;
+  google.protobuf.Timestamp effective_until = 7;
+}
+
+// Calculate revenue share request
+message CalculateRevenueShareRequest {
+  string session_id = 1;
+  double total_revenue_nc = 2;
+  string config_id = 3;
+}
+
+// Calculate revenue share response
+message CalculateRevenueShareResponse {
+  double host_amount_nc = 1;
+  double platform_amount_nc = 2;
+  double risk_pool_amount_nc = 3;
+  double staking_reward_amount_nc = 4;
+  map<string, double> breakdown = 5;
+  GenericResponse status = 6;
+}
+
+// Economic service definition
+service EconomicService {
+  // Economic handshake for session establishment
+  rpc Handshake(EconomicHandshakeRequest) returns (EconomicHandshakeResponse);
+  
+  // Ledger operations
+  rpc CreateEntry(CreateLedgerEntryRequest) returns (CreateLedgerEntryResponse);
+  rpc GetEntries(GetLedgerEntriesRequest) returns (GetLedgerEntriesResponse);
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  
+  // Settlement operations
+  rpc CreateSettlement(CreateSettlementRequest) returns (CreateSettlementResponse);
+  rpc GetSettlement(GetSettlementRequest) returns (GetSettlementResponse);
+  
+  // Revenue sharing
+  rpc CalculateRevenueShare(CalculateRevenueShareRequest) returns (CalculateRevenueShareResponse);
+}

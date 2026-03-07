@@ -1,0 +1,2 @@
+bash: line 2: mapfile: command not found
+Error: Broken pipe (os error 32)

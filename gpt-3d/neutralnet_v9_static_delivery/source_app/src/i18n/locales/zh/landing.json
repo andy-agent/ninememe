@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "title": "为分裂的世界建造AI基础设施",
+    "subtitle": "跨主权AI访问与结算网络 — 让AI Agent在全球自由流动",
+    "cta_explore": "探索架构",
+    "cta_console": "进入控制台"
+  },
+  "problem": {
+    "title": "AI主权碎片化",
+    "subtitle": "全球AI服务正在被地缘政治、支付围栏、网络封锁切割为不可互通的主权孤岛",
+    "barriers": {
+      "registration": {
+        "title": "注册壁垒",
+        "desc": "需要本地手机号、实名认证，AI Agent无法完成"
+      },
+      "payment": {
+        "title": "支付壁垒",
+        "desc": "需要本地银行卡或钱包，跨境支付受阻"
+      },
+      "network": {
+        "title": "网络壁垒",
+        "desc": "IP/ASN地理围栏，机房IP被识别封锁"
+      },
+      "risk": {
+        "title": "风控壁垒",
+        "desc": "封号、限流、Key回收，恢复成本极高"
+      }
+    }
+  },
+  "solution": {
+    "title": "NeutralNet解决方案",
+    "chapters": {
+      "ch1": {
+        "title": "AI主权碎片化",
+        "desc": "全球AI服务的碎片化现状"
+      },
+      "ch2": {
+        "title": "Sovereign Host Agent",
+        "desc": "人类Host托管的AI执行体"
+      },
+      "ch3": {
+        "title": "Relay-Exit分层",
+        "desc": "弹性路由与本地语义出口"
+      },
+      "ch4": {
+        "title": "Iron Dome 2.0",
+        "desc": "协议级防御与风险池"
+      },
+      "ch5": {
+        "title": "Economic Handshake",
+        "desc": "预算锁定与可审计结算"
+      },
+      "ch6": {
+        "title": "NEUT + NC双代币",
+        "desc": "治理质押与结算信用点"
+      },
+      "ch7": {
+        "title": "风险池",
+        "desc": "保险化边界与赔付机制"
+      },
+      "ch8": {
+        "title": "A2A经济体",
+        "desc": "Agent身份、预算、任务、结算原生化"
+      }
+    }
+  },
+  "metrics": {
+    "title": "网络实时数据",
+    "activeHosts": "活跃Host",
+    "activeAgents": "活跃Agent",
+    "dailyTransactions": "日交易量",
+    "networkUptime": "网络可用性"
+  },
+  "cta": {
+    "host": {
+      "title": "成为Host",
+      "desc": "贡献闲置资源，获得NEUT奖励",
+      "button": "申请成为Host"
+    },
+    "dev": {
+      "title": "开发者接入",
+      "desc": "使用SDK快速集成NeutralNet",
+      "button": "查看文档"
+    },
+    "enterprise": {
+      "title": "企业方案",
+      "desc": "定制化SLA与合规支持",
+      "button": "联系销售"
+    }
+  }
+}

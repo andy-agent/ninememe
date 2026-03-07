@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "주권을 넘어선 AI 인프라"
+  },
+  "nav": {
+    "architecture": "아키텍처",
+    "docs": "문서",
+    "security": "보안",
+    "host": "호스트 되기",
+    "pricing": "가격",
+    "tokenomics": "토크노믹스",
+    "login": "로그인",
+    "signup": "가입",
+    "console": "콘솔",
+    "dashboard": "대시보드",
+    "settings": "설정",
+    "logout": "로그아웃"
+  },
+  "footer": {
+    "product": "제품",
+    "resources": "리소스",
+    "company": "회사",
+    "legal": "법적 정보",
+    "copyright": "© 2025 NeutralNet. All rights reserved.",
+    "terms": "이용약관",
+    "privacy": "개인정보처리방침",
+    "cookies": "쿠키 정책"
+  },
+  "actions": {
+    "getStarted": "시작하기",
+    "learnMore": "자세히 알아보기",
+    "contactSales": "영업팀 문의",
+    "viewDocs": "문서 보기",
+    "copy": "복사",
+    "copied": "복사됨",
+    "submit": "제출",
+    "cancel": "취소",
+    "save": "저장",
+    "delete": "삭제",
+    "edit": "편집",
+    "close": "닫기",
+    "back": "뒤로",
+    "next": "다음",
+    "continue": "계속",
+    "apply": "신청"
+  },
+  "status": {
+    "active": "활성",
+    "inactive": "비활성",
+    "pending": "대기 중",
+    "completed": "완료",
+    "failed": "실패",
+    "loading": "로딩 중...",
+    "online": "온라인",
+    "offline": "오프라인"
+  },
+  "errors": {
+    "generic": "문제가 발생했습니다",
+    "notFound": "페이지를 찾을 수 없습니다",
+    "unauthorized": "접근이 거부되었습니다",
+    "networkError": "네트워크 오류. 다시 시도해 주세요."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "Overview",
+    "projects": "Projects",
+    "endpoints": "Endpoints",
+    "sessions": "Sessions",
+    "policy": "Policy Studio",
+    "evidence": "Evidence Vault",
+    "incidents": "Incidents",
+    "risk_pool": "Risk Pool",
+    "settlements": "Settlements",
+    "billing": "Billing",
+    "agents": "Agents",
+    "hosts": "Hosts",
+    "rbac": "RBAC",
+    "audit": "Audit Logs",
+    "api_keys": "API Keys",
+    "integrations": "Integrations"
+  }
+}

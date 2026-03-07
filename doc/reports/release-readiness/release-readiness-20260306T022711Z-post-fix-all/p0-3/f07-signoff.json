@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-03-06T02:29:54Z",
+  "finding": "F-07",
+  "gateStatus": "PASS",
+  "pinningPassed": true,
+  "status": "Controlled",
+  "note": "Independent external sign-off not attached in this run",
+  "evidence": "/Users/cnyirui/git/projects/coin-vpn/doc/reports/release-readiness/release-readiness-20260306T022711Z-post-fix-all/p0-3/e2e-b/verifier-pinning.json"
+}

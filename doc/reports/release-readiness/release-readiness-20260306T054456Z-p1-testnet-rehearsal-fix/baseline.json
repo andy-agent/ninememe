@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-03-06T05:44:56Z",
+  "sessionId": "release-readiness-20260306T054456Z-p1-testnet-rehearsal-fix",
+  "baselineCommitHash": "0b51425714c6da12508cc1e09375ce1450c06871",
+  "tools": {
+    "forge": "forge Version: 1.5.1-stable",
+    "cast": "cast Version: 1.5.1-stable",
+    "node": "v25.6.0",
+    "npm": "11.8.0"
+  },
+  "rpc": "https:/<redacted>"
+}

@@ -1,0 +1,9 @@
+{
+  "estimated_avg_gas": {
+    "A": 32788,
+    "B": 38647,
+    "C": 31431
+  },
+  "estimated_reduction_vs_b_percent": 18.67,
+  "estimated_reduction_vs_a_percent": 4.14
+}

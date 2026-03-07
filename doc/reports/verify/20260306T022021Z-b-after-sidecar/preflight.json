@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-03-06T02:20:26.403Z",
+  "stage": "preflight",
+  "error": "publisherAddress missing from blockchain status",
+  "destructiveAllowed": false,
+  "stopReason": "preflight execution failed"
+}

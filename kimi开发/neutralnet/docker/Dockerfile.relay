@@ -1,0 +1,32 @@
+# NeutralNet Relay Service
+FROM neutralnet/base:latest AS builder
+
+USER root
+WORKDIR /build
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY services/relay/ ./services/relay/
+COPY pkg/ ./pkg/
+COPY proto/ ./proto/
+
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /build/relay ./services/relay/cmd/
+
+FROM alpine:3.19
+
+WORKDIR /app
+RUN apk add --no-cache ca-certificates curl
+RUN adduser -D -u 1000 relay
+
+COPY --from=builder /build/relay /app/relay
+COPY --chown=relay:relay config/config.yaml /app/config/
+
+USER relay
+
+EXPOSE 8080 9090 10000-10100
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["/app/relay"]
