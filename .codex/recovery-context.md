@@ -1,6 +1,6 @@
 # Recovery Context
 
-- generated_at: 2026-03-10T21:21:36+08:00
+- generated_at: 2026-03-10T21:22:54+08:00
 - repo_root: /Users/cnyirui/git/projects/coin-vpn
 
 ## docs/long-term-memory.md
