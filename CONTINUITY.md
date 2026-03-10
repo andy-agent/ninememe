@@ -30,4 +30,4 @@ No active codex task (0%)
 
 ## Modified Files Snapshot
  M .codex/recovery-context.md
- M "\347\240\224\347\251\266\350\215\211\346\241\210"
+MM "\347\240\224\347\251\266\350\215\211\346\241\210"
