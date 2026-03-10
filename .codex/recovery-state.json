@@ -1,0 +1,17 @@
+{
+  "repo_root": "/Users/cnyirui/git/projects/coin-vpn",
+  "recovery_md": ".codex/recovery-context.md",
+  "next_task_id": null,
+  "missing_files": [],
+  "in_progress_count": 0,
+  "ready_count": 0,
+  "open_count": 0,
+  "dispatch": {
+    "enabled": true,
+    "max_workers": 3,
+    "dispatched_count": 0,
+    "dispatched": [],
+    "running_workers": [],
+    "worker_root": ".codex/parallel-workers"
+  }
+}
