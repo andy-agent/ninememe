@@ -7,9 +7,13 @@ No active codex task (0%)
 ## Completed
 - codex tasks closed: 0 / 0
 - local diff summary:
- .codex/recovery-context.md                         | 2 +-
- "\347\240\224\347\251\266\350\215\211\346\241\210" | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .codex/recovery-context.md                         |   2 +-
+ CONTINUITY.md                                      |  14 ++-
+ specs/current-spec.md                              |   2 +-
+ specs/progress.md                                  | 112 +++++++++++++++++++++
+ specs/tasks.json                                   |   2 +-
+ "\347\240\224\347\251\266\350\215\211\346\241\210" |   2 +-
+ 6 files changed, 127 insertions(+), 7 deletions(-)
 
 ## In Progress
 - none
@@ -30,4 +34,8 @@ No active codex task (0%)
 
 ## Modified Files Snapshot
  M .codex/recovery-context.md
+ M CONTINUITY.md
+ M specs/current-spec.md
+ M specs/progress.md
+ M specs/tasks.json
  M "\347\240\224\347\251\266\350\215\211\346\241\210"
