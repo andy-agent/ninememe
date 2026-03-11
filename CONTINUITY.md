@@ -8,12 +8,12 @@ No active codex task (0%)
 - codex tasks closed: 0 / 0
 - local diff summary:
  .codex/recovery-context.md                         |   2 +-
- CONTINUITY.md                                      |   6 +-
+ CONTINUITY.md                                      |   4 +-
  specs/current-spec.md                              |   2 +-
- specs/progress.md                                  | 112 +++++++++++++++++++++
+ specs/progress.md                                  | 133 +++++++++++++++++++++
  specs/tasks.json                                   |   2 +-
  "\347\240\224\347\251\266\350\215\211\346\241\210" |   2 +-
- 6 files changed, 119 insertions(+), 7 deletions(-)
+ 6 files changed, 139 insertions(+), 6 deletions(-)
 
 ## In Progress
 - none
