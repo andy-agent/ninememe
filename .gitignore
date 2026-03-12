@@ -9,3 +9,5 @@
 # Historical/generated reports
 /doc/reports/
 /docs/archive/
+
+server-snapshots/
