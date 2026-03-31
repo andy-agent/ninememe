@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Документация",
+    "title": "Документация NeutralNet",
+    "subtitle": "Все, что вам нужно для интеграции NeutralNet в ваши приложения. SDK, справочники по API и практические примеры."
+  },
+  "sidebar": {
+    "gettingStarted": "Начало работы",
+    "apiReference": "Справочник API",
+    "sections": {
+      "quickstart": "Быстрый старт",
+      "installation": "Установка",
+      "authentication": "Аутентификация",
+      "sessions": "Сессии",
+      "routing": "Маршрутизация",
+      "errors": "Обработка ошибок"
+    },
+    "apiEndpoints": {
+      "sessions": "Сессии",
+      "endpoints": "Endpoints",
+      "settlements": "Расчеты",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Быстрый старт",
+    "description": "Начните работу с NeutralNet за несколько минут. Это руководство проведет вас через создание первой сессии и первый вызов API."
+  },
+  "installation": {
+    "title": "Установка",
+    "description": "Установите SDK NeutralNet с помощью предпочитаемого менеджера пакетов:",
+    "terminal": "Терминал"
+  },
+  "codeExample": {
+    "title": "Сделайте свой первый вызов",
+    "description": "Создайте сессию и сделайте первый вызов API:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Копировать",
+    "copied": "Скопировано"
+  },
+  "nextSteps": {
+    "title": "Следующие шаги",
+    "items": [
+      "Узнайте о жизненном цикле и управлении сессиями",
+      "Изучите опции маршрутизации и выбор уровней",
+      "Настройте вебхуки для обновлений в реальном времени",
+      "Реализуйте обработку ошибок и логику повторных попыток"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "API Endpoints",
+    "methods": {
+      "createSession": "Создать новую сессию",
+      "getSession": "Получить детали сессии",
+      "handshake": "Завершить рукопожатие",
+      "call": "Сделать вызов API",
+      "close": "Закрыть сессию"
+    }
+  },
+  "support": {
+    "title": "Нужна помощь?",
+    "description": "Присоединяйтесь к нашему сообществу разработчиков или свяжитесь с нашей службой поддержки.",
+    "discord": "Присоединиться к Discord",
+    "contact": "Связаться с поддержкой"
+  }
+}

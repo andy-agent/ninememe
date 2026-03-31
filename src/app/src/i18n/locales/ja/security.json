@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "セキュリティ",
+    "title": "Iron Dome 2.0",
+    "subtitle": "自動化された脅威検出と分散型保険カバレッジを備えた、悪用からネットワークを保護する多層防御。"
+  },
+  "defense": {
+    "title": "5層防御",
+    "subtitle": "連携して動作する複数の保護層",
+    "layers": {
+      "portBlocking": {
+        "name": "ポートブロック",
+        "desc": "危険なポート（SMTP、SSH）をブロック"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "悪意のあるドメインをフィルタリング"
+      },
+      "snort": {
+        "name": "Snort検出",
+        "desc": "リアルタイムトラフィック分析"
+      },
+      "passiveSniff": {
+        "name": "パッシブ検出",
+        "desc": "行動パターンモニタリング"
+      },
+      "rateLimit": {
+        "name": "レート制限",
+        "desc": "接続ごとのスロットリング"
+      }
+    },
+    "status": "アクティブ"
+  },
+  "circuitBreaker": {
+    "title": "3段階サーキットブレーカー",
+    "subtitle": "検出された脅威へのエスカレーション対応",
+    "levels": {
+      "l1": {
+        "name": "スロットル",
+        "trigger": "レートが5Mbpsを超える",
+        "action": "128Kbpsに制限＋アラート"
+      },
+      "l2": {
+        "name": "リセット",
+        "trigger": "悪意のある活動を確認",
+        "action": "TCP RST＋ステーク凍結"
+      },
+      "l3": {
+        "name": "隔離",
+        "trigger": "重大な違反",
+        "action": "完全隔離＋ブラックリスト"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "検証可能な実行",
+    "title": "監査可能な証拠チェーン",
+    "description": "すべてのアクションがログに記録され、暗号的に署名され、検証可能です。私たちの証拠チェーンは、紛争解決のために改ざん防止のネットワークイベント証明を提供します。",
+    "features": [
+      "ルールセットハッシュコミットメント",
+      "設定署名",
+      "ランダムプローブ検証",
+      "改ざん防止監査ログ"
+    ],
+    "types": {
+      "config": "設定ハッシュ",
+      "signature": "署名",
+      "probe": "プローブ結果",
+      "event": "イベントログ"
+    }
+  },
+  "riskPool": {
+    "badge": "リスクプール",
+    "title": "保険カバレッジ",
+    "subtitle": "不可逆的な損失からホストを保護する分散型保険",
+    "calculator": {
+      "title": "カバレッジ計算機",
+      "deductible": "免責額",
+      "payoutCap": "支払い上限",
+      "lossAmount": "損失額（シミュレーション）",
+      "estimatedPayout": "推定支払い額",
+      "finalPayout": "最終支払い額"
+    },
+    "stats": {
+      "balance": "プール残高",
+      "capacity": "容量",
+      "utilization": "利用率",
+      "claims": "請求（30日間）"
+    }
+  }
+}

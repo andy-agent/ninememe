@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "代币经济",
+    "title": "双代币经济体系",
+    "subtitle": "NEUT用于治理和质押，NC用于结算和支付。为NeutralNet协议提供动力的可持续经济模型。"
+  },
+  "tokens": {
+    "neut": {
+      "name": "NEUT",
+      "subtitle": "治理与质押",
+      "features": [
+        "Host资格质押",
+        "治理投票权",
+        "QoS优先和费用折扣",
+        "协议增长价值捕获"
+      ],
+      "price": "价格",
+      "staked": "质押率"
+    },
+    "nc": {
+      "name": "NC",
+      "subtitle": "Neutral积分",
+      "features": [
+        "锚定美元的结算代币",
+        "不可转让积分",
+        "链下高频记账",
+        "定期轧差结算"
+      ],
+      "peg": "锚定",
+      "circulating": "流通量"
+    }
+  },
+  "flow": {
+    "badge": "经济握手",
+    "title": "代币流向",
+    "subtitle": "从用户支付到Host收益的完整经济循环",
+    "steps": {
+      "userPayment": {
+        "from": "用户",
+        "to": "网络",
+        "desc": "服务支付"
+      },
+      "hostEarnings": {
+        "from": "网络",
+        "to": "Host",
+        "desc": "Host收益"
+      },
+      "riskPool": {
+        "from": "网络",
+        "to": "风险池",
+        "desc": "保险基金"
+      },
+      "treasury": {
+        "from": "网络",
+        "to": "国库",
+        "desc": "协议费用"
+      },
+      "burn": {
+        "from": "国库",
+        "to": "销毁",
+        "desc": "回购销毁"
+      }
+    }
+  },
+  "allocation": {
+    "title": "NEUT分配",
+    "subtitle": "总量：1亿枚NEUT代币，在各利益相关方之间分配，采用长期解锁计划。",
+    "categories": {
+      "mining": "节点挖矿",
+      "ecosystem": "生态基金",
+      "team": "团队",
+      "investors": "投资人",
+      "liquidity": "流动性"
+    },
+    "totalSupply": "总供应量"
+  },
+  "deflation": {
+    "badge": "通缩机制",
+    "title": "可持续代币经济",
+    "description": "30%的协议费用用于回购并销毁NEUT代币，随着网络使用增长产生通缩压力。",
+    "burned": "NEUT销毁（24小时）",
+    "features": [
+      "30%费用 → 回购销毁",
+      "基于网络活动的动态供应",
+      "长期持有者质押激励",
+      "防死亡螺旋国库政策"
+    ]
+  }
+}

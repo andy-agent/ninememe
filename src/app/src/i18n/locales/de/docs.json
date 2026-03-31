@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Dokumentation",
+    "title": "NeutralNet Dokumentation",
+    "subtitle": "Alles, was Sie brauchen, um NeutralNet in Ihre Anwendungen zu integrieren. SDKs, API-Referenzen und praktische Beispiele."
+  },
+  "sidebar": {
+    "gettingStarted": "Erste Schritte",
+    "apiReference": "API-Referenz",
+    "sections": {
+      "quickstart": "Schnellstart",
+      "installation": "Installation",
+      "authentication": "Authentifizierung",
+      "sessions": "Sitzungen",
+      "routing": "Routing",
+      "errors": "Fehlerbehandlung"
+    },
+    "apiEndpoints": {
+      "sessions": "Sitzungen",
+      "endpoints": "Endpoints",
+      "settlements": "Abwicklungen",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Schnellstart",
+    "description": "Starten Sie NeutralNet in Minuten. Diese Anleitung führt Sie durch die Erstellung Ihrer ersten Sitzung und Ihren ersten API-Aufruf."
+  },
+  "installation": {
+    "title": "Installation",
+    "description": "Installieren Sie das NeutralNet SDK mit Ihrem bevorzugten Paketmanager:",
+    "terminal": "Terminal"
+  },
+  "codeExample": {
+    "title": "Tätigen Sie Ihren ersten Aufruf",
+    "description": "Erstellen Sie eine Sitzung und tätigen Sie Ihren ersten API-Aufruf:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Kopieren",
+    "copied": "Kopiert"
+  },
+  "nextSteps": {
+    "title": "Nächste Schritte",
+    "items": [
+      "Erfahren Sie mehr über den Sitzungslebenszyklus und das Management",
+      "Erkunden Sie Routing-Optionen und Ebenenauswahl",
+      "Richten Sie Webhooks für Echtzeit-Updates ein",
+      "Implementieren Sie Fehlerbehandlung und Wiederholungslogik"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "API-Endpoints",
+    "methods": {
+      "createSession": "Neue Sitzung erstellen",
+      "getSession": "Sitzungsdetails abrufen",
+      "handshake": "Handshake abschließen",
+      "call": "API-Aufruf tätigen",
+      "close": "Sitzung schließen"
+    }
+  },
+  "support": {
+    "title": "Brauchen Sie Hilfe?",
+    "description": "Treten Sie unserer Entwickler-Community bei oder kontaktieren Sie unser Support-Team.",
+    "discord": "Discord beitreten",
+    "contact": "Support kontaktieren"
+  }
+}

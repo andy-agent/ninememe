@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Documentation",
+    "title": "Documentation NeutralNet",
+    "subtitle": "Tout ce dont vous avez besoin pour intégrer NeutralNet dans vos applications. SDKs, références API et exemples pratiques."
+  },
+  "sidebar": {
+    "gettingStarted": "Pour Commencer",
+    "apiReference": "Référence API",
+    "sections": {
+      "quickstart": "Démarrage Rapide",
+      "installation": "Installation",
+      "authentication": "Authentification",
+      "sessions": "Sessions",
+      "routing": "Routage",
+      "errors": "Gestion des Erreurs"
+    },
+    "apiEndpoints": {
+      "sessions": "Sessions",
+      "endpoints": "Endpoints",
+      "settlements": "Règlements",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Démarrage Rapide",
+    "description": "Mettez NeutralNet en route en quelques minutes. Ce guide vous accompagne dans la création de votre première session et votre premier appel API."
+  },
+  "installation": {
+    "title": "Installation",
+    "description": "Installez le SDK NeutralNet en utilisant votre gestionnaire de paquets préféré:",
+    "terminal": "Terminal"
+  },
+  "codeExample": {
+    "title": "Effectuer Votre Premier Appel",
+    "description": "Créez une session et effectuez votre premier appel API:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "nextSteps": {
+    "title": "Prochaines Étapes",
+    "items": [
+      "Apprenez le cycle de vie et la gestion des sessions",
+      "Explorez les options de routage et la sélection de niveaux",
+      "Configurez les webhooks pour les mises à jour en temps réel",
+      "Implémentez la gestion des erreurs et la logique de réessai"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "Endpoints API",
+    "methods": {
+      "createSession": "Créer une nouvelle session",
+      "getSession": "Obtenir les détails de la session",
+      "handshake": "Compléter le handshake",
+      "call": "Effectuer un appel API",
+      "close": "Fermer la session"
+    }
+  },
+  "support": {
+    "title": "Besoin d'Aide?",
+    "description": "Rejoignez notre communauté de développeurs ou contactez notre équipe de support.",
+    "discord": "Rejoindre Discord",
+    "contact": "Contacter le Support"
+  }
+}

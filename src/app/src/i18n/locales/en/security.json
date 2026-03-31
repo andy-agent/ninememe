@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "Security",
+    "title": "Iron Dome 2.0",
+    "subtitle": "Multi-layer defense protecting the network from abuse, with automated threat detection and decentralized insurance coverage."
+  },
+  "defense": {
+    "title": "Five-Layer Defense",
+    "subtitle": "Multiple protective layers working in concert",
+    "layers": {
+      "portBlocking": {
+        "name": "Port Blocking",
+        "desc": "Blocks dangerous ports (SMTP, SSH)"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "Filters malicious domains"
+      },
+      "snort": {
+        "name": "Snort Detection",
+        "desc": "Real-time traffic analysis"
+      },
+      "passiveSniff": {
+        "name": "Passive Detection",
+        "desc": "Behavioral pattern monitoring"
+      },
+      "rateLimit": {
+        "name": "Rate Limiting",
+        "desc": "Per-connection throttling"
+      }
+    },
+    "status": "Active"
+  },
+  "circuitBreaker": {
+    "title": "Three-Tier Circuit Breaker",
+    "subtitle": "Escalating response to detected threats",
+    "levels": {
+      "l1": {
+        "name": "Throttle",
+        "trigger": "Rate exceeds 5Mbps",
+        "action": "Limit to 128Kbps + alert"
+      },
+      "l2": {
+        "name": "Reset",
+        "trigger": "Confirmed malicious activity",
+        "action": "TCP RST + freeze stake"
+      },
+      "l3": {
+        "name": "Isolate",
+        "trigger": "Severe violation",
+        "action": "Full isolation + blacklist"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "Verifiable Execution",
+    "title": "Auditable Evidence Chain",
+    "description": "Every action is logged, cryptographically signed, and verifiable. Our evidence chain provides tamper-proof proof of network events for dispute resolution.",
+    "features": [
+      "Rule set hash commitment",
+      "Configuration signatures",
+      "Random probe verification",
+      "Tamper-proof audit logs"
+    ],
+    "types": {
+      "config": "Config Hash",
+      "signature": "Signature",
+      "probe": "Probe Result",
+      "event": "Event Log"
+    }
+  },
+  "riskPool": {
+    "badge": "Risk Pool",
+    "title": "Insurance Coverage",
+    "subtitle": "Decentralized insurance protecting Hosts against irreversible losses",
+    "calculator": {
+      "title": "Coverage Calculator",
+      "deductible": "Deductible",
+      "payoutCap": "Payout Cap",
+      "lossAmount": "Loss Amount (Simulation)",
+      "estimatedPayout": "Estimated Payout",
+      "finalPayout": "Final Payout"
+    },
+    "stats": {
+      "balance": "Pool Balance",
+      "capacity": "Capacity",
+      "utilization": "Utilization",
+      "claims": "Claims (30d)"
+    }
+  }
+}

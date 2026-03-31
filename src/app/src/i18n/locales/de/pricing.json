@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "title": "Einfache, Transparente Preisgestaltung",
+    "subtitle": "Starten Sie kostenlos, upgraden Sie, wenn Sie mehr Leistung benötigen",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "save": "20% Sparen"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "description": "Perfekt für Einzelpersonen und kleine Projekte",
+      "cta": "Loslegen",
+      "features": [
+        "1.000 API-Aufrufe pro Monat",
+        "3 Endpoints",
+        "Community-Support",
+        "Basis-Analysen",
+        "Benutzerdefinierte Domains",
+        "Prioritäts-Support",
+        "SLA-Garantie",
+        "Dedizierte Infrastruktur"
+      ]
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Für wachsende Teams und Unternehmen",
+      "cta": "Kostenlose Testversion Starten",
+      "popular": "Am Beliebtesten",
+      "features": [
+        "100.000 API-Aufrufe pro Monat",
+        "Unbegrenzte Endpoints",
+        "E-Mail-Support",
+        "Erweiterte Analysen",
+        "Benutzerdefinierte Domains",
+        "Prioritäts-Support",
+        "SLA-Garantie",
+        "Dedizierte Infrastruktur"
+      ]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "description": "Für groß angelegte Bereitstellungen",
+      "cta": "Vertrieb Kontaktieren",
+      "features": [
+        "Unbegrenzte API-Aufrufe",
+        "Unbegrenzte Endpoints",
+        "24/7 Telefon-Support",
+        "Benutzerdefinierte Analysen",
+        "Benutzerdefinierte Domains",
+        "Prioritäts-Support",
+        "99,99% SLA",
+        "Dedizierte Infrastruktur"
+      ]
+    }
+  },
+  "billing": {
+    "perMonth": "/Monat",
+    "billedAnnually": "Jährliche Abrechnung ({{price}}$/Jahr)"
+  },
+  "comparison": {
+    "title": "Alle Funktionen Vergleichen",
+    "features": {
+      "apiCalls": "API-Aufrufe",
+      "endpoints": "Endpoints",
+      "teamMembers": "Team-Mitglieder",
+      "support": "Support",
+      "uptime": "Verfügbarkeits-SLA",
+      "customDomains": "Benutzerdefinierte Domains",
+      "auditLogs": "Audit-Logs",
+      "sso": "SSO/SAML"
+    }
+  },
+  "faq": {
+    "title": "Häufig Gestellte Fragen",
+    "questions": {
+      "limit": {
+        "q": "Was passiert, wenn ich mein API-Aufruf-Limit überschreite?",
+        "a": "Sie erhalten Benachrichtigungen bei 80% und 95% Ihres Limits. Zusätzliche Aufrufe werden mit 0,001$ pro Aufruf berechnet, oder Sie können auf einen höheren Plan upgraden."
+      },
+      "change": {
+        "q": "Kann ich meinen Plan jederzeit ändern?",
+        "a": "Ja, Sie können jederzeit upgraden oder downgraden. Änderungen treten sofort in Kraft."
+      },
+      "refund": {
+        "q": "Bieten Sie Rückerstattungen an?",
+        "a": "Wir bieten eine 30-tägige Geld-zurück-Garantie für alle kostenpflichtigen Pläne."
+      },
+      "payment": {
+        "q": "Welche Zahlungsmethoden akzeptieren Sie?",
+        "a": "Wir akzeptieren alle gängigen Kreditkarten, PayPal und Banküberweisungen für Enterprise-Pläne."
+      }
+    }
+  },
+  "cta": {
+    "title": "Benötigen Sie einen Individuellen Plan?",
+    "description": "Kontaktieren Sie uns für ein maßgeschneidertes Angebot, das auf Ihre spezifischen Bedürfnisse zugeschnitten ist.",
+    "button": "Vertrieb Kontaktieren"
+  }
+}

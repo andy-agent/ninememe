@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "Sécurité",
+    "title": "Iron Dome 2.0",
+    "subtitle": "Défense multicouche protégeant le réseau contre les abus, avec détection automatisée des menaces et couverture d'assurance décentralisée."
+  },
+  "defense": {
+    "title": "Défense à Cinq Couches",
+    "subtitle": "Multiples couches de protection travaillant en concert",
+    "layers": {
+      "portBlocking": {
+        "name": "Blocage de Ports",
+        "desc": "Bloque les ports dangereux (SMTP, SSH)"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "Filtre les domaines malveillants"
+      },
+      "snort": {
+        "name": "Détection Snort",
+        "desc": "Analyse de trafic en temps réel"
+      },
+      "passiveSniff": {
+        "name": "Détection Passive",
+        "desc": "Surveillance des patterns comportementaux"
+      },
+      "rateLimit": {
+        "name": "Limitation de Débit",
+        "desc": "Régulation par connexion"
+      }
+    },
+    "status": "Actif"
+  },
+  "circuitBreaker": {
+    "title": "Disjoncteur à Trois Niveaux",
+    "subtitle": "Réponse escaladée aux menaces détectées",
+    "levels": {
+      "l1": {
+        "name": "Régulation",
+        "trigger": "Débit dépasse 5Mbps",
+        "action": "Limiter à 128Kbps + alerte"
+      },
+      "l2": {
+        "name": "Réinitialisation",
+        "trigger": "Activité malveillante confirmée",
+        "action": "TCP RST + gel du stake"
+      },
+      "l3": {
+        "name": "Isolement",
+        "trigger": "Violation grave",
+        "action": "Isolement complet + liste noire"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "Exécution Vérifiable",
+    "title": "Chaîne de Preuve Auditable",
+    "description": "Chaque action est enregistrée, signée cryptographiquement et vérifiable. Notre chaîne de preuve fournit des preuves inviolables des événements réseau pour la résolution des litiges.",
+    "features": [
+      "Engagement de hachage du jeu de règles",
+      "Signatures de configuration",
+      "Vérification par sonde aléatoire",
+      "Journaux d'audit inviolables"
+    ],
+    "types": {
+      "config": "Hachage Config",
+      "signature": "Signature",
+      "probe": "Résultat Sonde",
+      "event": "Journal Événement"
+    }
+  },
+  "riskPool": {
+    "badge": "Risk Pool",
+    "title": "Couverture d'Assurance",
+    "subtitle": "Assurance décentralisée protégeant les hôtes contre les pertes irréversibles",
+    "calculator": {
+      "title": "Calculateur de Couverture",
+      "deductible": "Franchise",
+      "payoutCap": "Plafond d'Indemnisation",
+      "lossAmount": "Montant de la Perte (Simulation)",
+      "estimatedPayout": "Indemnisation Estimée",
+      "finalPayout": "Indemnisation Finale"
+    },
+    "stats": {
+      "balance": "Solde du Pool",
+      "capacity": "Capacité",
+      "utilization": "Utilisation",
+      "claims": "Réclamations (30j)"
+    }
+  }
+}

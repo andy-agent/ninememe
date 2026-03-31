@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "문서",
+    "title": "NeutralNet 문서",
+    "subtitle": "NeutralNet을 애플리케이션에 통합하는 데 필요한 모든 것. SDK, API 참조 및 실습 예제."
+  },
+  "sidebar": {
+    "gettingStarted": "시작하기",
+    "apiReference": "API 참조",
+    "sections": {
+      "quickstart": "빠른 시작",
+      "installation": "설치",
+      "authentication": "인증",
+      "sessions": "세션",
+      "routing": "라우팅",
+      "errors": "오류 처리"
+    },
+    "apiEndpoints": {
+      "sessions": "세션",
+      "endpoints": "엔드포인트",
+      "settlements": "결제",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "빠른 시작",
+    "description": "몇 분 안에 NeutralNet을 시작하세요. 이 가이드에서는 첫 번째 세션을 만들고 첫 번째 API 호출을 수행하는 방법을 안내합니다."
+  },
+  "installation": {
+    "title": "설치",
+    "description": "선호하는 패키지 관리자를 사용하여 NeutralNet SDK를 설치하세요:",
+    "terminal": "터미널"
+  },
+  "codeExample": {
+    "title": "첫 번째 호출 수행",
+    "description": "세션을 만들고 첫 번째 API 호출을 수행하세요:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "복사",
+    "copied": "복사됨"
+  },
+  "nextSteps": {
+    "title": "다음 단계",
+    "items": [
+      "세션 수명 주기 및 관리에 대해 알아보기",
+      "라우팅 옵션 및 계층 선택 탐색",
+      "실시간 업데이트를 위해 Webhook 설정",
+      "오류 처리 및 재시도 로직 구현"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "API 엔드포인트",
+    "methods": {
+      "createSession": "새 세션 만들기",
+      "getSession": "세션 세부 정보 가져오기",
+      "handshake": "핸드셰이크 완료",
+      "call": "API 호출 수행",
+      "close": "세션 닫기"
+    }
+  },
+  "support": {
+    "title": "도움이 필요하신가요?",
+    "description": "개발자 커뮤니티에 가입하거나 지원 팀에 문의하세요.",
+    "discord": "Discord 가입",
+    "contact": "지원팀 문의"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "NeutralNet",
+    "tagline": "跨主权AI基础设施"
+  },
+  "nav": {
+    "architecture": "架构设计",
+    "docs": "开发文档",
+    "security": "安全防护",
+    "host": "成为Host",
+    "pricing": "价格方案",
+    "tokenomics": "代币经济",
+    "login": "登录",
+    "signup": "注册",
+    "console": "控制台",
+    "dashboard": "仪表盘",
+    "settings": "设置",
+    "logout": "退出登录"
+  },
+  "footer": {
+    "product": "产品",
+    "resources": "资源",
+    "company": "公司",
+    "legal": "法律",
+    "copyright": "© 2025 NeutralNet. 保留所有权利。",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "cookies": "Cookie政策"
+  },
+  "actions": {
+    "getStarted": "立即开始",
+    "learnMore": "了解更多",
+    "contactSales": "联系销售",
+    "viewDocs": "查看文档",
+    "copy": "复制",
+    "copied": "已复制",
+    "submit": "提交",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "continue": "继续",
+    "apply": "申请"
+  },
+  "status": {
+    "active": "活跃",
+    "inactive": "非活跃",
+    "pending": "待处理",
+    "completed": "已完成",
+    "failed": "失败",
+    "loading": "加载中...",
+    "online": "在线",
+    "offline": "离线"
+  },
+  "errors": {
+    "generic": "出了点问题",
+    "notFound": "页面未找到",
+    "unauthorized": "未授权访问",
+    "networkError": "网络错误，请重试。"
+  }
+}

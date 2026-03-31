@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "التوثيق",
+    "title": "توثيق NeutralNet",
+    "subtitle": "كل ما تحتاجه لدمج NeutralNet في تطبيقاتك. SDKs، مراجع API وأمثلة عملية."
+  },
+  "sidebar": {
+    "gettingStarted": "البدء",
+    "apiReference": "مرجع API",
+    "sections": {
+      "quickstart": "البداية السريعة",
+      "installation": "التثبيت",
+      "authentication": "المصادقة",
+      "sessions": "الجلسات",
+      "routing": "التوجيه",
+      "errors": "معالجة الأخطاء"
+    },
+    "apiEndpoints": {
+      "sessions": "الجلسات",
+      "endpoints": "نقاط النهاية",
+      "settlements": "التسويات",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "البداية السريعة",
+    "description": "ابدأ مع NeutralNet في دقائق. يرشدك هذا الدليل خلال إنشاء جلستك الأولى وأول استدعاء API."
+  },
+  "installation": {
+    "title": "التثبيت",
+    "description": "قم بتثبيت SDK NeutralNet باستخدام مدير الحزم المفضل لديك:",
+    "terminal": "الطرفية"
+  },
+  "codeExample": {
+    "title": "قم بإجراء أول استدعاء",
+    "description": "أنشئ جلسة وقم بأول استدعاء API:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "نسخ",
+    "copied": "تم النسخ"
+  },
+  "nextSteps": {
+    "title": "الخطوات التالية",
+    "items": [
+      "تعرف على دورة حياة الجلسة وإدارتها",
+      "استكشف خيارات التوجيه واختيار الطبقات",
+      "قم بإعداد webhooks للتحديثات في الوقت الفعلي",
+      "نفذ معالجة الأخطاء ومنطق إعادة المحاولة"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "نقاط نهاية API",
+    "methods": {
+      "createSession": "إنشاء جلسة جديدة",
+      "getSession": "الحصول على تفاصيل الجلسة",
+      "handshake": "إكمال المصافحة",
+      "call": "إجراء استدعاء API",
+      "close": "إغلاق الجلسة"
+    }
+  },
+  "support": {
+    "title": "هل تحتاج مساعدة؟",
+    "description": "انضم إلى مجتمع المطورين لدينا أو تواصل مع فريق الدعم.",
+    "discord": "الانضمام إلى Discord",
+    "contact": "التواصل مع الدعم"
+  }
+}

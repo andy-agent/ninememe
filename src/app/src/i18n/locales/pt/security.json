@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "badge": "Segurança",
+    "title": "Iron Dome 2.0",
+    "subtitle": "Defesa multicamada protegendo a rede contra abusos, com detecção automatizada de ameaças e cobertura de seguro descentralizada."
+  },
+  "defense": {
+    "title": "Defesa de Cinco Camadas",
+    "subtitle": "Múltiplas camadas de proteção trabalhando em conjunto",
+    "layers": {
+      "portBlocking": {
+        "name": "Bloqueio de Portas",
+        "desc": "Bloqueia portas perigosas (SMTP, SSH)"
+      },
+      "cleanDns": {
+        "name": "CleanDNS",
+        "desc": "Filtra domínios maliciosos"
+      },
+      "snort": {
+        "name": "Detecção Snort",
+        "desc": "Análise de tráfego em tempo real"
+      },
+      "passiveSniff": {
+        "name": "Detecção Passiva",
+        "desc": "Monitoramento de padrões comportamentais"
+      },
+      "rateLimit": {
+        "name": "Limitação de Taxa",
+        "desc": "Regulação por conexão"
+      }
+    },
+    "status": "Ativo"
+  },
+  "circuitBreaker": {
+    "title": "Disjuntor de Três Níveis",
+    "subtitle": "Resposta escalonada a ameaças detectadas",
+    "levels": {
+      "l1": {
+        "name": "Regulação",
+        "trigger": "Taxa excede 5Mbps",
+        "action": "Limitar a 128Kbps + alerta"
+      },
+      "l2": {
+        "name": "Redefinir",
+        "trigger": "Atividade maliciosa confirmada",
+        "action": "TCP RST + congelar stake"
+      },
+      "l3": {
+        "name": "Isolamento",
+        "trigger": "Violação grave",
+        "action": "Isolamento completo + lista negra"
+      }
+    }
+  },
+  "evidence": {
+    "badge": "Execução Verificável",
+    "title": "Cadeia de Evidência Auditável",
+    "description": "Cada ação é registrada, assinada criptograficamente e verificável. Nossa cadeia de evidência fornece provas imutáveis de eventos de rede para resolução de disputas.",
+    "features": [
+      "Compromisso de hash do conjunto de regras",
+      "Assinaturas de configuração",
+      "Verificação por sonda aleatória",
+      "Logs de auditoria imutáveis"
+    ],
+    "types": {
+      "config": "Hash de Config",
+      "signature": "Assinatura",
+      "probe": "Resultado de Sonda",
+      "event": "Log de Evento"
+    }
+  },
+  "riskPool": {
+    "badge": "Risk Pool",
+    "title": "Cobertura de Seguro",
+    "subtitle": "Seguro descentralizado protegendo hosts contra perdas irreversíveis",
+    "calculator": {
+      "title": "Calculadora de Cobertura",
+      "deductible": "Franquia",
+      "payoutCap": "Teto de Pagamento",
+      "lossAmount": "Valor da Perda (Simulação)",
+      "estimatedPayout": "Pagamento Estimado",
+      "finalPayout": "Pagamento Final"
+    },
+    "stats": {
+      "balance": "Saldo do Pool",
+      "capacity": "Capacidade",
+      "utilization": "Utilização",
+      "claims": "Reivindicações (30d)"
+    }
+  }
+}

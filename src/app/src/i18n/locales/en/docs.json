@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "badge": "Documentation",
+    "title": "NeutralNet Documentation",
+    "subtitle": "Everything you need to integrate NeutralNet into your applications. SDKs, API references, and hands-on examples."
+  },
+  "sidebar": {
+    "gettingStarted": "Getting Started",
+    "apiReference": "API Reference",
+    "sections": {
+      "quickstart": "Quick Start",
+      "installation": "Installation",
+      "authentication": "Authentication",
+      "sessions": "Sessions",
+      "routing": "Routing",
+      "errors": "Error Handling"
+    },
+    "apiEndpoints": {
+      "sessions": "Sessions",
+      "endpoints": "Endpoints",
+      "settlements": "Settlements",
+      "webhooks": "Webhooks"
+    }
+  },
+  "quickstart": {
+    "title": "Quick Start",
+    "description": "Get up and running with NeutralNet in minutes. This guide walks you through creating your first session and making your first API call."
+  },
+  "installation": {
+    "title": "Installation",
+    "description": "Install the NeutralNet SDK using your preferred package manager:",
+    "terminal": "Terminal"
+  },
+  "codeExample": {
+    "title": "Make Your First Call",
+    "description": "Create a session and make your first API call:",
+    "languages": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "curl": "cURL"
+    },
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "nextSteps": {
+    "title": "Next Steps",
+    "items": [
+      "Learn about session lifecycle and management",
+      "Explore routing options and tier selection",
+      "Set up webhooks for real-time updates",
+      "Implement error handling and retry logic"
+    ]
+  },
+  "apiEndpoints": {
+    "title": "API Endpoints",
+    "methods": {
+      "createSession": "Create a new session",
+      "getSession": "Get session details",
+      "handshake": "Complete handshake",
+      "call": "Make an API call",
+      "close": "Close session"
+    }
+  },
+  "support": {
+    "title": "Need Help?",
+    "description": "Join our developer community or reach out to our support team.",
+    "discord": "Join Discord",
+    "contact": "Contact Support"
+  }
+}

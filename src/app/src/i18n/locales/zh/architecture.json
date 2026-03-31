@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "系统设计",
+    "title": "分层网络架构",
+    "subtitle": "三层路由系统，专为规模、安全和主权而设计。从高速骨干中继到专属Host代理。"
+  },
+  "layers": {
+    "title": "网络层级",
+    "l0": {
+      "name": "Relay层 (L0)",
+      "description": "高吞吐量骨干基础设施",
+      "features": [
+        "企业级数据中心节点",
+        "加密传输协议",
+        "连接池与多路复用",
+        "DDoS缓解与速率限制"
+      ],
+      "specs": {
+        "nodes": "节点数",
+        "latency": "平均延迟",
+        "throughput": "吞吐量"
+      }
+    },
+    "l1": {
+      "name": "Exit层 (L1)",
+      "description": "分布式出口节点",
+      "features": [
+        "住宅IP地址池",
+        "共享出口基础设施",
+        "声誉监控系统",
+        "动态冷却机制"
+      ],
+      "specs": {
+        "nodes": "节点数",
+        "latency": "平均延迟",
+        "coverage": "覆盖范围"
+      }
+    },
+    "l2": {
+      "name": "SHA层 (L2)",
+      "description": "专属主权Host",
+      "features": [
+        "私人住宅连接",
+        "人工验证Host运营者",
+        "账号管理服务",
+        "保证SLA可用性"
+      ],
+      "specs": {
+        "nodes": "节点数",
+        "latency": "平均延迟",
+        "sla": "SLA可用性"
+      }
+    }
+  },
+  "flow": {
+    "title": "请求生命周期",
+    "subtitle": "从初始发现到最终结算——请求如何流经网络",
+    "steps": {
+      "discovery": {
+        "title": "发现",
+        "desc": "查询可用端点"
+      },
+      "handshake": {
+        "title": "握手",
+        "desc": "锁定预算和质押"
+      },
+      "routing": {
+        "title": "路由",
+        "desc": "选择最优路径"
+      },
+      "execution": {
+        "title": "执行",
+        "desc": "通过SHA节点处理"
+      },
+      "settlement": {
+        "title": "结算",
+        "desc": "转移NC和回执"
+      }
+    }
+  },
+  "sha": {
+    "badge": "主权Host代理",
+    "title": "人工托管的AI执行",
+    "description": "SHA是NeutralNet的核心创新。人类Host提供AI Agent所缺乏的物理世界凭证——本地手机号、银行账户和住宅IP地址。",
+    "features": [
+      "本地AI服务账号管理",
+      "支付处理和充值",
+      "申诉和恢复协助",
+      "保证SLA可用性"
+    ],
+    "nodeLabel": "Host节点",
+    "nodeDesc": "住宅IP + 本地账号"
+  },
+  "routing": {
+    "title": "显式层级路由",
+    "subtitle": "SDK声明的路由要求——无需嗅探，无需猜测。完全可审计且保护隐私。",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

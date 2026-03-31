@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "Diseño del Sistema",
+    "title": "Arquitectura de Red en Capas",
+    "subtitle": "Sistema de enrutamiento de tres capas diseñado para escala, seguridad y soberanía. Desde relés de backbone de alta velocidad hasta agentes host dedicados."
+  },
+  "layers": {
+    "title": "Capas de Red",
+    "l0": {
+      "name": "Capa Relay (L0)",
+      "description": "Infraestructura backbone de alto rendimiento",
+      "features": [
+        "Nodos de centro de datos de nivel empresarial",
+        "Protocolos de transporte cifrados",
+        "Agrupación y multiplexación de conexiones",
+        "Mitigación DDoS y limitación de tasa"
+      ],
+      "specs": {
+        "nodes": "Nodos",
+        "latency": "Latencia Promedio",
+        "throughput": "Rendimiento"
+      }
+    },
+    "l1": {
+      "name": "Capa Exit (L1)",
+      "description": "Puntos de salida distribuidos",
+      "features": [
+        "Grupos de direcciones IP residenciales",
+        "Infraestructura de salida compartida",
+        "Sistema de monitoreo de reputación",
+        "Mecanismos de enfriamiento dinámico"
+      ],
+      "specs": {
+        "nodes": "Nodos",
+        "latency": "Latencia Promedio",
+        "coverage": "Cobertura"
+      }
+    },
+    "l2": {
+      "name": "Capa SHA (L2)",
+      "description": "Hosts soberanos dedicados",
+      "features": [
+        "Conexiones residenciales privadas",
+        "Operadores de host verificados por humanos",
+        "Servicios de gestión de cuentas",
+        "Disponibilidad SLA garantizada"
+      ],
+      "specs": {
+        "nodes": "Nodos",
+        "latency": "Latencia Promedio",
+        "sla": "Disponibilidad SLA"
+      }
+    }
+  },
+  "flow": {
+    "title": "Ciclo de Vida de Solicitudes",
+    "subtitle": "Desde el descubrimiento inicial hasta el acuerdo final—cómo fluyen las solicitudes a través de la red",
+    "steps": {
+      "discovery": {
+        "title": "Descubrimiento",
+        "desc": "Consultar endpoints disponibles"
+      },
+      "handshake": {
+        "title": "Handshake",
+        "desc": "Bloquear presupuesto y stake"
+      },
+      "routing": {
+        "title": "Enrutamiento",
+        "desc": "Seleccionar ruta óptima"
+      },
+      "execution": {
+        "title": "Ejecución",
+        "desc": "Procesar vía nodo SHA"
+      },
+      "settlement": {
+        "title": "Acuerdo",
+        "desc": "Transferir NC y recibo"
+      }
+    }
+  },
+  "sha": {
+    "badge": "Agente Host Soberano",
+    "title": "Ejecución AI Alojada por Humanos",
+    "description": "SHA es la innovación central de NeutralNet. Los hosts humanos proporcionan las credenciales del mundo físico que los agentes AI carecen—números de teléfono locales, cuentas bancarias y direcciones IP residenciales.",
+    "features": [
+      "Gestión de cuenta de servicio AI local",
+      "Procesamiento de pagos y recargas",
+      "Asistencia de apelación y recuperación",
+      "Disponibilidad SLA garantizada"
+    ],
+    "nodeLabel": "Nodo Host",
+    "nodeDesc": "IP Residencial + Cuenta Local"
+  },
+  "routing": {
+    "title": "Enrutamiento de Capa Explícito",
+    "subtitle": "Requisitos de enrutamiento declarados por SDK—sin sniffing, sin adivinanzas. Completamente auditable y respetuoso con la privacidad.",
+    "codeComment": "// L0 | L1 | L2"
+  }
+}

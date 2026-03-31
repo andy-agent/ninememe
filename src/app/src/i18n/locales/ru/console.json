@@ -1,0 +1,20 @@
+{
+  "sidebar": {
+    "overview": "Обзор",
+    "projects": "Проекты",
+    "endpoints": "Конечные Точки",
+    "sessions": "Сессии",
+    "policy": "Студия Политик",
+    "evidence": "Хранилище Доказательств",
+    "incidents": "Инциденты",
+    "risk_pool": "Пул Риска",
+    "settlements": "Расчеты",
+    "billing": "Биллинг",
+    "agents": "Агенты",
+    "hosts": "Хосты",
+    "rbac": "RBAC",
+    "audit": "Журналы Аудита",
+    "api_keys": "API Ключи",
+    "integrations": "Интеграции"
+  }
+}
